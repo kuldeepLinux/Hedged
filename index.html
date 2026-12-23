@@ -75,6 +75,16 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
 .card[data-s=no] .stsel{background:var(--bad-bg);color:var(--bad-fg)}
 .empty{padding:30px 0;text-align:center;color:var(--muted)}
 .foot{font-size:12.5px;color:var(--muted)}
+
+.dailybtn{width:100%;border:0;background:linear-gradient(135deg,#0f6b63,#14919b);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left}
+.dailybtn small{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:3px}
+.daily{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.daily h2{margin:0;font-size:20px}.daily p{margin:0;color:var(--muted);font-size:14px}
+.daily label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.daily input,.daily select{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit}
+.daily .save{background:var(--accent);color:var(--accent-ink);border:0;padding:13px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.daily .note{background:var(--warn-bg);color:var(--warn-fg);padding:10px;border-radius:9px;font-size:13px}
+.daily .ok{color:var(--ok-fg);font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -86,6 +96,21 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
     <h1>Outreach desk</h1>
     <p class="sub">Delhi + Canada leads. Tap WhatsApp to open the chat with your message ready, then press send there.</p>
   </header>
+
+
+  <button class="dailybtn" id="dailyToggle" type="button" aria-expanded="false">🔔 Daily Leads<small>Roz Canada ki 15–20 nayi leads ka alert</small></button>
+  <section class="daily" id="dailyPanel" hidden aria-label="Daily Leads">
+    <h2>🇨🇦 Daily Canada Leads</h2>
+    <p>Apna email daalo. Roz 15–20 nayi Canada leads (website / SEO / marketing need wali) ka alert setup hoga. Purani 538 leads neeche alag rahengi.</p>
+    <label>Email for daily alert<input id="dailyEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+    <div class="row2">
+      <label>Roz kitni leads?<select id="dailyCount"><option value="15">15 leads</option><option value="20" selected>20 leads</option></select></label>
+      <label>Alert<select id="dailyOn"><option value="on" selected>ON</option><option value="off">OFF</option></select></label>
+    </div>
+    <button class="save" id="dailySave" type="button">Save Daily Alert</button>
+    <div class="ok" id="dailyStatus" role="status"></div>
+    <p class="note">⚠️ Sachi baat: abhi email sirf is browser me save hota hai. Real roz auto email/leads ke liye backend lagega — wo connect hote hi yehi setup live ho jayega. Tab tak nayi leads yahi add hongi.</p>
+  </section>
 
   <section class="progress" aria-label="Progress">
     <div class="bar"><i id="barfill"></i></div>
@@ -248,6 +273,20 @@ function setup(){
   renderStats(); renderList();
 }
 setup();
+
+// Daily Leads setup (local only until backend is connected)
+(function(){
+  const KEY="hedged-daily-leads", panel=document.getElementById("dailyPanel"), btn=document.getElementById("dailyToggle");
+  const email=document.getElementById("dailyEmail"), count=document.getElementById("dailyCount"), on=document.getElementById("dailyOn"), status=document.getElementById("dailyStatus");
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){email.value=d.email||"";count.value=String(d.count||20);on.value=d.on||"on"; if(d.email) status.textContent="✅ Saved: "+d.email+" · roz "+(d.count||20)+" Canada leads · Alert "+String(d.on||"on").toUpperCase();}}catch(e){}
+  btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden)); if(!panel.hidden) email.focus();});
+  document.getElementById("dailySave").addEventListener("click",()=>{
+    const v=email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){status.textContent="⚠️ Sahi email daalo bhai.";email.focus();return;}
+    try{localStorage.setItem(KEY,JSON.stringify({email:v,count:Number(count.value),on:on.value,country:"Canada",savedAt:new Date().toISOString()}));}catch(e){}
+    status.textContent="✅ Saved: "+v+" · roz "+count.value+" Canada leads · Alert "+on.value.toUpperCase()+" (backend connect hone par email live hoga)";
+  });
+})();
 </script>
 
 </body>
