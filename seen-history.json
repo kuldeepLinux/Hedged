@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
  "updated": "2026-12-23",
- "count": 40,
+ "count": 60,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -322,6 +322,166 @@
    "name_norm": "glenlyon norfolk school",
    "area": "Victoria, BC (Canada)",
    "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Apple Mind and Body Temple",
+   "phone": "+919893242020",
+   "phone_norm": "9893242020",
+   "name_norm": "apple mind body temple",
+   "area": "Indore (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Mansi Institute and Coaching",
+   "phone": "+919305613127",
+   "phone_norm": "9305613127",
+   "name_norm": "mansi institute coaching",
+   "area": "Lucknow (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Sarvamangal Real Estate",
+   "phone": "+919227448789",
+   "phone_norm": "9227448789",
+   "name_norm": "sarvamangal real estate",
+   "area": "Ahmedabad (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Ideas Designer Space",
+   "phone": "+919824144075",
+   "phone_norm": "9824144075",
+   "name_norm": "ideas designer space",
+   "area": "Surat (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Napier Heritage",
+   "phone": "+918891333500",
+   "phone_norm": "8891333500",
+   "name_norm": "napier heritage",
+   "area": "Kochi (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Guide Events",
+   "phone": "+919877748677",
+   "phone_norm": "9877748677",
+   "name_norm": "guide events",
+   "area": "Chandigarh (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Maheshwari Jewellers",
+   "phone": "+919422117400",
+   "phone_norm": "9422117400",
+   "name_norm": "maheshwari jewellers",
+   "area": "Nagpur (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Harish Patel And Associates, Chartered Accountant",
+   "phone": "+919752965865",
+   "phone_norm": "9752965865",
+   "name_norm": "harish patel associates chartered accountant",
+   "area": "Bhopal (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Jeet Cleaning Services",
+   "phone": "+918866990654",
+   "phone_norm": "8866990654",
+   "name_norm": "jeet cleaning services",
+   "area": "Vadodara (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Spaaz Infotech",
+   "phone": "+918610728052",
+   "phone_norm": "8610728052",
+   "name_norm": "spaaz infotech",
+   "area": "Coimbatore (India)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Priority Realty Inc.",
+   "phone": "+12049429218",
+   "phone_norm": "2049429218",
+   "name_norm": "priority realty inc",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "YEG Auto Works and Inspection Services",
+   "phone": "+17804146665",
+   "phone_norm": "7804146665",
+   "name_norm": "yeg auto works inspection services",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Cambrooks College",
+   "phone": "+14037641414",
+   "phone_norm": "4037641414",
+   "name_norm": "cambrooks college",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Trueform Health and Fitness",
+   "phone": "+16132374589",
+   "phone_norm": "6132374589",
+   "name_norm": "trueform health fitness",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "JMP Plumbing",
+   "phone": "+13069345943",
+   "phone_norm": "3069345943",
+   "name_norm": "jmp plumbing",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Ford Keast LLP",
+   "phone": "+15196799330",
+   "phone_norm": "5196799330",
+   "name_norm": "ford keast llp",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Confederation Place Hotel",
+   "phone": "+16135496300",
+   "phone_norm": "6135496300",
+   "name_norm": "confederation place hotel",
+   "area": "Kingston, ON (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Sensibilities",
+   "phone": "+15068758997",
+   "phone_norm": "5068758997",
+   "name_norm": "sensibilities",
+   "area": "Moncton, NB (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Pureluxe Cleaning Services",
+   "phone": "+12892064735",
+   "phone_norm": "2892064735",
+   "name_norm": "pureluxe cleaning services",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Dizzi Designs",
+   "phone": "+15195689866",
+   "phone_norm": "5195689866",
+   "name_norm": "dizzi designs",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-23"
   }
  ]
 }
