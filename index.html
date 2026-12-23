@@ -431,6 +431,27 @@ img,a{-webkit-user-drag:none}
 #dcCard .dc-qrwrap{align-self:flex-end!important;margin:-78px 0 0!important;order:0!important;gap:3px;font-size:10px;font-weight:700}
 #dcCard .dc-qr{min-width:104px!important;min-height:104px!important;padding:13px!important;background:#fff!important;border-radius:10px;box-shadow:none!important}
 #dcCard .dc-qr img,#dcCard .dc-qr canvas{width:104px!important;height:104px!important;image-rendering:pixelated}
+
+/* Digital Card controls: chhote premium pill toolbar */
+#dcBack{align-self:flex-start;min-height:36px;height:36px;padding:0 14px;border-radius:99px;font-size:12.5px;font-weight:700}
+.dc-tplbar,.dc-actions{max-width:430px;width:100%;margin:0 auto;box-sizing:border-box}
+.dc-tplbar{gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 24px rgba(2,6,23,.08)}
+.dc-tplbar .btn,.dc-actions .btn{min-height:38px;height:38px;padding:0 11px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease}
+.dc-tplbar .btn{flex:none}
+.dc-tplbar .btn:active,.dc-actions .btn:active{transform:scale(.97)}
+.dc-tplbar .btn:focus-visible,.dc-actions .btn:focus-visible,.dc-fmt select:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.dc-tplcount{flex:1;min-width:0;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#dcFlipBtn{border:0;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb);box-shadow:0 5px 14px rgba(15,118,110,.32)}
+.dc-actions{gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 24px rgba(2,6,23,.08)}
+.dc-actions .btn{flex:1 1 84px}
+.dc-actions [data-dcact=png]{border:0;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 5px 14px rgba(124,58,237,.30)}
+.dc-fmt{flex:1 1 104px;display:flex;align-items:center;gap:6px;padding-left:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.dc-fmt select{flex:1;min-width:0;height:38px;padding:0 8px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--fg);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.dc-savebar [data-dcact],.dc-savebar .btn{flex:1}
+#dcSaveMine{border:0;color:#fff;background:linear-gradient(135deg,#16a34a,#0f766e);box-shadow:0 5px 14px rgba(22,163,74,.28)}
+#dcClear{color:#dc2626}
+.dc-note{max-width:430px;width:100%;margin:0 auto;text-align:center;font-size:12px}
+@media (max-width:380px){.dc-tplbar .btn,.dc-actions .btn{padding:0 8px;font-size:12px}.dc-tplcount{font-size:10.5px}}
 </style>
 
 
@@ -485,7 +506,7 @@ img,a{-webkit-user-drag:none}
       <div class="dc-back-line" id="dcBackPhone"></div>
       <div class="dc-back-line" id="dcBackEmail"></div>
     </div></div></div>
-    <div class="dc-tplbar"><button class="btn" id="dcPrevTpl" type="button">⬅ Previous</button><span class="dc-tplcount" id="dcTplCount">Design 1/100</span><button class="btn" id="dcNextTpl" type="button">Next Design ➡</button><button class="btn" id="dcFlipBtn" type="button">🔄 View Back</button></div>
+    <div class="dc-tplbar"><button class="btn" id="dcPrevTpl" type="button" aria-label="Previous design">‹ Prev</button><span class="dc-tplcount" id="dcTplCount">Design 1/100</span><button class="btn" id="dcNextTpl" type="button" aria-label="Next design">Next ›</button><button class="btn" id="dcFlipBtn" type="button">⇄ Back</button></div>
     <div class="dc-actions" id="dcActions"></div>
     <p class="dc-note" id="dcNote"></p>
     <form class="dc-form" id="dcForm" autocomplete="on">
@@ -508,8 +529,8 @@ img,a{-webkit-user-drag:none}
       <label class="wide">Ya logo/photo upload karo<input id="dcLogoFile" type="file" accept="image/*"></label>
     </form>
     <div class="dc-actions dc-savebar">
-      <button class="btn" id="dcSaveMine" type="button">💾 Ye mera card save karo</button>
-      <button class="btn" id="dcClear" type="button">🗑 Clear</button>
+      <button class="btn" id="dcSaveMine" type="button">💾 Save Card</button>
+      <button class="btn" id="dcClear" type="button">✕ Clear</button>
     </div>
   </section>
 
@@ -843,7 +864,7 @@ setup();
     const backEl=$("dcCardBack");backEl.dataset.layout=layout;backEl.dataset.cat=DC_CATS[tpl%20][0];backEl.dataset.pattern=String(Math.floor(tpl/20)%5);
     backEl.style.setProperty("--dc1",pal[0]);backEl.style.setProperty("--dc2",pal[1]);backEl.style.setProperty("--dca",pal[2]);
     $("dcFlip").classList.toggle("flipped",flipped);
-    $("dcFlipBtn").textContent=flipped?"🔄 View Front":"🔄 View Back";
+    $("dcFlipBtn").textContent=flipped?"⇄ Front":"⇄ Back";
     cardEl.dataset.pattern=String(Math.floor(tpl/20)%5);
     cardEl.style.setProperty("--dc1",pal[0]);cardEl.style.setProperty("--dc2",pal[1]);cardEl.style.setProperty("--dca",pal[2]);
     $("dcTplCount").textContent="Design "+(tpl+1)+"/100 · "+DC_CATS[tpl%20][1];
@@ -870,12 +891,12 @@ setup();
     $("dcPvSocials").innerHTML=socs.map(r=>'<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+'</a>').join("");
     $("dcPvRows").innerHTML=rows.length?rows.map(r=>"<div><span>"+r[1]+"</span><span>"+esc(r[0])+"</span></div>").join(""):"<div><span>👇</span><span>Neeche details bharo, card yahin banta jayega</span></div>";
     const acts=[];
-    acts.push('<label style="flex:1 1 30%;display:flex;align-items:center;gap:6px;font-weight:700">Format <select id="dcFmt" style="flex:1;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit">'
+    acts.push('<label class="dc-fmt">Format <select id="dcFmt" aria-label="Download format">'
       +["png","jpg","pdf","svg"].map(f=>'<option value="'+f+'"'+(dcFmt===f?" selected":"")+'>'+f.toUpperCase()+'</option>').join("")+'</select></label>');
-    acts.push('<button class="btn" type="button" data-dcact="png">⬇ Download Front</button>');
-    acts.push('<button class="btn" type="button" data-dcact="pngback">⬇ Download Back</button>');
-    acts.push('<button class="btn" type="button" data-dcact="copy">📋 Copy Details</button>');
-    acts.push('<button class="btn" type="button" data-dcact="share">↗ Share Card</button>');
+    acts.push('<button class="btn" type="button" data-dcact="png" aria-label="Download front">↓ Front</button>');
+    acts.push('<button class="btn" type="button" data-dcact="pngback" aria-label="Download back">↓ Back</button>');
+    acts.push('<button class="btn" type="button" data-dcact="copy">⧉ Copy</button>');
+    acts.push('<button class="btn" type="button" data-dcact="share">↗ Share</button>');
     $("dcActions").innerHTML=acts.join("");
     clearTimeout(qrTimer);qrTimer=setTimeout(()=>renderQR(o),220);
   }
