@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
  "updated": "2026-12-23",
- "count": 30,
+ "count": 40,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -242,6 +242,86 @@
    "name_norm": "wave physiotherapy",
    "area": "Kelowna, BC (Canada)",
    "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Reportcards - A Learning Centre",
+   "phone": "+919783596795",
+   "phone_norm": "9783596795",
+   "name_norm": "reportcards a learning centre",
+   "area": "Jaipur (India)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Shri Ram Institute",
+   "phone": "+919166120183",
+   "phone_norm": "9166120183",
+   "name_norm": "shri ram institute",
+   "area": "Jaipur (India)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "ASQUARE Medical & IIT-JEE Academy",
+   "phone": "+919404282283",
+   "phone_norm": "9404282283",
+   "name_norm": "asquare medical iit jee academy",
+   "area": "Pune (India)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "YES Academy",
+   "phone": "+918888594594",
+   "phone_norm": "8888594594",
+   "name_norm": "yes academy",
+   "area": "Pune (India)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Vision Institute - Training & Placement Centre",
+   "phone": "+919673409776",
+   "phone_norm": "9673409776",
+   "name_norm": "vision institute training placement centre",
+   "area": "Pune (India)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Academy of Learning Career College Halifax",
+   "phone": "+19024553395",
+   "phone_norm": "9024553395",
+   "name_norm": "academy of learning career college halifax",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Edison College Canada",
+   "phone": "+12503810535",
+   "phone_norm": "2503810535",
+   "name_norm": "edison college canada",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Oshio College of Acupuncture and Herbology",
+   "phone": "+12503602700",
+   "phone_norm": "2503602700",
+   "name_norm": "oshio college of acupuncture and herbology",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Pacific Rim College",
+   "phone": "+12504832119",
+   "phone_norm": "2504832119",
+   "name_norm": "pacific rim college",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "edu-2026-12-23"
+  },
+  {
+   "name": "Glenlyon Norfolk School",
+   "phone": "+12503706800",
+   "phone_norm": "2503706800",
+   "name_norm": "glenlyon norfolk school",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "edu-2026-12-23"
   }
  ]
 }
