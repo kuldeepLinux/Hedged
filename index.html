@@ -86,6 +86,10 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
 .daily .note{background:var(--warn-bg);color:var(--warn-fg);padding:10px;border-radius:9px;font-size:13px}
 .daily .ok{color:var(--ok-fg);font-weight:600;font-size:14px}
 body.daily-open .wrap>*:not(.dailybtn):not(#dailyPanel){display:none!important}
+.hvbtn{width:100%;border:0;background:linear-gradient(135deg,#8a5a00,#c98a00);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left}
+.hvbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
+.score{align-self:flex-start;font-size:13px;font-weight:700;background:var(--warn-bg);color:var(--warn-fg);padding:4px 10px;border-radius:99px}
+body.hv-open .wrap>*:not(#hvPanel){display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -102,6 +106,7 @@ body.daily-open .wrap>*:not(.dailybtn):not(#dailyPanel){display:none!important}
   <button class="dailybtn" id="dailyToggle" type="button" aria-expanded="false">🔔 Daily Leads<small>Roz Canada ki 15–20 nayi leads ka alert</small></button>
   <section class="daily" id="dailyPanel" hidden aria-label="Daily Leads">
     <button class="save" id="dailyBack" type="button">⬅ Back — All Leads</button>
+    <button class="hvbtn" id="hvToggleDaily" type="button">⭐ High Value Leads<small>Daily + Permanent Canada — sabse achhi leads pehle</small></button>
     <h2>🇨🇦 Daily Canada Leads</h2>
     <p>Apna email daalo. Roz 15–20 nayi Canada leads (website / SEO / marketing need wali) ka alert setup hoga. Purani 538 leads neeche alag rahengi.</p>
     <label>Email for daily alert<input id="dailyEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
@@ -112,6 +117,15 @@ body.daily-open .wrap>*:not(.dailybtn):not(#dailyPanel){display:none!important}
     <button class="save" id="dailySave" type="button">Save Daily Alert</button>
     <div class="ok" id="dailyStatus" role="status"></div>
     <h3 style="margin:6px 0 0">Today's new leads — 23 Dec 2026 (20)</h3><div class="list" id="dailyList"></div><p class="note">⚠️ Sachi baat: abhi email sirf is browser me save hota hai. Real roz auto email/leads ke liye backend lagega — wo connect hote hi yehi setup live ho jayega. Tab tak nayi leads yahi add hongi.</p>
+  </section>
+
+  <button class="hvbtn" id="hvToggle" type="button" aria-expanded="false">⭐ High Value Canada Leads<small>Website + phone + email/social/map wali achhi leads, score ke sath</small></button>
+  <section class="daily" id="hvPanel" hidden aria-label="High Value Leads">
+    <button class="save" id="hvBack" type="button">⬅ Back</button>
+    <h2>⭐ High Value Leads</h2>
+    <p>Score options ki completeness par hai: Website 25 · Phone 20 · Email 20 · Social 15 · Map 10 · Address 5 · Rating 5. Score 70+ wali leads yahan hain, zyada score pehle.</p>
+    <h3 style="margin:6px 0 0" id="hvDailyHead">🔔 Daily High Value</h3><div class="list" id="hvDailyList"></div>
+    <h3 style="margin:6px 0 0" id="hvPermHead">🇨🇦 Permanent Canada High Value</h3><div class="list" id="hvPermList"></div>
   </section>
 
   <section class="progress" aria-label="Progress">
@@ -174,13 +188,14 @@ const waLink = l => "https://wa.me/"+(l.cc||"91")+dig(l.p)+"?text="+encodeURICom
 const mailLink = l => "mailto:"+l.email+"?subject="+encodeURIComponent("HexBytes services for "+l.n)+"&body="+encodeURIComponent(pitchText(l));
 const socialBtns = l => (l.social||"").split(";").map(s=>s.trim()).filter(Boolean).map(u=>{const lab=/instagram/i.test(u)?"Instagram":/facebook/i.test(u)?"Facebook":/linkedin/i.test(u)?"LinkedIn":/youtube/i.test(u)?"YouTube":"Social";return '<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+lab+"</a>";}).join("");
 
-function card(l){
+const hvScore = l => (l.web?25:0)+(l.p?20:0)+(l.email?20:0)+(l.social?15:0)+(l.maps?10:0)+(l.addr?5:0)+(l.rate?Math.min(5,Math.round(l.rate)):0);
+function card(l,score){
   const d = dig(l.p), s = statusOf(l);
   const rating = l.rate ? "★ "+l.rate.toFixed(1)+" ("+l.rev+")" : "";
   const opts = STATUSES.map(x=>'<option'+(x===s?' selected':'')+'>'+x+'</option>').join("");
   return '<article class="card" data-d="'+d+'" data-s="'+SKEY[s]+'">'+
     '<div><h2>'+esc(l.n)+'</h2><div class="meta"><span>'+esc(l.area)+'</span><span>'+esc(l.cat)+'</span>'+(rating?'<span>'+rating+'</span>':'')+'</div></div>'+
-    '<span class="pitch">'+esc(l.pitch)+'</span>'+
+    '<span class="pitch">'+esc(l.pitch)+'</span>'+(score!=null?'<span class="score">⭐ High Value Score '+score+'/100</span>':'')+
     '<div class="phone"><span class="num">'+esc(l.p)+'</span><button class="btn small copy" type="button" data-n="'+esc(l.p)+'">Copy</button></div>'+
     '<div class="btns">'+(hasWhatsApp(l)?'<a class="btn wa" href="'+waLink(l)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
       '<a class="btn" href="tel:+'+(l.cc||"91")+d+'">Call</a>'+
@@ -208,7 +223,7 @@ function matches(l){
 function renderList(){
   const rows = LEADS.filter(matches);
   const el = document.getElementById("list");
-  el.innerHTML = rows.length ? rows.map(card).join("") : '<div class="empty">No businesses match these filters.</div>';
+  el.innerHTML = rows.length ? rows.map(l=>card(l)).join("") : '<div class="empty">No businesses match these filters.</div>';
   document.getElementById("count").textContent = rows.length+" of "+LEADS.filter(inCountry).length+" shown"+(st.country==="All"?"":" · "+st.country);
 }
 
@@ -293,10 +308,41 @@ setup();
     status.textContent="✅ Saved: "+v+" · roz "+count.value+" Canada leads · Alert "+on.value.toUpperCase()+" (backend connect hone par email live hoga)";
   });
   const dl=document.getElementById("dailyList");
-  if(dl){ dl.innerHTML=DAILY_LEADS.map(card).join("");
+  if(dl){ dl.innerHTML=DAILY_LEADS.map(l=>card(l)).join("");
     dl.addEventListener("change",e=>{const sel=e.target.closest(".stsel"); if(!sel) return; const c=sel.closest(".card"); st.status[c.dataset.d]=sel.value; save("outreach-status",JSON.stringify(st.status)); c.dataset.s=SKEY[sel.value];});
     dl.addEventListener("click",e=>{const b=e.target.closest(".copy"); if(!b) return; const done=()=>{b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1400);}; try{navigator.clipboard.writeText(b.dataset.n).then(done,()=>{b.textContent="Hold the number to copy";});}catch(err){b.textContent="Hold the number to copy";}});
   }
+})();
+
+// High Value Leads: Daily + Permanent Canada, score 70+, best first. Data untouched.
+(function(){
+  const panel=document.getElementById("hvPanel"), dailyPanel=document.getElementById("dailyPanel");
+  let fromDaily=false;
+  const byScore=a=>a.map(l=>({l,s:hvScore(l)})).filter(x=>x.s>=70).sort((a,b)=>b.s-a.s||a.l.n.localeCompare(b.l.n));
+  const dailyHV=byScore(DAILY_LEADS);
+  const permHV=byScore(LEADS.filter(l=>countryOf(l)==="Canada"));
+  document.getElementById("hvDailyHead").textContent="🔔 Daily High Value ("+dailyHV.length+")";
+  document.getElementById("hvPermHead").textContent="🇨🇦 Permanent Canada High Value ("+permHV.length+")";
+  document.getElementById("hvDailyList").innerHTML=dailyHV.map(x=>card(x.l,x.s)).join("");
+  document.getElementById("hvPermList").innerHTML=permHV.map(x=>card(x.l,x.s)).join("");
+  function openHV(from){
+    fromDaily=!!from;
+    dailyPanel.hidden=true; document.body.classList.remove("daily-open");
+    panel.hidden=false; document.body.classList.add("hv-open");
+    document.getElementById("hvToggle").setAttribute("aria-expanded","true");
+    window.scrollTo(0,0);
+  }
+  document.getElementById("hvToggle").addEventListener("click",()=>openHV(false));
+  document.getElementById("hvToggleDaily").addEventListener("click",()=>openHV(true));
+  document.getElementById("hvBack").addEventListener("click",()=>{
+    panel.hidden=true; document.body.classList.remove("hv-open");
+    document.getElementById("hvToggle").setAttribute("aria-expanded","false");
+    if(fromDaily){ dailyPanel.hidden=false; document.body.classList.add("daily-open"); }
+    window.scrollTo(0,0);
+  });
+  if(location.hash==="#highvalue") openHV(false);
+  panel.addEventListener("change",e=>{const sel=e.target.closest(".stsel"); if(!sel) return; const c=sel.closest(".card"); st.status[c.dataset.d]=sel.value; save("outreach-status",JSON.stringify(st.status)); c.dataset.s=SKEY[sel.value];});
+  panel.addEventListener("click",e=>{const b=e.target.closest(".copy"); if(!b) return; const done=()=>{b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1400);}; try{navigator.clipboard.writeText(b.dataset.n).then(done,()=>{b.textContent="Hold the number to copy";});}catch(err){b.textContent="Hold the number to copy";}});
 })();
 </script>
 
