@@ -307,6 +307,11 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
 .card[data-s=back] .stsel{background:var(--warn-bg);color:var(--warn-fg)}
 .card[data-s=na] .stsel{background:var(--na-bg);color:var(--na-fg)}
 .card[data-s=no] .stsel{background:var(--bad-bg);color:var(--bad-fg)}
+.noteinp{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px dashed var(--line);font:inherit;font-size:13px;background:transparent;color:var(--fg)}
+.noteinp::placeholder{color:var(--muted)}
+#syncPill{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:9998;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--fg,#111);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(2,6,23,.14)}
+html.hedged-locked #syncPill{display:none}
+body.dc-scan #syncPill{display:none}
 .empty{padding:30px 0;text-align:center;color:var(--muted)}
 .foot{font-size:12.5px;color:var(--muted)}
 
@@ -661,7 +666,8 @@ body.dc-scan #hedgedLock{display:none}
       var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw));
       var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
       if(hex===H){
-        try{localStorage.setItem("hedged-unlock",H);}catch(e2){}
+        try{localStorage.setItem("hedged-unlock",H);localStorage.setItem("hedged-sync-pw",pw);}catch(e2){}
+        try{document.dispatchEvent(new Event("hedged-unlocked"));}catch(e4){}
         document.documentElement.classList.remove("hedged-locked");
         err.textContent="";
       }else{
@@ -672,7 +678,7 @@ body.dc-scan #hedgedLock{display:none}
   });
   var lock=document.getElementById("hedgedLock");
   if(lock)lock.addEventListener("click",function(){
-    try{localStorage.removeItem("hedged-unlock");}catch(e){}
+    try{localStorage.removeItem("hedged-unlock");localStorage.removeItem("hedged-sync-pw");}catch(e){}
     location.reload();
   });
 })();
@@ -791,7 +797,7 @@ body.dc-scan #hedgedLock{display:none}
 
   <main class="list" id="list"></main>
 
-  <p class="foot">Numbers come from public Google Business listings. Status is saved in this browser only. Check each business's timings before calling.</p>
+  <p class="foot">Numbers come from public Google Business listings. Status, notes aur pitch message team ke saath sync hota hai (upar ☁ Sync pill dekho). Check each business's timings before calling.</p>
 </div>
 
 <!-- QR library (qrcodejs, MIT) page ke andar hi hai: QR local banta hai, data bahar nahi jata -->
@@ -805,7 +811,7 @@ const DAILY_LEADS = DAILY_BATCHES.flatMap(b=>b.leads.map(l=>Object.assign({},l,{
 const DEFAULT_MSG = "Namaste! Main HexBytes Technologies (Delhi) se hoon. Hum {pitch} jaisi services dete hain jisse aapke business ko zyada customers milte hain. Humari saari services yahan dekh sakte hain: https://www.hexbytes.in/services . Kya main aapko ek chhota free demo bhej doon?";
 const SKEY = {"Not called":"none","Interested":"yes","Call back":"back","No answer":"na","Not interested":"no"};
 const STATUSES = Object.keys(SKEY);
-const st = {status:{}, msg:DEFAULT_MSG, country:"All", cat:"All", area:"All", sf:"all", q:""};
+const st = {status:{}, notes:{}, msg:DEFAULT_MSG, country:"All", cat:"All", area:"All", sf:"all", q:""};
 const countryOf = l => String(l.cc||"91")==="1" ? "Canada" : "India";
 const inCountry = l => st.country==="All" || countryOf(l)===st.country;
 
@@ -813,9 +819,10 @@ function load(){
   try{
     const s = localStorage.getItem("outreach-status"); if(s) st.status = JSON.parse(s) || {};
     const m = localStorage.getItem("outreach-msg"); if(m) st.msg = m;
+    const n = localStorage.getItem("outreach-notes"); if(n) st.notes = JSON.parse(n) || {};
   }catch(e){}
 }
-function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} if(window.__hedgedSyncLocal)window.__hedgedSyncLocal(k); }
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dig = p => p.replace(/\D/g,"").slice(-10);
 const statusOf = l => st.status[dig(l.p)] || "Not called";
@@ -843,6 +850,7 @@ function card(l,score){
       '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button></div>'+
     ((l.addr||l.hrs)?'<div class="addr">'+esc(l.addr)+(l.hrs?' · '+esc(l.hrs):'')+'</div>':'')+
     '<select class="stsel" id="st-'+d+'" aria-label="Call status for '+esc(l.n)+'">'+opts+'</select>'+
+    '<input class="noteinp" type="text" maxlength="300" placeholder="📝 Note likho (team ko dikhega)" value="'+esc(st.notes[d]||"")+'" aria-label="Note for '+esc(l.n)+'">'+
   '</article>';
 }
 
@@ -1025,6 +1033,7 @@ setup();
   const fill=o=>{F.forEach(f=>$("dc-"+f).value=(o&&o[f])||"");};
   const saved=()=>{try{return JSON.parse(localStorage.getItem("hedged-digital-card-v2")||"null");}catch(e){return null;}};
   const persist=()=>{try{localStorage.setItem("hedged-digital-card-v2",JSON.stringify({fields:read(),design,tpl}));}catch(e){}};
+  window.__hedgedCardApply=(c)=>{try{if(!c)return;if(c.fields)fill(c.fields);if(c.design)design=c.design;if(Number.isInteger(c.tpl))tpl=c.tpl;if(typeof c.logo==="string"){uploadedLogo=c.logo;try{if(c.logo)localStorage.setItem("hedged-dc-logo",c.logo);else localStorage.removeItem("hedged-dc-logo");}catch(e){}}persist();render();}catch(e){}};
   const urlOf=u=>{u=(u||"").trim();if(!u)return "";return /^https?:\/\//i.test(u)?u:"https://"+u;};
   const phoneIntl=p=>{p=(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return "";if(p.startsWith("+"))return d;if(d.length===10)return "91"+d;if(d.length===11&&d.startsWith("0"))return "91"+d.slice(1);return d;};
 
@@ -1808,6 +1817,179 @@ setup();
   $("dcFlipBtn").addEventListener("click",doFlip);
   $("dcFlip").addEventListener("click",doFlip);
   if(location.hash==="#digitalcard")openDC();
+})();
+
+// Team sync: status + notes + pitch msg + Digital Card sab team ke phones par same.
+// Backend Cloudflare Worker (sync-worker/worker.js). Page me koi token nahi —
+// password header jata hai, server hash match karta hai. SYNC_URL deploy ke baad bharega.
+(function(){
+  if(window.__hedgedGate && window.__hedgedGate.scan) return;
+  const SYNC_URL = ""; // deploy ke baad worker URL yahan
+  let url = SYNC_URL;
+  try{
+    const o = localStorage.getItem("hedged-sync-url") || "";
+    if(/^https:\/\//.test(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) url = o;
+  }catch(e){}
+  const pill = document.createElement("div");
+  pill.id = "syncPill";
+  document.body.appendChild(pill);
+  const setPill = t => { pill.textContent = t; };
+  if(!url){ setPill("☁ Sync: setup baki hai"); return; }
+
+  let rev = -1, pending = null, pushTimer = null, busy = false, lastCardJson = "";
+  const pw = () => { try{ return localStorage.getItem("hedged-sync-pw") || ""; }catch(e){ return ""; } };
+  const headers = () => ({ "Content-Type":"application/json", "X-Hedged-Password": pw() });
+
+  function cardLocal(){
+    try{
+      const c = JSON.parse(localStorage.getItem("hedged-digital-card-v2") || "null");
+      if(!c) return null;
+      const logo = localStorage.getItem("hedged-dc-logo") || "";
+      return { fields:c.fields||{}, design:c.design||"", tpl:c.tpl||0, logo: logo.length<=320000?logo:"" };
+    }catch(e){ return null; }
+  }
+
+  function applyRemote(data){
+    if(!data) return;
+    let changed = false;
+    if(data.status){
+      for(const d in data.status){
+        if(pending && pending.status && d in pending.status) continue;
+        if(st.status[d] !== data.status[d]){ st.status[d] = data.status[d]; changed = true; }
+      }
+    }
+    if(data.notes){
+      for(const d in data.notes){
+        if(pending && pending.notes && d in pending.notes) continue;
+        if((st.notes[d]||"") !== data.notes[d]){ st.notes[d] = data.notes[d]; changed = true; }
+      }
+    }
+    if(typeof data.msg === "string" && data.msg && data.msg !== st.msg && !(pending && pending.msg)){
+      st.msg = data.msg;
+      const mb = document.getElementById("msgbox");
+      if(mb && document.activeElement !== mb) mb.value = data.msg;
+      try{ localStorage.setItem("outreach-msg", data.msg); }catch(e){}
+    }
+    if(data.card && !(pending && pending.card)){
+      const cj = JSON.stringify(data.card);
+      if(cj !== lastCardJson){
+        lastCardJson = cj;
+        const ae = document.activeElement;
+        const typing = ae && ae.closest && ae.closest("#dcPanel") && /INPUT|TEXTAREA/.test(ae.tagName);
+        if(!typing && window.__hedgedCardApply) window.__hedgedCardApply(data.card);
+        else { try{ localStorage.setItem("hedged-digital-card-v2", JSON.stringify({fields:data.card.fields||{},design:data.card.design||"",tpl:data.card.tpl||0})); }catch(e){} }
+      }
+    }
+    if(changed){
+      try{
+        localStorage.setItem("outreach-status", JSON.stringify(st.status));
+        localStorage.setItem("outreach-notes", JSON.stringify(st.notes));
+      }catch(e){}
+      document.querySelectorAll(".card").forEach(c=>{
+        const d = c.dataset.d; if(!d) return;
+        const sel = c.querySelector(".stsel"), s = st.status[d] || "Not called";
+        if(sel && sel.value !== s){ sel.value = s; c.dataset.s = SKEY[s]; }
+        const ni = c.querySelector(".noteinp");
+        if(ni && document.activeElement !== ni && ni.value !== (st.notes[d]||"")) ni.value = st.notes[d]||"";
+      });
+      try{ renderStats(); }catch(e){}
+    }
+  }
+
+  async function pull(first){
+    if(busy || !pw()){ if(!pw()) setPill("☁ Sync: lock karke password dobara daalo"); return; }
+    busy = true;
+    try{
+      const r = await fetch(url + "/state", { headers: headers(), cache:"no-store" });
+      if(r.status === 401){ setPill("☁ Sync: password match nahi"); return; }
+      if(!r.ok) throw new Error(r.status);
+      const state = await r.json();
+      if(first){
+        // Pehli baar: is phone ka purana data jo server par nahi hai, upar bhej do
+        const up = { status:{}, notes:{} };
+        for(const d in st.status) if(!(state.data.status||{})[d]) up.status[d] = st.status[d];
+        for(const d in st.notes) if(!(state.data.notes||{})[d]) up.notes[d] = st.notes[d];
+        if(!state.data.msg && st.msg) up.msg = st.msg;
+        if(!state.data.card){ const c = cardLocal(); if(c) up.card = c; }
+        if(Object.keys(up.status).length || Object.keys(up.notes).length || up.msg || up.card) queue(up);
+      }
+      if(state.rev !== rev){ rev = state.rev; applyRemote(state.data); }
+      setPill("☁ Sync ON ✓");
+    }catch(e){ setPill("☁ Sync: net issue, retry hoga"); }
+    finally{ busy = false; }
+  }
+
+  async function push(){
+    if(!pending || busy) return;
+    if(!pw()){ setPill("☁ Sync: lock karke password dobara daalo"); return; }
+    const patch = pending; pending = null; busy = true;
+    try{
+      const r = await fetch(url + "/state", { method:"POST", headers: headers(), body: JSON.stringify({ patch }) });
+      if(r.status === 401){ setPill("☁ Sync: password match nahi"); return; }
+      if(!r.ok) throw new Error(r.status);
+      const state = await r.json();
+      rev = state.rev; applyRemote(state.data);
+      setPill("☁ Sync ON ✓");
+    }catch(e){
+      pending = Object.assign({}, patch, pending || {});
+      setPill("☁ Sync: net issue, retry hoga");
+    }finally{ busy = false; if(pending) schedulePush(4000); }
+  }
+
+  function schedulePush(ms){ clearTimeout(pushTimer); pushTimer = setTimeout(push, ms || 700); }
+  function queue(patch){
+    pending = pending || {};
+    if(patch.status) pending.status = Object.assign({}, pending.status, patch.status);
+    if(patch.notes) pending.notes = Object.assign({}, pending.notes, patch.notes);
+    if(patch.msg) pending.msg = patch.msg;
+    if(patch.card) pending.card = patch.card;
+    schedulePush();
+  }
+
+  // Local changes: save() hook se status/notes/msg diff bhejo
+  let lastStatus = JSON.stringify(st.status), lastNotes = JSON.stringify(st.notes), lastMsg = st.msg;
+  window.__hedgedSyncLocal = function(k){
+    if(k === "outreach-status"){
+      const patch = {};
+      for(const d in st.status){ if(JSON.parse(lastStatus)[d] !== st.status[d]) patch[d] = st.status[d]; }
+      lastStatus = JSON.stringify(st.status);
+      if(Object.keys(patch).length) queue({ status: patch });
+    }else if(k === "outreach-notes"){
+      const patch = {}, prev = JSON.parse(lastNotes);
+      for(const d in st.notes){ if(prev[d] !== st.notes[d]) patch[d] = st.notes[d]; }
+      lastNotes = JSON.stringify(st.notes);
+      if(Object.keys(patch).length) queue({ notes: patch });
+    }else if(k === "outreach-msg"){
+      if(st.msg !== lastMsg){ lastMsg = st.msg; queue({ msg: st.msg }); }
+    }
+  };
+
+  // Note input (saare sections me ek hi handler)
+  document.addEventListener("change", e=>{
+    const ni = e.target.closest && e.target.closest(".noteinp");
+    if(!ni) return;
+    const c = ni.closest(".card"); if(!c) return;
+    st.notes[c.dataset.d] = ni.value.trim().slice(0,300);
+    save("outreach-notes", JSON.stringify(st.notes));
+    document.querySelectorAll('.card[data-d="'+c.dataset.d+'"] .noteinp').forEach(x=>{ if(x!==ni) x.value = ni.value; });
+  });
+
+  // Digital Card changes poll karke bhejo (fields/design/logo)
+  setInterval(()=>{
+    const c = cardLocal(); if(!c) return;
+    const cj = JSON.stringify(c);
+    if(lastCardJson && cj !== lastCardJson){ lastCardJson = cj; queue({ card: c }); }
+    else if(!lastCardJson) lastCardJson = cj;
+  }, 3000);
+
+  const start = ()=>{ pull(true); };
+  if(document.documentElement.classList.contains("hedged-locked")){
+    document.addEventListener("hedged-unlocked", start, { once:true });
+    setPill("☁ Sync: password ke baad ON hoga");
+  }else start();
+  setInterval(()=>pull(false), 12000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) pull(false); });
+  window.addEventListener("focus", ()=>pull(false));
 })();
 
 // Copy/inspect rok (deterrent hai, public page ka data pura chhupana possible nahi)
