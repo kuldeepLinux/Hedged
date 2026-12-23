@@ -789,6 +789,22 @@ body.dc-scan .dc-backbtn.bottom{position:static;align-self:stretch;justify-conte
 body.dc-scan .dc-sec{border-radius:26px;padding:20px 16px 16px}
 body.dc-scan .dc-row,body.dc-scan .dc-soc{min-height:58px}
 body.dc-scan .dc-makeown{min-height:52px;font-weight:850}
+
+/* ===== Skills polish: design-system tokens + 60fps (transform/opacity only) + polish ===== */
+:root{--hb-tap:44px;--hb-radius:16px;--hb-ease:cubic-bezier(.22,1,.36,1);--hb-shadow:0 10px 28px rgba(2,6,23,.12)}
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+button,a,input,select,textarea{touch-action:manipulation}
+button{transition:transform .16s var(--hb-ease),opacity .16s var(--hb-ease)}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(56,189,248,.65);outline-offset:2px}
+input,select,textarea{font-size:16px}/* iPhone par tap par zoom nahi hoga */
+.card{border-radius:var(--hb-radius);box-shadow:var(--hb-shadow)}
+.dc-name,.dc-biz,.dc-back-biz{text-wrap:balance;overflow-wrap:anywhere}
+.dc-flipwrap{will-change:transform}
+body.dc-scan .dc-row,body.dc-scan .dc-soc{transition:transform .16s var(--hb-ease)}
+body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
 
@@ -1074,7 +1090,7 @@ function setup(){
   cwrap.addEventListener("change",e=>{st.cat=e.target.value;renderList();});
   document.getElementById("area").addEventListener("change",e=>{st.area=e.target.value;renderList();});
   document.getElementById("statusf").addEventListener("change",e=>{st.sf=e.target.value;renderList();});
-  document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value.trim();renderList();});
+  let _qT;document.getElementById("q").addEventListener("input",e=>{clearTimeout(_qT);const v=e.target.value.trim();_qT=setTimeout(()=>{st.q=v;renderList();},120);});
   document.getElementById("msgbox").addEventListener("input",e=>{
     st.msg = e.target.value || DEFAULT_MSG; save("outreach-msg", st.msg);
     const byD = {}; LEADS.forEach(l=>byD[dig(l.p)]=l);
