@@ -3,7 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+/* Digital Card compact: chhota business-card size, premium graphics same */
+.dc-stage{max-width:430px;width:100%;margin:0 auto;padding:4px 2px}
+.dcard{padding:16px;min-height:0;border-radius:18px;gap:10px!important}
+.dcard .dc-top{gap:10px!important}
+.dcard[data-layout=glass] .dc-top{padding:10px;border-radius:13px}
+.dc-avatar{width:46px;height:46px;border-radius:13px;font-size:19px}
+.dcard[data-layout=sidebar]{grid-template-columns:64px 1fr;gap:12px}
+.dcard[data-layout=sidebar] .dc-avatar{width:56px;height:56px}
+.dc-name{font-size:21px}
+.dcard[data-layout=bold] .dc-name,.dcard[data-layout=minimal] .dc-name{font-size:22px}
+.dc-biz{font-size:13px}
+.dc-tag{font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dc-rows{gap:3px;font-size:11.5px;min-width:0}
+.dc-rows div{padding:3px 7px;border-radius:7px;gap:6px;line-height:1.25}
+.dc-rows span:first-child{width:17px}
+.dc-chips{gap:5px}
+.dc-chips span{font-size:10px;padding:3px 8px}
+.dcard .dc-socials{gap:5px;font-size:10.5px}.dcard .dc-socials a{padding:3px 8px}
+.dc-qrwrap{gap:3px;font-size:9.5px}
+.dc-qr{padding:5px;border-radius:9px;min-width:76px;min-height:76px}
+.dc-qr img,.dc-qr canvas{width:76px!important;height:76px!important}
+.dc-foot{font-size:9px}
+.dcard[data-layout=diagonal] .dc-top{margin-top:14px}
+.dcard[data-layout=diagonal] .dc-qrwrap{margin-top:-52px}
+.dc-alldetails{max-width:430px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.dc-alldetails div,.dc-alldetails a{display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
+.dc-alldetails span:first-child{flex:none;width:20px;text-align:center}
+</style>
 <title>Outreach desk</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
@@ -251,13 +279,13 @@ img,a{-webkit-user-drag:none}
   <button class="dcbtn" id="dcToggle" type="button" aria-expanded="false">💳 Digital Card<small>Naam, number, website, social — ek card, ek QR. Scan karte hi sab khul jayega</small></button>
   <section class="dc-panel" id="dcPanel" hidden aria-label="Digital Card">
     <button class="btn" id="dcBack" type="button">⬅ Back</button>
-    <div><h2>💳 Digital Card</h2><p class="dc-sub">Details bharo, design chuno, card ready. QR scan karne se contact phone me save ho jayega. Tumhara card isi phone me save rehta hai.</p></div>
+    <div><h2>💳 Digital Card</h2><p class="dc-sub">Details bharo, design chuno, card ready. QR scan karne se pura card khul jayega. Tumhara card isi phone me save rehta hai.</p></div>
     <div class="dc-stage"><div class="dcard" id="dcCard" data-layout="glass">
       <div class="dc-top"><div class="dc-avatar" id="dcAvatar">?</div><div><div class="dc-name" id="dcPvName">Your Name</div><div class="dc-biz" id="dcPvBiz"></div><div class="dc-tag" id="dcPvTag"></div></div></div>
       <div class="dc-rows" id="dcPvRows"></div>
       <div class="dc-chips" id="dcPvChips"></div>
       <div class="dc-socials" id="dcPvSocials"></div>
-      <div class="dc-qrwrap"><div class="dc-qr" id="dcQr">QR yahan aayega</div><div>Scan — Save Contact</div></div>
+      <div class="dc-qrwrap"><div class="dc-qr" id="dcQr">QR yahan aayega</div><div>Scan — Card Khulega</div></div>
       <div class="dc-foot">Digital Card</div>
     </div></div>
     <div class="dc-tplbar"><button class="btn" id="dcPrevTpl" type="button">⬅ Previous</button><span class="dc-tplcount" id="dcTplCount">Design 1/100</span><button class="btn" id="dcNextTpl" type="button">Next Design ➡</button></div>
@@ -527,25 +555,37 @@ setup();
   const urlOf=u=>{u=(u||"").trim();if(!u)return "";return /^https?:\/\//i.test(u)?u:"https://"+u;};
   const phoneIntl=p=>{p=(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return "";if(p.startsWith("+"))return d;if(d.length===10)return "91"+d;if(d.length===11&&d.startsWith("0"))return "91"+d.slice(1);return d;};
   const vEsc=s=>String(s||"").replace(/[^\x20-\x7E]/g,"-").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
-  function vcard(o){
-    const lines=["BEGIN:VCARD","VERSION:3.0"];
-    if(o.name||o.business)lines.push("FN:"+vEsc(o.name||o.business));
-    if(o.business)lines.push("ORG:"+vEsc(o.business));
-    if(o.tagline)lines.push("TITLE:"+vEsc(o.tagline));
-    [o.phone,o.phone2,o.phone3].forEach(ph=>{if(ph)lines.push("TEL;TYPE=CELL:+"+phoneIntl(ph));});
-    [o.email,o.email2].forEach(em=>{if(em)lines.push("EMAIL:"+vEsc(em));});
-    [o.website,o.social,o.facebook,o.linkedin,o.threads].forEach(u=>{if(u)lines.push("URL:"+vEsc(urlOf(u)));});
-    [o.address,o.address2].forEach(ad=>{if(ad)lines.push("ADR:;;"+vEsc(ad)+";;;;");});
-    lines.push("END:VCARD");return lines.join("\r\n");
-  }
   function detailsText(o){
     return [o.name,o.business,o.tagline,o.phone&&("📞 "+o.phone),o.phone2&&("📞 "+o.phone2),o.phone3&&("📞 "+o.phone3),o.email&&("✉️ "+o.email),o.email2&&("✉️ "+o.email2),o.website&&("🌐 "+urlOf(o.website)),o.social&&("📸 Instagram: "+urlOf(o.social)),o.facebook&&("👍 Facebook: "+urlOf(o.facebook)),o.linkedin&&("💼 LinkedIn: "+urlOf(o.linkedin)),o.threads&&("🧵 Threads: "+urlOf(o.threads)),o.address&&("📍 "+o.address),o.address2&&("📍 "+o.address2)].filter(Boolean).join("\n");
+  }
+
+  // QR = card link: scan karte hi pura card page buttons ke saath khulta hai.
+  const DC_BASE="https://kuldeeplinux.github.io/Hedged/";
+  const dcStrip=u=>String(u||"").trim().replace(/^https?:\/\/(www\.)?/i,"");
+  function dcIsDefault(o){return F.every(f=>(o[f]||"")===(DC_DEFAULT[f]||""));}
+  function dcEncode(o,tplVal){
+    const vals=F.map(f=>["website","social","facebook","linkedin","threads"].includes(f)?dcStrip(o[f]):(o[f]||""));
+    while(vals.length&&!vals[vals.length-1])vals.pop();
+    return [String(tplVal||0)].concat(vals).map(v=>encodeURIComponent(v).replace(/%20/g,"+").replace(/%2F/g,"/").replace(/%3A/g,":").replace(/%40/g,"@").replace(/%2C/g,",")).join("|");
+  }
+  function dcDecode(str){
+    const parts=String(str||"").split("|").map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
+    const o={};F.forEach((f,i)=>o[f]=parts[i+1]||"");
+    ["website","social","facebook","linkedin","threads"].forEach(f=>{if(o[f])o[f]=urlOf(o[f]);});
+    return {fields:o,tpl:Math.min(99,Math.max(0,parseInt(parts[0],10)||0))};
+  }
+  function cardLink(o){
+    if(dcIsDefault(o))return DC_BASE+(tpl?"?t="+tpl:"")+"#digitalcard";
+    let data=dcEncode(o,tpl), link=DC_BASE+"?c="+data+"#digitalcard";
+    if(link.length>800){const o2=Object.assign({},o,{tagline:""});link=DC_BASE+"?c="+dcEncode(o2,tpl)+"#digitalcard";}
+    if(link.length>800){const o3=Object.assign({},o,{tagline:"",address:(o.address||"").slice(0,90),address2:(o.address2||"").slice(0,90)});link=DC_BASE+"?c="+dcEncode(o3,tpl)+"#digitalcard";}
+    return link;
   }
   function renderQR(o){
     const box=$("dcQr");box.innerHTML="";
     if(!(o.name||o.business||o.phone)){box.textContent="Naam / business bharo, QR ban jayega";return;}
     if(typeof QRCode==="undefined"){box.textContent="QR load nahi hua — net check karke refresh karo";return;}
-    try{new QRCode(box,{text:vcard(o),width:160,height:160,correctLevel:QRCode.CorrectLevel.L});}
+    try{new QRCode(box,{text:cardLink(o),width:160,height:160,correctLevel:QRCode.CorrectLevel.M});}
     catch(e){box.textContent="QR nahi bana — details chhoti karke try karo";}
   }
   function render(){
@@ -562,27 +602,17 @@ setup();
     $("dcPvName").textContent=title;
     $("dcPvBiz").textContent=o.name?o.business:"";
     $("dcPvTag").textContent=o.tagline;
-    const svc=(o.tagline.split("—")[1]||"").split("·").map(x=>x.trim()).filter(Boolean).slice(0,6);
+    const svc=(o.tagline.split("—")[1]||"").split("·").map(x=>x.trim()).filter(Boolean).slice(0,4);
     $("dcPvChips").innerHTML=svc.map(x=>"<span>"+esc(x)+"</span>").join("");
     $("dcAvatar").textContent=title.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
     const rows=[[o.phone,"📞"],[o.phone2,"📞"],[o.phone3,"📞"],[o.email,"✉️"],[o.email2,"✉️"],[o.website,"🌐"],[o.address,"📍"],[o.address2,"📍"]].filter(r=>r[0]);
     const socs=[[o.social,"📸 Instagram"],[o.facebook,"👍 Facebook"],[o.linkedin,"💼 LinkedIn"],[o.threads,"🧵 Threads"]].filter(r=>r[0]);
     $("dcPvSocials").innerHTML=socs.map(r=>'<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+'</a>').join("");
     $("dcPvRows").innerHTML=rows.length?rows.map(r=>"<div><span>"+r[1]+"</span><span>"+esc(r[0])+"</span></div>").join(""):"<div><span>👇</span><span>Neeche details bharo, card yahin banta jayega</span></div>";
-    const intl=phoneIntl(o.phone), acts=[];
-    if(intl)acts.push('<a class="btn" href="tel:+'+intl+'">📞 Call</a>');
-    if(intl)acts.push('<a class="btn wa" href="https://wa.me/'+intl+'" target="_blank" rel="noopener">WhatsApp</a>');
-    if(o.email)acts.push('<a class="btn" href="mailto:'+esc(o.email)+'">✉️ Email</a>');
-    if(o.website)acts.push('<a class="btn" href="'+esc(urlOf(o.website))+'" target="_blank" rel="noopener">🌐 Website</a>');
-    if(o.social)acts.push('<a class="btn" href="'+esc(urlOf(o.social))+'" target="_blank" rel="noopener">📸 Instagram</a>');
-    if(o.facebook)acts.push('<a class="btn" href="'+esc(urlOf(o.facebook))+'" target="_blank" rel="noopener">👍 Facebook</a>');
-    if(o.linkedin)acts.push('<a class="btn" href="'+esc(urlOf(o.linkedin))+'" target="_blank" rel="noopener">💼 LinkedIn</a>');
-    if(o.threads)acts.push('<a class="btn" href="'+esc(urlOf(o.threads))+'" target="_blank" rel="noopener">🧵 Threads</a>');
-    if(o.address||o.business)acts.push('<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address||o.business)+'" target="_blank" rel="noopener">📍 Map</a>');
-    acts.push('<button class="btn" type="button" data-dcact="vcf">💾 Save Contact</button>');
-    acts.push('<button class="btn" type="button" data-dcact="copy">📋 Copy Details</button>');
-    acts.push('<button class="btn" type="button" data-dcact="share">↗ Share</button>');
+    const acts=[];
     acts.push('<button class="btn" type="button" data-dcact="png">🖼 Download PNG</button>');
+    acts.push('<button class="btn" type="button" data-dcact="copy">📋 Copy Details</button>');
+    acts.push('<button class="btn" type="button" data-dcact="share">↗ Share Card</button>');
     $("dcActions").innerHTML=acts.join("");
     clearTimeout(qrTimer);qrTimer=setTimeout(()=>renderQR(o),220);
   }
@@ -602,6 +632,13 @@ setup();
   }
   const own=saved();
   if(own){fill(own.fields);if(typeof own.tpl==="number")tpl=own.tpl;else if(own.design)tpl=Math.max(0,DC_LAYOUTS.indexOf(own.design));}else fill(DC_DEFAULT);
+  // QR scan se aaya shared card: wahi dikhao, saved card overwrite nahi hoga
+  try{
+    const qs=new URLSearchParams(location.search);
+    if(qs.get("c")){const sh=dcDecode(qs.get("c"));fill(sh.fields);tpl=sh.tpl;demo=true;
+      setTimeout(()=>note("📲 QR se khula card — saari details card par hain."),0);}
+    else if(qs.get("t")!==null&&qs.get("t")!==""){fill(DC_DEFAULT);tpl=Math.min(99,Math.max(0,parseInt(qs.get("t"),10)||0));demo=true;}
+  }catch(e){}
   render();
   $("dcToggle").addEventListener("click",()=>{const o=saved();demo=false;if(o){fill(o.fields);if(typeof o.tpl==="number")tpl=o.tpl;}else fill(DC_DEFAULT);note("");openDC();});
   $("dcBack").addEventListener("click",closeDC);
@@ -625,16 +662,9 @@ setup();
   $("dcActions").addEventListener("click",async e=>{
     const b=e.target.closest("[data-dcact]");if(!b)return;
     const o=read(),act=b.dataset.dcact;
-    if(act==="vcf"){
-      const blob=new Blob([vcard(o)],{type:"text/vcard;charset=utf-8"});
-      const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-      a.download=((o.name||o.business||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+".vcf";
-      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-      note("✅ Contact file download ho gayi — kholo, Save dabao.");
-    }
     if(act==="copy"||act==="share"){
       const text=detailsText(o);
-      if(act==="share"&&navigator.share){try{await navigator.share({title:o.business||o.name||"Digital Card",text,url:urlOf(o.website)||undefined});return;}catch(err){if(err&&err.name==="AbortError")return;}}
+      if(act==="share"&&navigator.share){try{await navigator.share({title:o.business||o.name||"Digital Card",text,url:cardLink(o)});return;}catch(err){if(err&&err.name==="AbortError")return;}}
       try{await navigator.clipboard.writeText(text);note("✅ Details copy ho gayi — kahin bhi paste karo.");}
       catch(err){note("Copy nahi hua — browser permission check karo.");}
     }
@@ -664,10 +694,10 @@ setup();
         if(o.tagline)x.fillText(clip(o.tagline,W-tx-300),tx,214);
         const rows=[o.phone,o.phone2,o.phone3,o.email,o.email2,o.website,o.address,o.address2].filter(Boolean);
         x.font="400 33px Arial";x.fillStyle=ink;
-        x.font="400 29px Arial";rows.slice(0,7).forEach((r,i)=>x.fillText(clip(r,640),64,300+i*44));
+        x.font="400 29px Arial";rows.slice(0,8).forEach((r,i)=>x.fillText(clip(r,640),64,292+i*40));
         const qrEl=document.querySelector("#dcQr canvas, #dcQr img");
         if(qrEl){x.fillStyle="#ffffff";x.fillRect(W-286,H-286,222,222);x.drawImage(qrEl,W-274,H-274,198,198);
-          x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan — Save Contact",W-175,H-34);x.textAlign="left";}
+          x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan — Card Khulega",W-175,H-34);x.textAlign="left";}
         x.fillStyle=sub;x.font="700 22px Arial";x.fillText("D I G I T A L   C A R D",64,H-40);
         const a=document.createElement("a");a.href=cv.toDataURL("image/png");
         a.download=((o.name||o.business||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+".png";
