@@ -845,7 +845,7 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
 (function(){
   var H="60fe74406e7f353ed979f350f2fbb6a2e8690a5fa7d1b0c32983d1d8b3f95f67";
   var scan=false;try{scan=new URLSearchParams(location.search).get("scan")==="1";}catch(e){}
-  var ok=false;try{ok=localStorage.getItem("hedged-unlock")===H;}catch(e){}
+  var ok=false;try{ok=localStorage.getItem("hedged-unlock")===H&&!!localStorage.getItem("hedged-sync-pw");}catch(e){}
   if(!scan&&!ok)document.documentElement.classList.add("hedged-locked");
   window.__hedgedGate={hash:H,scan:scan};
 })();
@@ -2292,22 +2292,55 @@ function render(r,s){
 }
 async function runOne(s,url){
  var pw="";try{pw=localStorage.getItem("hedged-sync-pw")||"";}catch(e){}
- var res=await fetch("https://hedged-sync.hexbytes.workers.dev/pagespeed?strategy="+s+"&url="+encodeURIComponent(url),
-   {headers:{"X-Hedged-Password":pw}});
- var d=await res.json().catch(function(){return {};});
- if(!res.ok)throw new Error(d.error||("HTTP "+res.status));
- return d;
-}
-$("psRun").addEventListener("click",async function(){
- var url=$("psUrl").value.trim();if(!url)return;if(!/^https?:\/\//i.test(url))url="https://"+url;
- $("psRun").disabled=true;cache={};$("psOut").innerHTML="";
+ if(!pw){var e0=new Error("Password session khatam hai — ek baar password daal do, phir Analyze dabao.");e0.code=401;throw e0;}
+ var ctl=("AbortController" in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort();},30000):null;
  try{
-  $("psStatus").textContent="⏳ Speed test ho raha hai (Mobile + Desktop)… kuch second lagega";
-  var both=await Promise.all([runOne("mobile",url),runOne("desktop",url)]);
-  cache.mobile=both[0];cache.desktop=both[1];render(cache[strategy],strategy);
-  $("psStatus").textContent="✅ Ho gaya — Mobile/Desktop tab badal ke dekho.";
- }catch(e){$("psStatus").innerHTML='<span class="ps-err">❌ '+esc(e.message)+'</span>';}
- $("psRun").disabled=false;
+  var res=await fetch("https://hedged-sync.hexbytes.workers.dev/pagespeed?strategy="+s+"&url="+encodeURIComponent(url),
+    {headers:{"X-Hedged-Password":pw},cache:"no-store",signal:ctl?ctl.signal:undefined});
+  var d=await res.json().catch(function(){return {};});
+  if(res.status===401){var e1=new Error("Password session khatam hai — ek baar password daal do, phir Analyze dabao.");e1.code=401;throw e1;}
+  if(!res.ok)throw new Error(d.error||("Server error "+res.status+" — dobara Analyze dabao."));
+  if(!d||!Array.isArray(d.metrics)||!Array.isArray(d.opps))throw new Error("Result sahi nahi aaya — dobara Analyze dabao.");
+  return d;
+ }catch(e){
+  if(e&&e.code===401)throw e;
+  if(e&&(e.name==="AbortError"))throw new Error("Test me zyada time lag gaya — internet check karke dobara Analyze dabao.");
+  if(e instanceof TypeError)throw new Error("Server se connection nahi hua — internet check karke dobara Analyze dabao.");
+  throw e;
+ }finally{if(timer)clearTimeout(timer);}
+}
+var psRunning=false;
+$("psRun").addEventListener("click",async function(){
+ if(psRunning)return;
+ var url=$("psUrl").value.trim();
+ if(!url){$("psStatus").innerHTML='<span class="ps-err">❌ Website URL daalo.</span>';$("psUrl").focus();return;}
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+ try{new URL(url);}catch(e){$("psStatus").innerHTML='<span class="ps-err">❌ Sahi website URL daalo.</span>';return;}
+ psRunning=true;$("psRun").disabled=true;$("psRun").textContent="Testing…";cache={};$("psOut").innerHTML="";
+ var first=strategy,second=strategy==="mobile"?"desktop":"mobile",started=Date.now(),errors=[];
+ var tick=setInterval(function(){
+  var sec=Math.max(1,Math.round((Date.now()-started)/1000));
+  $("psStatus").textContent="⏳ Speed test chal raha hai… "+sec+" sec — page band mat karo";
+ },1000);
+ try{
+  $("psStatus").textContent="⏳ Speed test chal raha hai… 1 sec — page band mat karo";
+  try{cache[first]=await runOne(first,url);render(cache[first],first);}catch(e){errors.push(e);if(e.code===401)throw e;}
+  try{cache[second]=await runOne(second,url);if(strategy===second)render(cache[second],second);}catch(e){errors.push(e);if(e.code===401)throw e;}
+  if(cache.mobile||cache.desktop){
+   if(cache[strategy])render(cache[strategy],strategy);
+   $("psStatus").textContent=errors.length?"⚠️ Ek result aa gaya, dusra nahi aaya — tab badal ke dekho ya dobara Analyze dabao.":"✅ Ho gaya — Mobile/Desktop tab badal ke dekho.";
+  }else throw errors[0]||new Error("Result nahi aaya — dobara Analyze dabao.");
+ }catch(e){
+  $("psStatus").innerHTML='<span class="ps-err">❌ '+esc(e.message||"Result nahi aaya — dobara Analyze dabao.")+'</span>';
+  if(e&&e.code===401){
+   try{localStorage.removeItem("hedged-unlock");localStorage.removeItem("hedged-sync-pw");}catch(e2){}
+   document.documentElement.classList.add("hedged-locked");
+   var pwBox=$("hedgedGatePw");if(pwBox)setTimeout(function(){pwBox.focus();},100);
+  }
+ }finally{
+  clearInterval(tick);psRunning=false;$("psRun").disabled=false;$("psRun").textContent="Analyze";
+ }
 });
 })();
 </script>

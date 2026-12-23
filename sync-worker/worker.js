@@ -77,7 +77,7 @@ async function tryGooglePSI(target, strategy) {
     const api = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" +
       encodeURIComponent(target) + "&strategy=" + strategy +
       "&category=performance&category=accessibility&category=best-practices&category=seo";
-    const res = await fetch(api, { signal: AbortSignal.timeout(45000) });
+    const res = await fetch(api, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     const d = await res.json();
     const lh = d.lighthouseResult || {}, cats = lh.categories || {}, aud = lh.audits || {};
@@ -103,7 +103,7 @@ async function ownSpeedCheck(target, strategy) {
     : "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Mobile Safari/537.36";
   const t0 = Date.now();
   const res = await fetch(target, { headers: { "User-Agent": ua, "Accept-Encoding": "gzip, br" },
-    redirect: "follow", signal: AbortSignal.timeout(25000) });
+    redirect: "follow", signal: AbortSignal.timeout(12000) });
   const ttfb = Date.now() - t0;
   const html = await res.text();
   const total = Date.now() - t0;
