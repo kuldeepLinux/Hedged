@@ -123,9 +123,8 @@ body.hv-open .wrap>*:not(#hvPanel){display:none!important}
   <section class="daily" id="hvPanel" hidden aria-label="High Value Leads">
     <button class="save" id="hvBack" type="button">⬅ Back</button>
     <h2>⭐ High Value Leads</h2>
-    <p>Score options ki completeness par hai: Website 25 · Phone 20 · Email 20 · Social 15 · Map 10 · Address 5 · Rating 5. Score 70+ wali leads yahan hain, zyada score pehle.</p>
-    <h3 style="margin:6px 0 0" id="hvDailyHead">🔔 Daily High Value</h3><div class="list" id="hvDailyList"></div>
-    <h3 style="margin:6px 0 0" id="hvPermHead">🇨🇦 Permanent Canada High Value</h3><div class="list" id="hvPermList"></div>
+    <p>Daily + Permanent Canada ek hi list me. Score options ki completeness par hai: Website 25 · Phone 20 · Email 20 · Social 15 · Map 10 · Address 5 · Rating 5. Score 70+ wali leads yahan automatic aa jati hain, zyada score pehle.</p>
+    <h3 style="margin:6px 0 0" id="hvHead">⭐ High Value Leads</h3><div class="list" id="hvList"></div>
   </section>
 
   <section class="progress" aria-label="Progress">
@@ -318,13 +317,15 @@ setup();
 (function(){
   const panel=document.getElementById("hvPanel"), dailyPanel=document.getElementById("dailyPanel");
   let fromDaily=false;
-  const byScore=a=>a.map(l=>({l,s:hvScore(l)})).filter(x=>x.s>=70).sort((a,b)=>b.s-a.s||a.l.n.localeCompare(b.l.n));
-  const dailyHV=byScore(DAILY_LEADS);
-  const permHV=byScore(LEADS.filter(l=>countryOf(l)==="Canada"));
-  document.getElementById("hvDailyHead").textContent="🔔 Daily High Value ("+dailyHV.length+")";
-  document.getElementById("hvPermHead").textContent="🇨🇦 Permanent Canada High Value ("+permHV.length+")";
-  document.getElementById("hvDailyList").innerHTML=dailyHV.map(x=>card(x.l,x.s)).join("");
-  document.getElementById("hvPermList").innerHTML=permHV.map(x=>card(x.l,x.s)).join("");
+  // Ek hi list: Daily leads score 70+ hote hi automatic yahan, Permanent Canada ke sath mili hui.
+  const seen=new Set(), merged=[];
+  [...DAILY_LEADS, ...LEADS.filter(l=>countryOf(l)==="Canada")].forEach(l=>{
+    const k=(l.p||"").replace(/\D/g,"")||l.n.toLowerCase();
+    if(seen.has(k)) return; seen.add(k); merged.push(l);
+  });
+  const allHV=merged.map(l=>({l,s:hvScore(l)})).filter(x=>x.s>=70).sort((a,b)=>b.s-a.s||a.l.n.localeCompare(b.l.n));
+  document.getElementById("hvHead").textContent="⭐ High Value Leads ("+allHV.length+")";
+  document.getElementById("hvList").innerHTML=allHV.map(x=>card(x.l,x.s)).join("");
   function openHV(from){
     fromDaily=!!from;
     dailyPanel.hidden=true; document.body.classList.remove("daily-open");
