@@ -420,7 +420,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
 .card[data-s=no] .stsel{background:var(--bad-bg);color:var(--bad-fg)}
 .noteinp{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px dashed var(--line);font:inherit;font-size:13px;background:transparent;color:var(--fg)}
 .noteinp::placeholder{color:var(--muted)}
-#syncPill{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:9998;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--fg,#111);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(2,6,23,.14)}
+#syncPill{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);right:12px;left:auto;top:auto;z-index:9998;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--fg,#111);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(2,6,23,.14)}
 html.hedged-locked #syncPill{display:none}
 body.dc-scan #syncPill{display:none}
 .empty{padding:30px 0;text-align:center;color:var(--muted)}
@@ -2023,7 +2023,7 @@ setup();
   pill.id = "syncPill";
   document.body.appendChild(pill);
   const setPill = t => { pill.textContent = t; };
-  if(!url){ setPill("☁ Sync: setup baki hai"); return; }
+  if(!url){ setPill("☁ Sync OFF"); return; }
 
   let rev = -1, pending = null, pushTimer = null, busy = false, lastCardJson = "";
   const pw = () => { try{ return localStorage.getItem("hedged-sync-pw") || ""; }catch(e){ return ""; } };
@@ -2086,11 +2086,11 @@ setup();
   }
 
   async function pull(first){
-    if(busy || !pw()){ if(!pw()) setPill("☁ Sync: lock karke password dobara daalo"); return; }
+    if(busy || !pw()){ if(!pw()) setPill("☁ Sync OFF"); return; }
     busy = true;
     try{
       const r = await fetch(url + "/state", { headers: headers(), cache:"no-store" });
-      if(r.status === 401){ setPill("☁ Sync: password match nahi"); return; }
+      if(r.status === 401){ setPill("☁ Sync OFF"); return; }
       if(!r.ok) throw new Error(r.status);
       const state = await r.json();
       if(first){
@@ -2104,24 +2104,24 @@ setup();
       }
       if(state.rev !== rev){ rev = state.rev; applyRemote(state.data); }
       setPill("☁ Sync ON ✓");
-    }catch(e){ setPill("☁ Sync: net issue, retry hoga"); }
+    }catch(e){ setPill("☁ Sync…"); }
     finally{ busy = false; }
   }
 
   async function push(){
     if(!pending || busy) return;
-    if(!pw()){ setPill("☁ Sync: lock karke password dobara daalo"); return; }
+    if(!pw()){ setPill("☁ Sync OFF"); return; }
     const patch = pending; pending = null; busy = true;
     try{
       const r = await fetch(url + "/state", { method:"POST", headers: headers(), body: JSON.stringify({ patch }) });
-      if(r.status === 401){ setPill("☁ Sync: password match nahi"); return; }
+      if(r.status === 401){ setPill("☁ Sync OFF"); return; }
       if(!r.ok) throw new Error(r.status);
       const state = await r.json();
       rev = state.rev; applyRemote(state.data);
       setPill("☁ Sync ON ✓");
     }catch(e){
       pending = Object.assign({}, patch, pending || {});
-      setPill("☁ Sync: net issue, retry hoga");
+      setPill("☁ Sync…");
     }finally{ busy = false; if(pending) schedulePush(4000); }
   }
 
@@ -2174,7 +2174,7 @@ setup();
   const start = ()=>{ pull(true); };
   if(document.documentElement.classList.contains("hedged-locked")){
     document.addEventListener("hedged-unlocked", start, { once:true });
-    setPill("☁ Sync: password ke baad ON hoga");
+    setPill("☁ Sync OFF");
   }else start();
   setInterval(()=>pull(false), 12000);
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) pull(false); });
