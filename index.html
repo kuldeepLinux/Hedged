@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Outreach desk</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
 <meta name="claude:search" content="A mobile call and WhatsApp list of 338 local businesses in West Delhi (interior design, travel, clinics, coaching, finance). Each card has a WhatsApp button with an editable pitch message, the phone number, website, map link and a call status. Search and filter by category or area.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +63,7 @@ label.chk{display:flex;align-items:center;gap:8px;font-size:14px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
 .pitch{align-self:flex-start;font-size:12.5px;font-weight:500;background:var(--none-bg);color:var(--none-fg);padding:3px 9px;border-radius:6px}
 .phone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.num{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;user-select:all}
+.num{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:9px;border:1px solid var(--line);
   background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
@@ -90,6 +92,11 @@ body.daily-open .wrap>*:not(.dailybtn):not(#dailyPanel){display:none!important}
 .hvbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
 .score{align-self:flex-start;font-size:13px;font-weight:700;background:var(--warn-bg);color:var(--warn-fg);padding:4px 10px;border-radius:99px}
 body.hv-open .wrap>*:not(#hvPanel){display:none!important}
+/* Copy protection (deterrent): selection/right-click/long-press band, sirf type karne wale box khule */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,a{-webkit-user-drag:none}
+@media print{body{display:none!important}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -188,7 +195,7 @@ function card(l,score){
   return '<article class="card" data-d="'+d+'" data-s="'+SKEY[s]+'">'+
     '<div><h2>'+esc(l.n)+'</h2><div class="meta"><span>'+esc(l.area)+'</span><span>'+esc(l.cat)+'</span>'+(rating?'<span>'+rating+'</span>':'')+'</div></div>'+
     '<span class="pitch">'+esc(l.pitch)+'</span>'+(score!=null?'<span class="score">⭐ High Value Score '+score+'/100</span>':'')+
-    '<div class="phone"><span class="num">'+esc(l.p)+'</span><button class="btn small copy" type="button" data-n="'+esc(l.p)+'">Copy</button></div>'+
+    '<div class="phone"><span class="num">'+esc(l.p)+'</span></div>'+
     '<div class="btns">'+(hasWhatsApp(l)?'<a class="btn wa" href="'+waLink(l)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
       '<a class="btn" href="tel:+'+(l.cc||"91")+d+'">Call</a>'+
       (l.email?'<a class="btn" href="'+esc(mailLink(l))+'">Email</a>':'')+
@@ -329,6 +336,17 @@ setup();
   if(location.hash==="#highvalue") openHV(false);
   panel.addEventListener("change",e=>{const sel=e.target.closest(".stsel"); if(!sel) return; const c=sel.closest(".card"); st.status[c.dataset.d]=sel.value; save("outreach-status",JSON.stringify(st.status)); c.dataset.s=SKEY[sel.value];});
   panel.addEventListener("click",e=>{const b=e.target.closest(".copy"); if(!b) return; const done=()=>{b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1400);}; try{navigator.clipboard.writeText(b.dataset.n).then(done,()=>{b.textContent="Hold the number to copy";});}catch(err){b.textContent="Hold the number to copy";}});
+})();
+
+// Copy/inspect rok (deterrent hai, public page ka data pura chhupana possible nahi)
+(function(){
+  const editable=e=>e.target.closest&&e.target.closest("input,textarea,select");
+  ["contextmenu","copy","cut","dragstart","selectstart"].forEach(ev=>
+    document.addEventListener(ev,e=>{if(!editable(e))e.preventDefault();},{capture:true}));
+  document.addEventListener("keydown",e=>{
+    const k=(e.key||"").toLowerCase(), mod=e.ctrlKey||e.metaKey;
+    if(e.key==="F12"||(mod&&e.shiftKey&&["i","j","c","k"].includes(k))||(mod&&["u","s","p"].includes(k))||(mod&&!editable(e)&&["c","x","a"].includes(k)))e.preventDefault();
+  },{capture:true});
 })();
 </script>
 
