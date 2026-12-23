@@ -68,16 +68,18 @@ async function readState(env) {
 }
 
 
-// ---- PageSpeed permanent, bina kisi key ke ----
-// Pehle Google PSI keyless try (mile to exact Google score), warna apna
+// ---- PageSpeed: Worker secret PSI_KEY ho to exact Google score ----
+// PSI_KEY sirf Cloudflare Worker secret me rehta hai, page/code/chat me kabhi nahi.
+// Secret na ho to Google keyless try, warna apna
 // server speed check. Apna score sach label ke saath jata hai, Google ka
 // bolke nahi dikhaya jata. User ko key/setup kabhi nahi mangna.
-async function tryGooglePSI(target, strategy) {
+async function tryGooglePSI(target, strategy, env) {
   try {
     const api = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" +
       encodeURIComponent(target) + "&strategy=" + strategy +
-      "&category=performance&category=accessibility&category=best-practices&category=seo";
-    const res = await fetch(api, { signal: AbortSignal.timeout(8000) });
+      "&category=performance&category=accessibility&category=best-practices&category=seo" +
+      (env && env.PSI_KEY ? "&key=" + encodeURIComponent(env.PSI_KEY) : "");
+    const res = await fetch(api, { signal: AbortSignal.timeout(60000) });
     if (!res.ok) return null;
     const d = await res.json();
     const lh = d.lighthouseResult || {}, cats = lh.categories || {}, aud = lh.audits || {};
@@ -155,14 +157,14 @@ async function ownSpeedCheck(target, strategy) {
     ], opps, finalUrl: res.url, fetchTime: new Date().toISOString(), status: res.status };
 }
 
-async function pageSpeed(target, strategy) {
+async function pageSpeed(target, strategy, env) {
   let u;
   try { u = new URL(target); } catch (e) { return { error: "Sahi website URL daalo" }; }
   if (!/^https?:$/.test(u.protocol)) return { error: "Sirf http/https website chalegi" };
   const host = u.hostname.toLowerCase();
   if (host === "localhost" || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/.test(host) || host.endsWith(".local"))
     return { error: "Private/local address check nahi hoga" };
-  const g = await tryGooglePSI(u.href, strategy);
+  const g = await tryGooglePSI(u.href, strategy, env);
   if (g) return g;
   try { return await ownSpeedCheck(u.href, strategy); }
   catch (e) { return { error: "Website khul nahi rahi, URL check karke phir try karo" }; }
@@ -185,7 +187,7 @@ export default {
       if (request.method !== "GET") return new Response(JSON.stringify({ error: "method" }), { status: 405, headers });
       const target = url.searchParams.get("url") || "";
       const strategy = url.searchParams.get("strategy") === "desktop" ? "desktop" : "mobile";
-      const out = await pageSpeed(target, strategy);
+      const out = await pageSpeed(target, strategy, env);
       return new Response(JSON.stringify(out), { status: out.error ? 400 : 200, headers });
     }
     if (url.pathname !== "/state") {

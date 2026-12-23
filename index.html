@@ -2294,7 +2294,7 @@ async function runOne(s,url){
  var pw="";try{pw=localStorage.getItem("hedged-sync-pw")||"";}catch(e){}
  if(!pw){var e0=new Error("Password session khatam hai — ek baar password daal do, phir Analyze dabao.");e0.code=401;throw e0;}
  var ctl=("AbortController" in window)?new AbortController():null;
- var timer=ctl?setTimeout(function(){ctl.abort();},30000):null;
+ var timer=ctl?setTimeout(function(){ctl.abort();},90000):null;
  try{
   var res=await fetch("https://hedged-sync.hexbytes.workers.dev/pagespeed?strategy="+s+"&url="+encodeURIComponent(url),
     {headers:{"X-Hedged-Password":pw},cache:"no-store",signal:ctl?ctl.signal:undefined});
