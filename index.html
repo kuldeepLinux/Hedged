@@ -123,6 +123,9 @@ body.dc-open .wrap>*:not(#dcPanel){display:none!important}
 .dc-qrwrap{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600}
 .dc-qr{background:#fff;padding:7px;border-radius:12px;line-height:0;min-width:104px;min-height:104px;display:flex;align-items:center;justify-content:center;color:#333;font-size:11px;text-align:center}
 .dc-qr img,.dc-qr canvas{width:104px!important;height:104px!important}
+.dc-socials{display:flex;flex-wrap:wrap;gap:7px;font-family:var(--font-body);font-size:12.5px;font-weight:700}
+.dc-socials a{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:5px 11px;opacity:.92}
+.dcard[data-design=glass] .dc-socials,.dcard[data-design=minimal] .dc-socials{grid-column:1/-1}
 .dc-foot{font-size:11px;letter-spacing:.22em;font-weight:700;opacity:.75;text-transform:uppercase}
 /* Design 1: 3D Glass */
 .dcard[data-design=glass]{background:linear-gradient(135deg,#0b1e3a,#123f6d 45%,#0f766e);color:#fff;box-shadow:0 24px 50px rgba(11,30,58,.45);display:grid;grid-template-columns:1fr auto;gap:14px;align-content:space-between}
@@ -196,6 +199,7 @@ img,a{-webkit-user-drag:none}
     <div class="dc-stage"><div class="dcard" id="dcCard" data-design="glass">
       <div class="dc-top"><div class="dc-avatar" id="dcAvatar">?</div><div><div class="dc-name" id="dcPvName">Your Name</div><div class="dc-biz" id="dcPvBiz"></div><div class="dc-tag" id="dcPvTag"></div></div></div>
       <div class="dc-rows" id="dcPvRows"></div>
+      <div class="dc-socials" id="dcPvSocials"></div>
       <div class="dc-qrwrap"><div class="dc-qr" id="dcQr">QR yahan aayega</div><div>Scan — Save Contact</div></div>
       <div class="dc-foot">Digital Card</div>
     </div></div>
@@ -214,8 +218,15 @@ img,a{-webkit-user-drag:none}
       <label>Phone / WhatsApp<input id="dc-phone" type="tel" placeholder="+91 …" autocomplete="tel"></label>
       <label>Email<input id="dc-email" type="email" placeholder="name@business.com" autocomplete="email"></label>
       <label>Website<input id="dc-website" type="url" placeholder="https://…" autocomplete="url"></label>
-      <label>Social link<input id="dc-social" type="url" placeholder="Instagram / Facebook link"></label>
-      <label class="wide">Address<input id="dc-address" type="text" placeholder="Shop / office address, city" autocomplete="street-address"></label>
+      <label>Phone 2<input id="dc-phone2" type="tel" placeholder="+91 …"></label>
+      <label>Phone 3<input id="dc-phone3" type="tel" placeholder="+91 …"></label>
+      <label>Email 2<input id="dc-email2" type="email" placeholder="dusri email"></label>
+      <label>Instagram / Social link<input id="dc-social" type="url" placeholder="Instagram link"></label>
+      <label>Facebook link<input id="dc-facebook" type="url" placeholder="Facebook link"></label>
+      <label>LinkedIn link<input id="dc-linkedin" type="url" placeholder="LinkedIn link"></label>
+      <label>Threads link<input id="dc-threads" type="url" placeholder="Threads link"></label>
+      <label class="wide">Address (India)<input id="dc-address" type="text" placeholder="Shop / office address, city" autocomplete="street-address"></label>
+      <label class="wide">Address 2 (Canada)<input id="dc-address2" type="text" placeholder="Dusra office address"></label>
     </form>
     <div class="dc-actions">
       <button class="btn" id="dcSaveMine" type="button">💾 Ye mera card save karo</button>
@@ -442,14 +453,16 @@ setup();
 
 // Digital Card: alag section, lead data untouched. QR local banta hai (data bahar nahi jata).
 (function(){
-  const F=["name","business","tagline","phone","email","website","social","address"];
+  const F=["name","business","tagline","phone","phone2","phone3","email","email2","website","social","facebook","linkedin","threads","address","address2"];
+  // Default card: Sourav / HexBytes — details hexbytes.in + hexbytes.in/contact se (public)
+  const DC_DEFAULT={name:"Sourav",business:"HexBytes Technologies",tagline:"We Build It. Brand It. Grow It. — Web Development · Digital Marketing · SEO · Graphic Design · Video Editing · Cybersecurity",phone:"+91 9953757593",phone2:"+91 9220422880",phone3:"+91 9990530191",email:"hexbytes.in@gmail.com",email2:"sourabh.chohan@gmail.com",website:"https://hexbytes.in",social:"https://www.instagram.com/hexbytes_official/",facebook:"https://www.facebook.com/profile.php?id=61575276210966",linkedin:"https://www.linkedin.com/company/hex_bytes/",threads:"https://www.threads.net/@hexbytes_official",address:"🇮🇳 A-1/23, 2nd Floor, Main Najafgarh Road, Janakpuri, New Delhi 110058 (Opp. Metro Pillar 624)",address2:"🇨🇦 8436 Somerville Crescent, Surrey, BC V3W 0R6, Canada"};
   const $=id=>document.getElementById(id);
   const panel=$("dcPanel"), cardEl=$("dcCard");
   let design="glass", demo=false, returnTo=null, qrTimer=null;
   const read=()=>{const o={};F.forEach(f=>o[f]=$("dc-"+f).value.trim());return o;};
   const fill=o=>{F.forEach(f=>$("dc-"+f).value=(o&&o[f])||"");};
-  const saved=()=>{try{return JSON.parse(localStorage.getItem("hedged-digital-card")||"null");}catch(e){return null;}};
-  const persist=()=>{try{localStorage.setItem("hedged-digital-card",JSON.stringify({fields:read(),design}));}catch(e){}};
+  const saved=()=>{try{return JSON.parse(localStorage.getItem("hedged-digital-card-v2")||"null");}catch(e){return null;}};
+  const persist=()=>{try{localStorage.setItem("hedged-digital-card-v2",JSON.stringify({fields:read(),design}));}catch(e){}};
   const urlOf=u=>{u=(u||"").trim();if(!u)return "";return /^https?:\/\//i.test(u)?u:"https://"+u;};
   const phoneIntl=p=>{p=(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return "";if(p.startsWith("+"))return d;if(d.length===10)return "91"+d;if(d.length===11&&d.startsWith("0"))return "91"+d.slice(1);return d;};
   const vEsc=s=>String(s||"").replace(/[^\x20-\x7E]/g,"-").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
@@ -458,15 +471,14 @@ setup();
     if(o.name||o.business)lines.push("FN:"+vEsc(o.name||o.business));
     if(o.business)lines.push("ORG:"+vEsc(o.business));
     if(o.tagline)lines.push("TITLE:"+vEsc(o.tagline));
-    if(o.phone)lines.push("TEL;TYPE=CELL:+"+phoneIntl(o.phone));
-    if(o.email)lines.push("EMAIL:"+vEsc(o.email));
-    if(o.website)lines.push("URL:"+vEsc(urlOf(o.website)));
-    if(o.social)lines.push("URL:"+vEsc(urlOf(o.social)));
-    if(o.address)lines.push("ADR:;;"+vEsc(o.address)+";;;;");
+    [o.phone,o.phone2,o.phone3].forEach(ph=>{if(ph)lines.push("TEL;TYPE=CELL:+"+phoneIntl(ph));});
+    [o.email,o.email2].forEach(em=>{if(em)lines.push("EMAIL:"+vEsc(em));});
+    [o.website,o.social,o.facebook,o.linkedin,o.threads].forEach(u=>{if(u)lines.push("URL:"+vEsc(urlOf(u)));});
+    [o.address,o.address2].forEach(ad=>{if(ad)lines.push("ADR:;;"+vEsc(ad)+";;;;");});
     lines.push("END:VCARD");return lines.join("\r\n");
   }
   function detailsText(o){
-    return [o.name,o.business,o.tagline,o.phone&&("📞 "+o.phone),o.email&&("✉️ "+o.email),o.website&&("🌐 "+urlOf(o.website)),o.social&&("🔗 "+urlOf(o.social)),o.address&&("📍 "+o.address)].filter(Boolean).join("\n");
+    return [o.name,o.business,o.tagline,o.phone&&("📞 "+o.phone),o.phone2&&("📞 "+o.phone2),o.phone3&&("📞 "+o.phone3),o.email&&("✉️ "+o.email),o.email2&&("✉️ "+o.email2),o.website&&("🌐 "+urlOf(o.website)),o.social&&("📸 Instagram: "+urlOf(o.social)),o.facebook&&("👍 Facebook: "+urlOf(o.facebook)),o.linkedin&&("💼 LinkedIn: "+urlOf(o.linkedin)),o.threads&&("🧵 Threads: "+urlOf(o.threads)),o.address&&("📍 "+o.address),o.address2&&("📍 "+o.address2)].filter(Boolean).join("\n");
   }
   function renderQR(o){
     const box=$("dcQr");box.innerHTML="";
@@ -484,14 +496,19 @@ setup();
     $("dcPvBiz").textContent=o.name?o.business:"";
     $("dcPvTag").textContent=o.tagline;
     $("dcAvatar").textContent=title.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
-    const rows=[[o.phone,"📞"],[o.email,"✉️"],[o.website,"🌐"],[o.social,"🔗"],[o.address,"📍"]].filter(r=>r[0]);
+    const rows=[[o.phone,"📞"],[o.phone2,"📞"],[o.phone3,"📞"],[o.email,"✉️"],[o.email2,"✉️"],[o.website,"🌐"],[o.address,"📍"],[o.address2,"📍"]].filter(r=>r[0]);
+    const socs=[[o.social,"📸 Instagram"],[o.facebook,"👍 Facebook"],[o.linkedin,"💼 LinkedIn"],[o.threads,"🧵 Threads"]].filter(r=>r[0]);
+    $("dcPvSocials").innerHTML=socs.map(r=>'<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+'</a>').join("");
     $("dcPvRows").innerHTML=rows.length?rows.map(r=>"<div><span>"+r[1]+"</span><span>"+esc(r[0])+"</span></div>").join(""):"<div><span>👇</span><span>Neeche details bharo, card yahin banta jayega</span></div>";
     const intl=phoneIntl(o.phone), acts=[];
     if(intl)acts.push('<a class="btn" href="tel:+'+intl+'">📞 Call</a>');
     if(intl)acts.push('<a class="btn wa" href="https://wa.me/'+intl+'" target="_blank" rel="noopener">WhatsApp</a>');
     if(o.email)acts.push('<a class="btn" href="mailto:'+esc(o.email)+'">✉️ Email</a>');
     if(o.website)acts.push('<a class="btn" href="'+esc(urlOf(o.website))+'" target="_blank" rel="noopener">🌐 Website</a>');
-    if(o.social)acts.push('<a class="btn" href="'+esc(urlOf(o.social))+'" target="_blank" rel="noopener">🔗 Social</a>');
+    if(o.social)acts.push('<a class="btn" href="'+esc(urlOf(o.social))+'" target="_blank" rel="noopener">📸 Instagram</a>');
+    if(o.facebook)acts.push('<a class="btn" href="'+esc(urlOf(o.facebook))+'" target="_blank" rel="noopener">👍 Facebook</a>');
+    if(o.linkedin)acts.push('<a class="btn" href="'+esc(urlOf(o.linkedin))+'" target="_blank" rel="noopener">💼 LinkedIn</a>');
+    if(o.threads)acts.push('<a class="btn" href="'+esc(urlOf(o.threads))+'" target="_blank" rel="noopener">🧵 Threads</a>');
     if(o.address||o.business)acts.push('<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.address||o.business)+'" target="_blank" rel="noopener">📍 Map</a>');
     acts.push('<button class="btn" type="button" data-dcact="vcf">💾 Save Contact</button>');
     acts.push('<button class="btn" type="button" data-dcact="copy">📋 Copy Details</button>');
@@ -515,15 +532,15 @@ setup();
     returnTo=null;window.scrollTo(0,0);
   }
   const own=saved();
-  if(own){fill(own.fields);if(own.design)design=own.design;}
+  if(own){fill(own.fields);if(own.design)design=own.design;}else fill(DC_DEFAULT);
   render();
-  $("dcToggle").addEventListener("click",()=>{const o=saved();demo=false;if(o){fill(o.fields);if(o.design)design=o.design;}note("");openDC();});
+  $("dcToggle").addEventListener("click",()=>{const o=saved();demo=false;if(o){fill(o.fields);if(o.design)design=o.design;}else fill(DC_DEFAULT);note("");openDC();});
   $("dcBack").addEventListener("click",closeDC);
   $("dcForm").addEventListener("input",()=>{render();if(!demo)persist();});
   $("dcForm").addEventListener("submit",e=>e.preventDefault());
   $("dcDesigns").addEventListener("click",e=>{const b=e.target.closest("[data-design]");if(!b)return;design=b.dataset.design;render();if(!demo)persist();});
   $("dcSaveMine").addEventListener("click",()=>{demo=false;persist();note("✅ Save ho gaya — ye card isi phone me rahega.");});
-  $("dcClear").addEventListener("click",()=>{demo=false;fill({});try{localStorage.removeItem("hedged-digital-card");}catch(e){}render();note("Clear ho gaya.");});
+  $("dcClear").addEventListener("click",()=>{demo=false;fill({});persist();render();note("Clear ho gaya.");});
   // Lead card se ek tap demo card
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest(".dc-lead");if(!b)return;
@@ -573,9 +590,9 @@ setup();
         if(o.name&&o.business)x.fillText(clip(o.business,W-tx-300),tx,168);
         x.font="400 30px Arial";x.fillStyle=sub;
         if(o.tagline)x.fillText(clip(o.tagline,W-tx-300),tx,214);
-        const rows=[o.phone,o.email,o.website,o.social,o.address].filter(Boolean);
+        const rows=[o.phone,o.phone2,o.phone3,o.email,o.email2,o.website,o.address,o.address2].filter(Boolean);
         x.font="400 33px Arial";x.fillStyle=ink;
-        rows.slice(0,5).forEach((r,i)=>x.fillText(clip(r,640),64,320+i*52));
+        x.font="400 29px Arial";rows.slice(0,7).forEach((r,i)=>x.fillText(clip(r,640),64,300+i*44));
         const qrEl=document.querySelector("#dcQr canvas, #dcQr img");
         if(qrEl){x.fillStyle="#ffffff";x.fillRect(W-286,H-286,222,222);x.drawImage(qrEl,W-274,H-274,198,198);
           x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan — Save Contact",W-175,H-34);x.textAlign="left";}
