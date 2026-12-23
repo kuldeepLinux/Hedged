@@ -103,20 +103,13 @@ body.hv-open .wrap>*:not(#hvPanel){display:none!important}
   </header>
 
 
-  <button class="dailybtn" id="dailyToggle" type="button" aria-expanded="false">🔔 Daily Leads<small>Roz Canada ki 15–20 nayi leads ka alert</small></button>
+  <button class="dailybtn" id="dailyToggle" type="button" aria-expanded="false">🔔 Daily Leads<small>Roz Canada ki 15–20 nayi leads</small></button>
   <section class="daily" id="dailyPanel" hidden aria-label="Daily Leads">
     <button class="save" id="dailyBack" type="button">⬅ Back — All Leads</button>
     <button class="hvbtn" id="hvToggleDaily" type="button">⭐ High Value Leads<small>Daily + Permanent Canada — sabse achhi leads pehle</small></button>
     <h2>🇨🇦 Daily Canada Leads</h2>
-    <p>Apna email daalo. Roz 15–20 nayi Canada leads (website / SEO / marketing need wali) ka alert setup hoga. Purani 538 leads neeche alag rahengi.</p>
-    <label>Email for daily alert<input id="dailyEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-    <div class="row2">
-      <label>Roz kitni leads?<select id="dailyCount"><option value="15">15 leads</option><option value="20" selected>20 leads</option></select></label>
-      <label>Alert<select id="dailyOn"><option value="on" selected>ON</option><option value="off">OFF</option></select></label>
-    </div>
-    <button class="save" id="dailySave" type="button">Save Daily Alert</button>
-    <div class="ok" id="dailyStatus" role="status"></div>
-    <h3 style="margin:6px 0 0">Today's new leads — 23 Dec 2026 (20)</h3><div class="list" id="dailyList"></div><p class="note">⚠️ Sachi baat: abhi email sirf is browser me save hota hai. Real roz auto email/leads ke liye backend lagega — wo connect hote hi yehi setup live ho jayega. Tab tak nayi leads yahi add hongi.</p>
+    <p>Roz 15–20 nayi Canada leads (website / SEO / marketing need wali). Purani 538 leads alag rahengi.</p>
+    <h3 style="margin:6px 0 0">Today's new leads — 23 Dec 2026 (20)</h3><div class="list" id="dailyList"></div>
   </section>
 
   <button class="hvbtn" id="hvToggle" type="button" aria-expanded="false">⭐ High Value Canada Leads<small>Website + phone + email/social/map wali achhi leads, score ke sath</small></button>
@@ -292,20 +285,12 @@ function setup(){
 }
 setup();
 
-// Daily Leads setup (local only until backend is connected)
+// Daily Leads
 (function(){
-  const KEY="hedged-daily-leads", panel=document.getElementById("dailyPanel"), btn=document.getElementById("dailyToggle");
-  const email=document.getElementById("dailyEmail"), count=document.getElementById("dailyCount"), on=document.getElementById("dailyOn"), status=document.getElementById("dailyStatus");
-  try{const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){email.value=d.email||"";count.value=String(d.count||20);on.value=d.on||"on"; if(d.email) status.textContent="✅ Saved: "+d.email+" · roz "+(d.count||20)+" Canada leads · Alert "+String(d.on||"on").toUpperCase();}}catch(e){}
-  btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;document.body.classList.toggle("daily-open",!panel.hidden);btn.setAttribute("aria-expanded",String(!panel.hidden)); if(!panel.hidden) email.focus();});
+  const panel=document.getElementById("dailyPanel"), btn=document.getElementById("dailyToggle");
+  btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;document.body.classList.toggle("daily-open",!panel.hidden);btn.setAttribute("aria-expanded",String(!panel.hidden));});
   if(location.hash==="#daily"){panel.hidden=false;document.body.classList.add("daily-open");btn.setAttribute("aria-expanded","true");}
   document.getElementById("dailyBack").addEventListener("click",()=>{panel.hidden=true;document.body.classList.remove("daily-open");btn.setAttribute("aria-expanded","false");if(location.hash==="#daily")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"});});
-  document.getElementById("dailySave").addEventListener("click",()=>{
-    const v=email.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){status.textContent="⚠️ Sahi email daalo bhai.";email.focus();return;}
-    try{localStorage.setItem(KEY,JSON.stringify({email:v,count:Number(count.value),on:on.value,country:"Canada",savedAt:new Date().toISOString()}));}catch(e){}
-    status.textContent="✅ Saved: "+v+" · roz "+count.value+" Canada leads · Alert "+on.value.toUpperCase()+" (backend connect hone par email live hoga)";
-  });
   const dl=document.getElementById("dailyList");
   if(dl){ dl.innerHTML=DAILY_LEADS.map(l=>card(l)).join("");
     dl.addEventListener("change",e=>{const sel=e.target.closest(".stsel"); if(!sel) return; const c=sel.closest(".card"); st.status[c.dataset.d]=sel.value; save("outreach-status",JSON.stringify(st.status)); c.dataset.s=SKEY[sel.value];});
