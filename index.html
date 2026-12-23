@@ -975,14 +975,12 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
     </div>
   </section>
 
-  <button class="psbtn" id="psToggle" type="button" aria-expanded="false">⚡ PageSpeed Test<small>Website speed score — Google PageSpeed ka real data, Mobile + Desktop</small></button>
+  <button class="psbtn" id="psToggle" type="button" aria-expanded="false">⚡ PageSpeed Test<small>Website speed score — bina key, permanent, Mobile + Desktop</small></button>
   <section class="ps-panel" id="psPanel" hidden aria-label="PageSpeed Test">
     <button class="btn" id="psBack" type="button">⬅ Back</button>
     <h2>⚡ PageSpeed Test</h2>
-    <p class="ps-sub">Google PageSpeed Insights ka real data — wahi score jo Google deta hai. Mobile / Desktop alag-alag.</p>
+    <p class="ps-sub">Bina key, bina setup — permanent chalta hai. Google mile to Google ka exact score, warna HexBytes server check ka score (sach label ke saath).</p>
     <div class="ps-row"><input id="psUrl" type="url" inputmode="url" placeholder="https://hexbytes.in" value="https://hexbytes.in" aria-label="Website URL"><button class="ps-run" id="psRun" type="button">Analyze</button></div>
-    <div class="ps-keybox">🔑 Google API key (free) — bina key Google 429 quota error deta hai. Key sirf isi phone/browser me save hogi, sirf Google ko jayegi. Chat me key mat bhejo.
-    <input id="psKey" type="password" placeholder="Apni Google PageSpeed API key yahan daalo" autocomplete="off" aria-label="Google API key"></div>
     <div class="ps-tabs"><button id="psTabM" class="on" type="button">📱 Mobile</button><button id="psTabD" type="button">🖥 Desktop</button></div>
     <div class="ps-status" id="psStatus"></div><div id="psOut"></div>
   </section>
@@ -2253,7 +2251,7 @@ setup();
 </script>
 
 <script>
-// PageSpeed Test: Google PSI real data, apna calculation nahi. Key sirf phone me (localStorage), code/chat me nahi.
+// PageSpeed Test: permanent, bina key. Server (hedged-sync worker) check karta hai.
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
@@ -2264,8 +2262,6 @@ function closePS(){panel.hidden=true;document.body.classList.remove("ps-open");b
 btn.addEventListener("click",openPS);
 $("psBack").addEventListener("click",closePS);
 if(location.hash==="#pagespeed")openPS();
-try{$("psKey").value=localStorage.getItem("psiKey")||"";}catch(e){}
-$("psKey").addEventListener("change",function(){try{localStorage.setItem("psiKey",$("psKey").value.trim());}catch(e){}});
 function setTab(s){strategy=s;$("psTabM").classList.toggle("on",s==="mobile");$("psTabD").classList.toggle("on",s==="desktop");if(cache[s])render(cache[s],s);}
 $("psTabM").addEventListener("click",function(){setTab("mobile");});
 $("psTabD").addEventListener("click",function(){setTab("desktop");});
@@ -2288,29 +2284,27 @@ function parsePSI(d){
   metrics:met,opps:opps,finalUrl:lh.finalDisplayedUrl||lh.finalUrl||d.id||"",fetchTime:lh.fetchTime||"",version:lh.lighthouseVersion||"",
   field:(d.loadingExperience&&d.loadingExperience.overall_category)||""};
 }
-function render(d,s){var r=parsePSI(d);
- $("psOut").innerHTML='<div class="ps-meta">'+esc(r.finalUrl)+' · '+s+' · Lighthouse '+esc(r.version)+' · '+esc(r.fetchTime)+(r.field?' · Real users (28 din): '+esc(r.field):'')+'</div>'
+function render(r,s){
+ $("psOut").innerHTML='<div class="ps-meta">'+esc(r.finalUrl)+' · '+s+' · '+esc(r.label||"")+'</div>'
  +'<div class="ps-scores">'+circle("Performance",r.performance)+circle("Accessibility",r.accessibility)+circle("Best Practices",r.bestPractices)+circle("SEO",r.seo)+'</div>'
  +'<h3>Metrics</h3><div class="ps-metrics">'+r.metrics.map(function(m){return '<div class="ps-metric"><span>'+esc(m.lab)+'</span><b style="color:'+(m.score==null?"inherit":color(Math.round(m.score*100)))+'">'+esc(m.val)+'</b></div>';}).join("")+'</div>'
  +'<h3>Kami / Sudhaar ('+r.opps.length+')</h3>'+(r.opps.length?r.opps.map(function(o){return '<div class="ps-audit"><span class="ps-dot" style="background:'+color(Math.round(o.score*100))+'"></span><b>'+esc(o.title)+'</b> '+esc(o.val)+'<small>'+esc(o.desc)+'</small></div>';}).join(""):'<p class="ps-status">Koi badi kami nahi mili 🎉</p>');
 }
-async function runOne(s,url,key){
- var api="https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url="+encodeURIComponent(url)+"&strategy="+s+"&category=performance&category=accessibility&category=best-practices&category=seo";
- var res=await fetch(api,{headers:key?{"X-goog-api-key":key}:{}});
+async function runOne(s,url){
+ var pw="";try{pw=localStorage.getItem("hedged-sync-pw")||"";}catch(e){}
+ var res=await fetch("https://hedged-sync.hexbytes.workers.dev/pagespeed?strategy="+s+"&url="+encodeURIComponent(url),
+   {headers:{"X-Hedged-Password":pw}});
  var d=await res.json().catch(function(){return {};});
- if(!res.ok){var msg=(d&&d.error&&d.error.message)||("HTTP "+res.status);
-  throw new Error(res.status===429&&!key?"Google ne bina key ke quota band kar diya hai (429). Upar apni free Google PageSpeed API key daalo, phir chalega.":msg);}
- if(d.lighthouseResult&&d.lighthouseResult.runtimeError)throw new Error(d.lighthouseResult.runtimeError.message||"Page load nahi hua");
+ if(!res.ok)throw new Error(d.error||("HTTP "+res.status));
  return d;
 }
 $("psRun").addEventListener("click",async function(){
  var url=$("psUrl").value.trim();if(!url)return;if(!/^https?:\/\//i.test(url))url="https://"+url;
- var key=$("psKey").value.trim();try{localStorage.setItem("psiKey",key);}catch(e){}
  $("psRun").disabled=true;cache={};$("psOut").innerHTML="";
  try{
-  for(var i=0;i<2;i++){var s=["mobile","desktop"][i];
-   $("psStatus").textContent="⏳ Google test kar raha hai ("+s+")… 10-30 second lag sakte hain";
-   cache[s]=await runOne(s,url,key);if(s===strategy)render(cache[s],s);}
+  $("psStatus").textContent="⏳ Speed test ho raha hai (Mobile + Desktop)… kuch second lagega";
+  var both=await Promise.all([runOne("mobile",url),runOne("desktop",url)]);
+  cache.mobile=both[0];cache.desktop=both[1];render(cache[strategy],strategy);
   $("psStatus").textContent="✅ Ho gaya — Mobile/Desktop tab badal ke dekho.";
  }catch(e){$("psStatus").innerHTML='<span class="ps-err">❌ '+esc(e.message)+'</span>';}
  $("psRun").disabled=false;
