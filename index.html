@@ -59,6 +59,44 @@ body.dc-scan .dc-stage,body.dc-scan .dc-webbox,body.dc-scan .dc-tplbar,body.dc-s
 .dc-scan-details{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .dc-scan-details div{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-wrap:anywhere}
 .dc-makeown{align-self:center;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px}
+/* Scan page premium sections */
+.dc-scanbox{gap:14px;padding-bottom:8px}
+.dc-scan-profile{border-radius:24px;padding:26px 20px 22px}
+.dc-scan-logo{width:200px;height:84px}
+.dc-scan-name{font-size:28px;letter-spacing:-.01em}
+.dc-sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(2,6,23,.07);animation:dcFadeUp .45s ease both}
+.dc-sec-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 2px 11px}
+.dc-sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.dc-rows{display:flex;flex-direction:column;gap:9px}
+.dc-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--fg);font:inherit;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;text-align:left;transition:transform .15s ease,box-shadow .15s ease}
+.dc-row:active{transform:scale(.985)}
+.dc-row .ic{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+.dc-row .tx{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.dc-row .tx small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.dc-row .go{color:var(--muted);font-weight:800}
+.dc-row.wa{background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:0;box-shadow:0 10px 24px rgba(22,163,74,.32)}
+.dc-row.wa .ic{background:rgba(255,255,255,.22)}
+.dc-row.wa .tx small,.dc-row.wa .go{color:rgba(255,255,255,.85)}
+.dc-row.save{background:linear-gradient(135deg,#0b1e3a,#155e75);color:#fff;border:0}
+.dc-row.save .ic{background:rgba(255,255,255,.2)}
+.dc-row.save .tx small,.dc-row.save .go{color:rgba(255,255,255,.8)}
+.dc-row.mail .ic{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.dc-row.web .ic{background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.dc-row.map .ic{background:linear-gradient(135deg,#e11d48,#f97316)}
+.dc-social{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dc-soc{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--fg);font-weight:800;font-size:13.5px;text-decoration:none;min-width:0}
+.dc-soc:active{transform:scale(.985)}
+.dc-soc .ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff}
+.dc-soc .tx{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.dc-soc .tx small{display:block;font-size:11px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.dc-soc.ig .ic{background:linear-gradient(45deg,#f59e0b,#ec4899 55%,#8b5cf6)}
+.dc-soc.fb .ic{background:linear-gradient(135deg,#1877f2,#0b4ea8)}
+.dc-soc.li .ic{background:linear-gradient(135deg,#0a66c2,#084a8a)}
+.dc-soc.th .ic{background:linear-gradient(135deg,#111,#444)}
+.dc-soc.x .ic{background:linear-gradient(135deg,#000,#333)}
+.dc-soc.yt .ic{background:linear-gradient(135deg,#ff0000,#b91c1c)}
+.dc-addr{padding:11px 13px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere;background:var(--bg,#fff)}
+
 
 .dc-stage{max-width:430px;width:100%;margin:0 auto;padding:4px 2px}
 .dcard{padding:16px;min-height:0;border-radius:18px;gap:10px!important}
@@ -1197,27 +1235,38 @@ setup();
   }
   function renderScan(o){
     const box=$("dcScanBox");if(!scanMode){box.innerHTML="";return;}
-    const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("—")[0]).slice(0,64);
+    const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("\u2014")[0]).slice(0,64);
     let src=logoSrc(o);
     if(!src&&o.website){try{src="https://www.google.com/s2/favicons?domain="+new URL(urlOf(o.website)).hostname+"&sz=256";}catch(e){}}
-    const btns=[];
-    [o.phone,o.phone2,o.phone3].filter(Boolean).forEach(p=>btns.push('<a href="tel:'+esc(p.replace(/[^\d+]/g,""))+'">📞 Call '+esc(dcStripIcons(p))+'</a>'));
-    if(o.phone)btns.push('<a class="primary" href="https://wa.me/'+phoneIntl(o.phone)+'" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>');
-    [o.email,o.email2].filter(Boolean).forEach(e=>btns.push('<a href="mailto:'+esc(dcStripIcons(e))+'">✉️ '+esc(dcStripIcons(e))+'</a>'));
-    if(o.website)btns.push('<a href="'+esc(urlOf(o.website))+'" target="_blank" rel="noopener">🌐 Website</a>');
-    [[o.social,"📸 Instagram"],[o.facebook,"👍 Facebook"],[o.linkedin,"💼 LinkedIn"],[o.threads,"🧵 Threads"],[o.x,"𝕏 X"],[o.youtube,"▶️ YouTube"]].filter(r=>r[0])
-      .forEach(r=>{const h=dcHandle(r[0]);btns.push('<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+(h?" "+esc(h):"")+'</a>');});
-    const mapQ=o.address||o.address2||o.business;
-    if(mapQ)btns.push('<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQ)+'" target="_blank" rel="noopener">📍 Map / Directions</a>');
-    btns.push('<button type="button" id="dcSaveContact">💾 Save Contact</button>');
-    const dets=[o.address,o.address2].filter(Boolean).map(d=>"<div>📍 "+esc(dcCleanText(d))+"</div>").join("");
+    const row=(href,cls,ic,label,sub,ext)=>'<a class="dc-row '+cls+'" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':"")+'><span class="ic">'+ic+'</span><span class="tx">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':"")+'</span><span class="go">\u203a</span></a>';
+    const sec=(icon,name,inner)=>inner?'<section class="dc-sec"><div class="dc-sec-h">'+icon+" "+name+'</div>'+inner+'</section>':"";
+    // Contact: sirf call / WhatsApp / save
+    const contact=[];
+    [o.phone,o.phone2,o.phone3].filter(Boolean).forEach(p=>contact.push(row("tel:"+p.replace(/[^\d+]/g,""),"call","\ud83d\udcde","Call",dcStripIcons(p))));
+    if(o.phone)contact.push(row("https://wa.me/"+phoneIntl(o.phone),"wa","\ud83d\udcac","Chat on WhatsApp",dcStripIcons(o.phone),1));
+    contact.push('<button type="button" class="dc-row save" id="dcSaveContact"><span class="ic">\ud83d\udcbe</span><span class="tx">Save Contact<small>Phone me number save karo</small></span><span class="go">\u203a</span></button>');
+    // Email apna section
+    const mails=[o.email,o.email2].filter(Boolean).map(e=>row("mailto:"+dcStripIcons(e),"mail","\u2709\ufe0f",dcStripIcons(e),"Mail bhejo"));
+    // Website apna section
+    const web=o.website?[row(urlOf(o.website),"web","\ud83c\udf10","Visit Website",dcStripIcons(dcStrip(o.website).replace(/\/$/,"")),1)]:[];
+    // Social Media apna section
+    const socDefs=[[o.social,"ig","\ud83d\udcf8","Instagram"],[o.facebook,"fb","f","Facebook"],[o.linkedin,"li","in","LinkedIn"],[o.threads,"th","@","Threads"],[o.x,"x","\ud835\udd4f","X"],[o.youtube,"yt","\u25b6","YouTube"]];
+    const socs=socDefs.filter(r=>r[0]).map(r=>{const h0=dcHandle(r[0]),h=/\.php|\?/.test(h0)?"":h0;
+      return '<a class="dc-soc '+r[1]+'" href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener"><span class="ic">'+r[2]+'</span><span class="tx">'+r[3]+(h?'<small>'+esc(h)+'</small>':"")+'</span></a>';});
+    // Location apna section
+    const mapQ=dcCleanText(o.address||o.address2||o.business||"");
+    const loc=[o.address,o.address2].filter(Boolean).map(d=>'<div class="dc-addr">\ud83d\udccd '+esc(dcCleanText(d))+'</div>');
+    if(mapQ)loc.push(row("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapQ),"map","\ud83e\udded","Map / Directions","Google Maps me kholo",1));
     const mono=esc(dcStripIcons(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join("")||"?");
     box.innerHTML='<div class="dc-scan-profile"><div class="dc-scan-logo">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.parentNode.textContent=\''+mono+'\'">':mono)+'</div>'
       +'<div class="dc-scan-name">'+esc(title)+'</div>'+(biz?'<div class="dc-scan-biz">'+esc(biz)+'</div>':"")
-      +((o.tagline&&(o.name||o.tagline.includes("—")))?'<div class="dc-scan-tag">'+esc(dcCleanText(o.name?o.tagline:o.tagline.split("—").slice(1).join("—")))+'</div>':"")+'</div>'
-      +'<div class="dc-scan-btns">'+btns.join("")+'</div>'
-      +(dets?'<div class="dc-scan-details">'+dets+'</div>':"")
-      +'<button type="button" class="dc-makeown" id="dcMakeOwn">✨ Create your own Digital Card</button>';
+      +((o.tagline&&(o.name||o.tagline.includes("\u2014")))?'<div class="dc-scan-tag">'+esc(dcCleanText(o.name?o.tagline:o.tagline.split("\u2014").slice(1).join("\u2014")))+'</div>':"")+'</div>'
+      +sec("\ud83d\udcde","Contact",'<div class="dc-rows">'+contact.join("")+'</div>')
+      +sec("\u2709\ufe0f","Email",mails.length?'<div class="dc-rows">'+mails.join("")+'</div>':"")
+      +sec("\ud83c\udf10","Website",web.length?'<div class="dc-rows">'+web.join("")+'</div>':"")
+      +sec("\ud83d\udcf1","Social Media",socs.length?'<div class="dc-social">'+socs.join("")+'</div>':"")
+      +sec("\ud83d\udccd","Location",loc.length?'<div class="dc-rows">'+loc.join("")+'</div>':"")
+      +'<button type="button" class="dc-makeown" id="dcMakeOwn">\u2728 Create your own Digital Card</button>';
     const sc=$("dcSaveContact");
     if(sc)sc.addEventListener("click",()=>{
       const blob=new Blob([vcardText(o)],{type:"text/vcard"});
