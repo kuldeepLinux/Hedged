@@ -706,7 +706,7 @@ setup();
   const DC_DEFAULT={name:"Sourav",business:"HexBytes Technologies",tagline:"We Build It. Brand It. Grow It. — Web Development · Digital Marketing · SEO · Graphic Design · Video Editing · Cybersecurity",phone:"+91 9953757593",phone2:"+91 9220422880",phone3:"+91 9990530191",email:"hexbytes.in@gmail.com",email2:"sourabh.chohan@gmail.com",website:"https://hexbytes.in",social:"https://www.instagram.com/hexbytes_official/",facebook:"https://www.facebook.com/profile.php?id=61575276210966",linkedin:"https://www.linkedin.com/company/hex_bytes/",threads:"https://www.threads.net/@hexbytes_official",address:"🇮🇳 A-1/23, 2nd Floor, Main Najafgarh Road, Janakpuri, New Delhi 110058 (Opp. Metro Pillar 624)",address2:"🇨🇦 8436 Somerville Crescent, Surrey, BC V3W 0R6, Canada",logo:"https://www.hexbytes.in/1.png"};
   const $=id=>document.getElementById(id);
   const panel=$("dcPanel"), cardEl=$("dcCard");
-  let design="glass", tpl=0, demo=false, returnTo=null, qrTimer=null, scanMode=false, uploadedLogo="", flipped=false;
+  let design="glass", tpl=0, demo=false, returnTo=null, qrTimer=null, scanMode=false, uploadedLogo="", flipped=false, dcFmt="png";
   try{uploadedLogo=localStorage.getItem("hedged-dc-logo")||"";}catch(e){}
   const DC_LAYOUTS=["glass","neon","minimal","bold","canva","split","sidebar","centered","diagonal","luxury","corporate","emblem","wave","hexagon","editorial","ticket","blob","gridtech","pastel","retro"];
   const DC_PALETTES=[["#0b1e3a","#0f766e","#38bdf8"],["#1e1b4b","#7c3aed","#f472b6"],["#111827","#b45309","#f59e0b"],["#052e16","#16a34a","#86efac"],["#3b0764","#db2777","#fbbf24"],["#0c4a6e","#0891b2","#67e8f9"],["#450a0a","#dc2626","#fca5a5"],["#172554","#2563eb","#93c5fd"],["#2e1065","#9333ea","#d8b4fe"],["#111111","#374151","#e5e7eb"]];
@@ -834,8 +834,10 @@ setup();
     $("dcPvSocials").innerHTML=socs.map(r=>'<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+'</a>').join("");
     $("dcPvRows").innerHTML=rows.length?rows.map(r=>"<div><span>"+r[1]+"</span><span>"+esc(r[0])+"</span></div>").join(""):"<div><span>👇</span><span>Neeche details bharo, card yahin banta jayega</span></div>";
     const acts=[];
-    acts.push('<button class="btn" type="button" data-dcact="png">🖼 Download Front</button>');
-    acts.push('<button class="btn" type="button" data-dcact="pngback">🖼 Download Back</button>');
+    acts.push('<label style="flex:1 1 30%;display:flex;align-items:center;gap:6px;font-weight:700">Format <select id="dcFmt" style="flex:1;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit">'
+      +["png","jpg","pdf","svg"].map(f=>'<option value="'+f+'"'+(dcFmt===f?" selected":"")+'>'+f.toUpperCase()+'</option>').join("")+'</select></label>');
+    acts.push('<button class="btn" type="button" data-dcact="png">⬇ Download Front</button>');
+    acts.push('<button class="btn" type="button" data-dcact="pngback">⬇ Download Back</button>');
     acts.push('<button class="btn" type="button" data-dcact="copy">📋 Copy Details</button>');
     acts.push('<button class="btn" type="button" data-dcact="share">↗ Share Card</button>');
     $("dcActions").innerHTML=acts.join("");
@@ -891,6 +893,40 @@ setup();
     note("👀 Ye "+l.n+" ka demo card hai — client ko dikhao. Apna card wapas chahiye to Back karke Digital Card button dabao.");
     openDC();
   });
+
+  function dcDownload(blob,name){
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  function dcExport(cv,base){
+    const fmt=dcFmt||"png";
+    if(fmt==="jpg"){cv.toBlob(b=>{dcDownload(b,base+".jpg");note("✅ JPG download ho gaya.");},"image/jpeg",0.92);return;}
+    if(fmt==="svg"){
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+cv.width+'" height="'+cv.height+'" viewBox="0 0 '+cv.width+' '+cv.height+'"><image width="'+cv.width+'" height="'+cv.height+'" href="'+cv.toDataURL("image/png")+'"/></svg>';
+      dcDownload(new Blob([svg],{type:"image/svg+xml"}),base+".svg");note("✅ SVG download ho gaya.");return;
+    }
+    if(fmt==="pdf"){
+      const jpg=cv.toDataURL("image/jpeg",0.92), bin=atob(jpg.split(",")[1]);
+      const img=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+      const W=cv.width,H=cv.height,enc=new TextEncoder(),parts=[];let len=0;const offs=[];
+      const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length;};
+      push("%PDF-1.4\n");
+      const obj=(n,body)=>{offs[n]=len;push(n+" 0 obj\n");push(body);push("\nendobj\n");};
+      obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+      obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+      obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+      offs[4]=len;push("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>\nstream\n");
+      push(img);push("\nendstream\nendobj\n");
+      const content="q "+W+" 0 0 "+H+" 0 0 cm /Im1 Do Q";
+      obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+      const xref=len;let x="xref\n0 6\n0000000000 65535 f \n";
+      for(let i=1;i<=5;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+      push(x+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+      dcDownload(new Blob(parts,{type:"application/pdf"}),base+".pdf");note("✅ PDF download ho gaya.");return;
+    }
+    cv.toBlob(b=>{dcDownload(b,base+".png");note("✅ PNG download ho gaya.");},"image/png");
+  }
+  $("dcActions").addEventListener("change",e=>{if(e.target.id==="dcFmt")dcFmt=e.target.value;});
   $("dcActions").addEventListener("click",async e=>{
     const b=e.target.closest("[data-dcact]");if(!b)return;
     const o=read(),act=b.dataset.dcact;
@@ -916,9 +952,7 @@ setup();
           x.font="700 34px Arial";x.fillStyle=ink;let by=300;
           [o.website&&("🌐 "+dcStrip(o.website).replace(/\/$/,"")),o.phone&&("📞 "+o.phone),o.email&&("✉️ "+o.email)].filter(Boolean)
             .forEach(t=>{x.fillText(clip2(t,W-128),64,by);by+=58;});
-          const a2=document.createElement("a");a2.href=cv.toDataURL("image/png");
-          a2.download=((o.business||o.name||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+"-back.png";
-          document.body.appendChild(a2);a2.click();a2.remove();note("✅ Back PNG download ho gaya.");return;
+          dcExport(cv,((o.business||o.name||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+"-back");return;
         }
         function clip2(t,max){t=String(t||"");while(t.length&&x.measureText(t).width>max)t=t.slice(0,-1);return t;}
         if(design==="neon"){x.strokeStyle="#00e5ff";x.lineWidth=6;x.strokeRect(14,14,W-28,H-28);}
@@ -942,9 +976,7 @@ setup();
         if(qrEl){x.fillStyle="#ffffff";x.fillRect(W-286,H-286,222,222);x.drawImage(qrEl,W-274,H-274,198,198);
           x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan — Card Khulega",W-175,H-34);x.textAlign="left";}
         x.fillStyle=sub;x.font="700 22px Arial";x.fillText("D I G I T A L   C A R D",64,H-40);
-        const a=document.createElement("a");a.href=cv.toDataURL("image/png");
-        a.download=((o.name||o.business||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+".png";
-        document.body.appendChild(a);a.click();a.remove();note("✅ Card PNG download ho gaya.");
+        dcExport(cv,((o.name||o.business||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+"-front");
       }catch(err){note("PNG nahi bana — Screenshot le lo.");}
     }
   });
