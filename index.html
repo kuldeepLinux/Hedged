@@ -593,6 +593,23 @@ body.dc-scan #hedgedLock{display:none}
 #dcCardBack .dc-back-tag{display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:11px!important;line-height:1.35!important;margin-bottom:7px!important;padding-bottom:7px!important;-webkit-line-clamp:1!important}
 #dcCardBack .dc-back-line{font-size:11.5px!important;line-height:1.45!important;padding:1px 0!important}
 #dcCardBack .dc-back-addr{font-size:10.5px!important;line-height:1.35!important;margin-top:4px!important;padding-top:5px!important;-webkit-line-clamp:1!important}
+
+/* Layout logic variants (Canva QR card references: QR ek side white quiet-zone,
+   logo opposite top corner bina box, naam sabse bada, company uske neeche,
+   services chhoti line, margins barabar, text kabhi QR zone me nahi) */
+#dcCard .dc-avatar{display:flex!important}
+#dcCard[data-layout="sidebar"],#dcCard[data-layout="split"],#dcCard[data-layout="ticket"]{grid-template-columns:124px minmax(0,1fr)!important;grid-template-areas:"qr logo" "qr text"!important}
+#dcCard[data-layout="sidebar"] .dc-avatar,#dcCard[data-layout="split"] .dc-avatar,#dcCard[data-layout="ticket"] .dc-avatar{justify-self:end!important;justify-content:flex-end!important}
+#dcCard[data-layout="sidebar"] .dc-avatar img,#dcCard[data-layout="split"] .dc-avatar img,#dcCard[data-layout="ticket"] .dc-avatar img{object-position:right center!important}
+#dcCard[data-layout="sidebar"] .dc-top>div:last-child,#dcCard[data-layout="split"] .dc-top>div:last-child,#dcCard[data-layout="ticket"] .dc-top>div:last-child{text-align:right!important}
+#dcCard[data-layout="centered"] .dc-avatar,#dcCard[data-layout="emblem"] .dc-avatar{justify-self:center!important;justify-content:center!important}
+#dcCard[data-layout="centered"] .dc-avatar img,#dcCard[data-layout="emblem"] .dc-avatar img{object-position:center!important}
+#dcCard[data-layout="centered"] .dc-top>div:last-child,#dcCard[data-layout="emblem"] .dc-top>div:last-child{text-align:center!important}
+#dcCard[data-layout="editorial"] .dc-name,#dcCard[data-layout="luxury"] .dc-name,#dcCard[data-layout="retro"] .dc-name{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:.01em!important}
+#dcCard[data-layout="corporate"] .dc-biz,#dcCard[data-layout="gridtech"] .dc-biz,#dcCard[data-layout="luxury"] .dc-biz{text-transform:uppercase!important;letter-spacing:.14em!important;font-size:11px!important}
+#dcCard[data-layout="minimal"] .dc-tag,#dcCard[data-layout="pastel"] .dc-tag{border-top-style:dashed!important}
+#dcCardBack[data-layout="centered"],#dcCardBack[data-layout="emblem"]{text-align:center!important;align-items:center!important}
+#dcCardBack[data-layout="sidebar"]{padding-left:26px!important}
 </style>
 
 
