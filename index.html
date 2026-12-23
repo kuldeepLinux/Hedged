@@ -500,11 +500,108 @@ img,a{-webkit-user-drag:none}
 #dcClear{color:#dc2626}
 .dc-note{max-width:430px;width:100%;margin:0 auto;text-align:center;font-size:12px}
 @media (max-width:380px){.dc-tplbar .btn,.dc-actions .btn{padding:0 8px;font-size:12px}.dc-tplcount{font-size:10.5px}}
+/* Card text-QR collision pakka fix: logo+QR upar alag zones, text neeche full-width.
+   Text kabhi QR ko touch nahi karega chahe kitna lamba ho (grid areas + 12px gap). */
+#dcCard{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo qr" "text text";column-gap:14px!important;row-gap:14px!important;align-items:start;min-height:0!important}
+#dcCard .dc-top{display:contents!important}
+#dcCard .dc-avatar{grid-area:logo;align-self:center;justify-self:start;max-width:100%}
+#dcCard .dc-top>div:last-child{grid-area:text;min-width:0;max-width:100%}
+#dcCard .dc-qrwrap{grid-area:qr;margin:0!important;align-self:start;justify-self:end;flex:none}
+#dcCard .dc-qr{min-width:92px!important;min-height:92px!important;padding:10px!important}
+#dcCard .dc-qr img,#dcCard .dc-qr canvas{width:92px!important;height:92px!important}
+#dcCard .dc-name,#dcCard .dc-biz,#dcCard .dc-tag{max-width:100%!important;overflow:hidden;overflow-wrap:anywhere;word-break:normal}
+#dcCard .dc-name{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#dcCard .dc-biz{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#dcCard .dc-tag{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#dcCard .dc-rows,#dcCard .dc-chips,#dcCard .dc-socials,#dcCard .dc-foot{display:none!important}
+#dcCardBack .dc-back-biz,#dcCardBack .dc-back-tag,#dcCardBack .dc-back-addr{max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical}
+#dcCardBack .dc-back-biz{-webkit-line-clamp:2}
+#dcCardBack .dc-back-tag{-webkit-line-clamp:2}
+#dcCardBack .dc-back-addr{-webkit-line-clamp:2}
+#dcCardBack .dc-back-line{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Card polish: icons, quotes, dot separators, divider — Canva-style professional */
+#dcCard .dc-tag{margin-top:7px;padding-top:7px;border-top:1px solid rgba(140,140,140,.38);letter-spacing:.01em}
+#dcCard .dc-tag::before{content:"✦ ";opacity:.85}
+#dcCard .dc-biz{margin-top:3px}
+#dcCardBack .dc-back-tag{font-style:italic}
+#dcCardBack .dc-back-tag::before{content:"\201C"}
+#dcCardBack .dc-back-tag::after{content:"\201D"}
+#dcCardBack .dc-back-line{letter-spacing:.01em}
+#dcCardBack .dc-back-addr{letter-spacing:.01em}
+
+/* Password gate premium screen */
+#hedgedGate{display:none}
+html.hedged-locked #hedgedGate{display:flex;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:radial-gradient(420px circle at 85% -10%,rgba(56,189,248,.55),transparent 58%),radial-gradient(360px circle at 0% 110%,rgba(219,39,119,.45),transparent 58%),linear-gradient(140deg,#071633,#0b3b4f 55%,#0f766e)}
+html.hedged-locked .wrap{visibility:hidden}
+.gate-box{width:100%;max-width:340px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);border-radius:22px;padding:28px 24px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.gate-box .gate-ico{font-size:40px;line-height:1}
+.gate-box h2{margin:12px 0 4px;font-size:22px}
+.gate-box p{margin:0 0 18px;font-size:13px;opacity:.85}
+.gate-box input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:16px;text-align:center;outline:none}
+.gate-box input::placeholder{color:rgba(255,255,255,.65)}
+.gate-box button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.gate-box button:active{transform:scale(.98)}
+.gate-err{min-height:18px;margin-top:10px;font-size:13px;font-weight:700;color:#fda4af}
+#hedgedLock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:9998;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--fg,#111);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.14)}
+html.hedged-locked #hedgedLock{display:none}
+body.dc-scan #hedgedLock{display:none}
 </style>
 
 
+<script>
+/* Password gate: sirf SHA-256 hash hai, plain password code me nahi.
+   QR scan page (scan=1) exempt hai taaki card scan karne wale ko details dikhen. */
+(function(){
+  var H="60fe74406e7f353ed979f350f2fbb6a2e8690a5fa7d1b0c32983d1d8b3f95f67";
+  var scan=false;try{scan=new URLSearchParams(location.search).get("scan")==="1";}catch(e){}
+  var ok=false;try{ok=localStorage.getItem("hedged-unlock")===H;}catch(e){}
+  if(!scan&&!ok)document.documentElement.classList.add("hedged-locked");
+  window.__hedgedGate={hash:H,scan:scan};
+})();
+</script>
 </head>
 <body>
+<div id="hedgedGate" role="dialog" aria-label="Password">
+  <form class="gate-box" id="hedgedGateForm">
+    <div class="gate-ico">🔐</div>
+    <h2>Hedged</h2>
+    <p>Password daalo, tool khul jayega</p>
+    <input id="hedgedGatePw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+    <button type="submit">Unlock 🔓</button>
+    <div class="gate-err" id="hedgedGateErr"></div>
+  </form>
+</div>
+<button id="hedgedLock" type="button" title="Lock">🔒 Lock</button>
+<script>
+(function(){
+  var H=window.__hedgedGate?window.__hedgedGate.hash:"";
+  var form=document.getElementById("hedgedGateForm");
+  if(form)form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    var pw=document.getElementById("hedgedGatePw").value;
+    var err=document.getElementById("hedgedGateErr");
+    try{
+      var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw));
+      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      if(hex===H){
+        try{localStorage.setItem("hedged-unlock",H);}catch(e2){}
+        document.documentElement.classList.remove("hedged-locked");
+        err.textContent="";
+      }else{
+        err.textContent="❌ Galat password, phir try karo";
+        document.getElementById("hedgedGatePw").select();
+      }
+    }catch(e3){err.textContent="Browser me unlock nahi ho raha, HTTPS link se kholo";}
+  });
+  var lock=document.getElementById("hedgedLock");
+  if(lock)lock.addEventListener("click",function(){
+    try{localStorage.removeItem("hedged-unlock");}catch(e){}
+    location.reload();
+  });
+})();
+</script>
+
 <div class="wrap">
   <header>
     <h1>Outreach desk</h1>
@@ -854,7 +951,10 @@ setup();
   const urlOf=u=>{u=(u||"").trim();if(!u)return "";return /^https?:\/\//i.test(u)?u:"https://"+u;};
   const phoneIntl=p=>{p=(p||"").trim();let d=p.replace(/\D/g,"");if(!d)return "";if(p.startsWith("+"))return d;if(d.length===10)return "91"+d;if(d.length===11&&d.startsWith("0"))return "91"+d.slice(1);return d;};
 
-  const dcCleanText=t=>String(t||"").replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim();
+  const dcStripIcons=t=>{let x=String(t||"").trim();let prev;
+    do{prev=x;x=x.replace(/^[\s\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D•·✦★☆►▶➤→\-–—|,;:“”"'‘’]+/u,"").trim();}while(x!==prev);
+    return x;};
+  const dcCleanText=t=>dcStripIcons(String(t||"").replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim());
   function dcTitleCase(t){
     t=dcCleanText(t); if(!t)return "";
     const letters=t.replace(/[^A-Za-z]/g,"");
@@ -867,7 +967,7 @@ setup();
     if(parts.length>1&&parts[0].length>=3)t=parts[0];
     const dash=t.split(/\s+[-–—]\s+/).filter(Boolean);
     if(dash.length>1&&dash[0].length>=3&&dash.slice(1).join(" ").length>18)t=dash[0];
-    return dcTitleCase(t).slice(0,64).trim();
+    t=dcTitleCase(t);return t.length>64?t.slice(0,63).trim()+"…":t;
   }
   const dcPhoneKey=p=>{const d=String(p||"").replace(/\D/g,"");return d.length>10?d.slice(-10):d;};
   function dcFmtPhone(p,cc){
@@ -973,9 +1073,9 @@ setup();
     const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("—")[0]).slice(0,64);
     const src=logoSrc(o);
     const btns=[];
-    [o.phone,o.phone2,o.phone3].filter(Boolean).forEach(p=>btns.push('<a href="tel:'+esc(p.replace(/[^\d+]/g,""))+'">📞 Call '+esc(p)+'</a>'));
+    [o.phone,o.phone2,o.phone3].filter(Boolean).forEach(p=>btns.push('<a href="tel:'+esc(p.replace(/[^\d+]/g,""))+'">📞 Call '+esc(dcStripIcons(p))+'</a>'));
     if(o.phone)btns.push('<a class="primary" href="https://wa.me/'+phoneIntl(o.phone)+'" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>');
-    [o.email,o.email2].filter(Boolean).forEach(e=>btns.push('<a href="mailto:'+esc(e)+'">✉️ '+esc(e)+'</a>'));
+    [o.email,o.email2].filter(Boolean).forEach(e=>btns.push('<a href="mailto:'+esc(dcStripIcons(e))+'">✉️ '+esc(dcStripIcons(e))+'</a>'));
     if(o.website)btns.push('<a href="'+esc(urlOf(o.website))+'" target="_blank" rel="noopener">🌐 Website</a>');
     [[o.social,"📸 Instagram"],[o.facebook,"👍 Facebook"],[o.linkedin,"💼 LinkedIn"],[o.threads,"🧵 Threads"],[o.x,"𝕏 X"],[o.youtube,"▶️ YouTube"]].filter(r=>r[0])
       .forEach(r=>{const h=dcHandle(r[0]);btns.push('<a href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener">'+r[1]+(h?" "+esc(h):"")+'</a>');});
@@ -983,7 +1083,7 @@ setup();
     if(mapQ)btns.push('<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQ)+'" target="_blank" rel="noopener">📍 Map / Directions</a>');
     btns.push('<button type="button" id="dcSaveContact">💾 Save Contact</button>');
     const dets=[o.address,o.address2].filter(Boolean).map(d=>"<div>📍 "+esc(dcCleanText(d))+"</div>").join("");
-    const mono=esc((o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?");
+    const mono=esc(dcStripIcons(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join("")||"?");
     box.innerHTML='<div class="dc-scan-profile"><div class="dc-scan-logo">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.parentNode.textContent=\''+mono+'\'">':mono)+'</div>'
       +'<div class="dc-scan-name">'+esc(title)+'</div>'+(biz?'<div class="dc-scan-biz">'+esc(biz)+'</div>':"")
       +((o.tagline&&(o.name||o.tagline.includes("—")))?'<div class="dc-scan-tag">'+esc(dcCleanText(o.name?o.tagline:o.tagline.split("—").slice(1).join("—")))+'</div>':"")+'</div>'
@@ -1015,15 +1115,17 @@ setup();
     $("dcTplCount").textContent="Design "+(tpl+1)+"/100 · "+DC_CATS[tpl%20][1];
     const title=dcTitleCase(o.name||o.business||"Your Name");
     const pvName=$("dcPvName");pvName.textContent=title;
-    pvName.style.fontSize=title.length>38?"15px":title.length>30?"17px":title.length>22?"19px":"";
+    pvName.style.fontSize=title.length>55?"13px":title.length>42?"15px":title.length>32?"16.5px":title.length>24?"18px":title.length>18?"19px":"";
     const bizTxt=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("—")[0]).slice(0,64);
-    const pvBiz=$("dcPvBiz");pvBiz.textContent=bizTxt;
-    pvBiz.style.fontSize=bizTxt.length>42?"11px":bizTxt.length>30?"12px":"";
-    const tagTxt=o.name?dcCleanText((o.tagline||"").split("—")[0]).slice(0,70):"";
-    const pvTag=$("dcPvTag");pvTag.textContent=tagTxt;pvTag.style.display=tagTxt?"":"none";
+    const pvBiz=$("dcPvBiz");const catSrc=((o.business||"")+" "+(o.tagline||"")).toLowerCase();
+    const catIcon=/clinic|hospital|dental|physio|health|medical|doctor|pharma/.test(catSrc)?"🏥 ":/school|college|institute|academy|coaching|education|vidyapeeth/.test(catSrc)?"🎓 ":/gym|fitness|yoga|workout/.test(catSrc)?"🏋️ ":/salon|spa|beauty|hair|skin/.test(catSrc)?"💇 ":/restaurant|cafe|bakery|food|kitchen|hotel/.test(catSrc)?"🍽️ ":/real estate|properties|interior|construction|builder/.test(catSrc)?"🏠 ":/law|advocate|avocat|legal|financial|insurance|wealth/.test(catSrc)?"⚖️ ":/tech|software|digital|marketing|seo|web/.test(catSrc)?"💻 ":"✨ ";
+    pvBiz.textContent=bizTxt?catIcon+bizTxt:"";
+    pvBiz.style.fontSize=bizTxt.length>60?"10.5px":bizTxt.length>45?"11px":bizTxt.length>32?"12px":"";
+    const tagParts=(o.tagline||"").split("—");const tagTxt=(tagParts[1]||(o.name?tagParts[0]:"")||"").split(/[·|•]/).map(x=>dcCleanText(x)).filter(Boolean).join(" • ").slice(0,90);
+    const pvTag=$("dcPvTag");pvTag.textContent=tagTxt;pvTag.style.display=tagTxt?"":"none";pvTag.style.fontSize=tagTxt.length>55?"10px":tagTxt.length>38?"10.5px":"";
     const svc=(o.tagline.split("—")[1]||"").split("·").map(x=>x.trim()).filter(Boolean).slice(0,4);
     $("dcPvChips").innerHTML=svc.map(x=>"<span>"+esc(x)+"</span>").join("");
-    $("dcMono").textContent=(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
+    $("dcMono").textContent=dcStripIcons(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join("")||"?";
     $("dcPvDomain").textContent=o.website?dcStrip(o.website).replace(/\/$/,""):"";
     const lg=$("dcLogo"),ls=logoSrc(o);
     if(ls&&/^https?:/i.test(ls)&&!pngLogoCache[ls]&&!pngLogoPending[ls]){pngLogoPending[ls]=1;
@@ -1032,11 +1134,13 @@ setup();
     if(ls){if(lg.dataset.src!==ls){lg.dataset.src=ls;lg.src=ls;}lg.hidden=false;$("dcMono").style.display="none";
       lg.onerror=()=>{lg.hidden=true;$("dcMono").style.display="";};}
     else{lg.hidden=true;$("dcMono").style.display="";}
-    $("dcBackBiz").textContent=dcCleanBiz(o.business||o.name||"");
-    $("dcBackTag").textContent=dcCleanText(o.tagline||"").slice(0,130);
-    $("dcBackWeb").textContent=o.website?"🌐 "+dcStrip(o.website).replace(/\/$/,""):"";
-    $("dcBackPhone").textContent=o.phone?"📞 "+o.phone:"";
-    $("dcBackEmail").textContent=o.email?"✉️ "+o.email:"";
+    const backBizTxt=dcCleanBiz(o.business||o.name||"");$("dcBackBiz").textContent=backBizTxt;
+    $("dcBackBiz").style.fontSize=backBizTxt.length>55?"15px":backBizTxt.length>40?"17px":backBizTxt.length>28?"19px":"";
+    const backTagTxt=(o.tagline||"").split(/[·|•]/).map(x=>dcCleanText(x)).filter(Boolean).join(" • ").slice(0,130);$("dcBackTag").textContent=backTagTxt;
+    $("dcBackTag").style.fontSize=backTagTxt.length>90?"10.5px":backTagTxt.length>60?"11px":"";
+    $("dcBackWeb").textContent=o.website?"🌐 "+dcStripIcons(dcStrip(o.website).replace(/\/$/,"")):"";
+    $("dcBackPhone").textContent=o.phone?"📞 "+dcStripIcons(o.phone):"";
+    $("dcBackEmail").textContent=o.email?"✉️ "+dcStripIcons(o.email):"";
     $("dcBackAddr").textContent=o.address?"📍 "+dcCleanText(o.address).slice(0,130):"";
     renderScan(o);
     const rows=[[o.phone,"📞"],[o.phone2,"📞"],[o.phone3,"📞"],[o.email,"✉️"],[o.email2,"✉️"],[o.website,"🌐"],[o.address,"📍"],[o.address2,"📍"]].filter(r=>r[0]);
@@ -1216,7 +1320,7 @@ setup();
         const dark=!["minimal","corporate","pastel","editorial","retro"].includes(design), ink=dark?"#ffffff":"#191713", sub=dark?"rgba(255,255,255,.85)":"#4b463c";
         function clip2(t,max){t=String(t||"");while(t.length&&x.measureText(t).width>max)t=t.slice(0,-1);return t;}
         function wrapLines(t,max,maxLines){
-          const words=dcCleanText(t).split(" ").filter(Boolean),lines=[];let line="";
+          const words=[];dcCleanText(t).split(" ").filter(Boolean).forEach(w=>{while(w.length>1&&x.measureText(w).width>max){let i=w.length;while(i>1&&x.measureText(w.slice(0,i)).width>max)i--;words.push(w.slice(0,i));w=w.slice(i);}words.push(w);});const lines=[];let line="";
           words.forEach(w=>{const next=line?line+" "+w:w;
             if(x.measureText(next).width<=max||!line)line=next;else{lines.push(line);line=w;}});
           if(line)lines.push(line);
@@ -1233,7 +1337,7 @@ setup();
           x.strokeStyle=dark?"rgba(255,255,255,.35)":"rgba(0,0,0,.25)";x.lineWidth=2;
           x.beginPath();x.moveTo(64,by+2);x.lineTo(W-64,by+2);x.stroke();
           by+=52;x.font="700 33px Arial";x.fillStyle=ink;
-          [o.website&&("🌐 "+dcStrip(o.website).replace(/\/$/,"")),o.phone&&("📞 "+o.phone),o.email&&("✉️ "+o.email)].filter(Boolean)
+          [o.website&&("🌐 "+dcStripIcons(dcStrip(o.website).replace(/\/$/,""))),o.phone&&("📞 "+dcStripIcons(o.phone)),o.email&&("✉️ "+dcStripIcons(o.email))].filter(Boolean)
             .forEach(t=>{x.fillText(clip2(t,W-128),64,by);by+=54;});
           if(o.address){x.font="600 27px Arial";x.fillStyle=sub;
             wrapLines("📍 "+dcCleanText(o.address),W-128,2).forEach(t=>{x.fillText(t,64,by);by+=38;});}
@@ -1257,16 +1361,19 @@ setup();
           x.beginPath();x.arc(128,128,58,0,7);x.fillStyle=design==="bold"?"#ffffff":"rgba(255,255,255,.2)";x.fill();
           x.fillStyle=design==="bold"?"#be185d":"#ffffff";x.font="700 52px Arial";x.textAlign="center";x.fillText(initials,128,146);x.textAlign="left";tx=216;
         }
-        const clip=(t,max)=>clip2(t,max), textW=W-tx-330;
+        const clip=(t,max)=>clip2(t,max), textW=(W-366)-tx;
         const titleSize=title.length>38?40:title.length>30?46:title.length>22?52:58;
         x.fillStyle=ink;x.font="700 "+titleSize+"px Arial";
         const titleLines=wrapLines(title,textW,2);
         titleLines.forEach((t,i)=>x.fillText(t,tx,ty+i*(titleSize+8)));
         let fy=ty+titleLines.length*(titleSize+8)+6;
         const subtitle=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("—")[0]).slice(0,64);
-        if(subtitle){x.font="600 34px Arial";x.fillStyle=design==="minimal"?"#b45309":sub;
-          wrapLines(subtitle,textW,2).forEach(t=>{x.fillText(t,tx,fy);fy+=42;});}
-        if(o.website){x.font="400 29px Arial";x.fillStyle=sub;
+        if(subtitle){const subSize=subtitle.length>55?27:subtitle.length>40?30:34;x.font="600 "+subSize+"px Arial";x.fillStyle=design==="minimal"?"#b45309":sub;
+          wrapLines(subtitle,textW,2).forEach(t=>{x.fillText(t,tx,fy);fy+=subSize+8;});}
+        const svcTxt=(((o.tagline||"").split("—")[1]||(o.name?(o.tagline||"").split("—")[0]:"")||"")).split(/[·|•]/).map(x=>dcCleanText(x)).filter(Boolean).join(" • ").slice(0,90);
+        if(svcTxt&&fy<H-150){x.font="400 27px Arial";x.fillStyle=sub;
+          wrapLines(svcTxt,textW,2).forEach(t=>{if(fy<H-120){x.fillText(t,tx,fy);fy+=36;}});}
+        if(o.website&&fy<H-110){x.font="400 29px Arial";x.fillStyle=sub;
           x.fillText(clip(dcStrip(o.website).replace(/\/$/,""),textW),tx,fy+8);}
         const qrEl=document.querySelector("#dcQr canvas, #dcQr img");
         if(qrEl){x.fillStyle="#ffffff";x.fillRect(W-330,H-330,274,274);x.imageSmoothingEnabled=false;x.drawImage(qrEl,W-306,H-306,226,226);x.imageSmoothingEnabled=true;
