@@ -35,7 +35,10 @@
 /* Minimal small card face: sirf logo, company, owner, QR, domain */
 .dc-stage{max-width:340px!important}
 .dcard{min-height:212px!important;padding:14px!important}
-.dc-tag,.dc-rows,.dc-chips,.dc-socials,.dc-foot{display:none!important}
+.dcard .dc-tag,.dcard .dc-rows,.dcard .dc-chips,.dcard .dc-socials,.dcard .dc-foot{display:none!important}
+.dc-scanbox .dc-rows{display:flex!important}
+.dc-backbtn{align-self:flex-start;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px rgba(2,6,23,.08)}
+.dc-backbtn:active{transform:scale(.97)}
 .dc-avatar{overflow:hidden;background:#fff!important;width:150px!important;height:54px!important;padding:4px 8px;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;border-radius:12px!important;clip-path:none!important;flex:none}
 .dcard .dc-top{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;text-align:left!important}
 .dc-avatar img{width:100%;height:100%;object-fit:contain;display:block}
@@ -1238,7 +1241,7 @@ setup();
     const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("\u2014")[0]).slice(0,64);
     let src=logoSrc(o);
     if(!src&&o.website){try{src="https://www.google.com/s2/favicons?domain="+new URL(urlOf(o.website)).hostname+"&sz=256";}catch(e){}}
-    const row=(href,cls,ic,label,sub,ext)=>'<a class="dc-row '+cls+'" href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':"")+'><span class="ic">'+ic+'</span><span class="tx">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':"")+'</span><span class="go">\u203a</span></a>';
+    const row=(href,cls,ic,label,sub)=>'<a class="dc-row '+cls+'" href="'+esc(href)+'"><span class="ic">'+ic+'</span><span class="tx">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':"")+'</span><span class="go">\u203a</span></a>';
     const sec=(icon,name,inner)=>inner?'<section class="dc-sec"><div class="dc-sec-h">'+icon+" "+name+'</div>'+inner+'</section>':"";
     // Contact: sirf call / WhatsApp / save
     const contact=[];
@@ -1252,13 +1255,13 @@ setup();
     // Social Media apna section
     const socDefs=[[o.social,"ig","\ud83d\udcf8","Instagram"],[o.facebook,"fb","f","Facebook"],[o.linkedin,"li","in","LinkedIn"],[o.threads,"th","@","Threads"],[o.x,"x","\ud835\udd4f","X"],[o.youtube,"yt","\u25b6","YouTube"]];
     const socs=socDefs.filter(r=>r[0]).map(r=>{const h0=dcHandle(r[0]),h=/\.php|\?/.test(h0)?"":h0;
-      return '<a class="dc-soc '+r[1]+'" href="'+esc(urlOf(r[0]))+'" target="_blank" rel="noopener"><span class="ic">'+r[2]+'</span><span class="tx">'+r[3]+(h?'<small>'+esc(h)+'</small>':"")+'</span></a>';});
+      return '<a class="dc-soc '+r[1]+'" href="'+esc(urlOf(r[0]))+'"><span class="ic">'+r[2]+'</span><span class="tx">'+r[3]+(h?'<small>'+esc(h)+'</small>':"")+'</span></a>';});
     // Location apna section
     const mapQ=dcCleanText(o.address||o.address2||o.business||"");
     const loc=[o.address,o.address2].filter(Boolean).map(d=>'<div class="dc-addr">\ud83d\udccd '+esc(dcCleanText(d))+'</div>');
     if(mapQ)loc.push(row("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapQ),"map","\ud83e\udded","Map / Directions","Google Maps me kholo",1));
     const mono=esc(dcStripIcons(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join("")||"?");
-    box.innerHTML='<div class="dc-scan-profile"><div class="dc-scan-logo">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.parentNode.textContent=\''+mono+'\'">':mono)+'</div>'
+    box.innerHTML='<button type="button" class="dc-backbtn" id="dcScanBack">⬅ Back</button><div class="dc-scan-profile"><div class="dc-scan-logo">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.parentNode.textContent=\''+mono+'\'">':mono)+'</div>'
       +'<div class="dc-scan-name">'+esc(title)+'</div>'+(biz?'<div class="dc-scan-biz">'+esc(biz)+'</div>':"")
       +((o.tagline&&(o.name||o.tagline.includes("\u2014")))?'<div class="dc-scan-tag">'+esc(dcCleanText(o.name?o.tagline:o.tagline.split("\u2014").slice(1).join("\u2014")))+'</div>':"")+'</div>'
       +sec("\ud83d\udcde","Contact",'<div class="dc-rows">'+contact.join("")+'</div>')
@@ -1274,6 +1277,8 @@ setup();
       a.download=((o.name||o.business||"contact").replace(/[^\w\- ]+/g,"").trim()||"contact")+".vcf";
       document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     });
+    const bk=$("dcScanBack");
+    if(bk)bk.addEventListener("click",()=>{if(history.length>1)history.back();else location.href=location.pathname+"#digitalcard";});
     const mo=$("dcMakeOwn");
     if(mo)mo.addEventListener("click",()=>{scanMode=false;document.body.classList.remove("dc-scan");render();window.scrollTo(0,0);});
   }

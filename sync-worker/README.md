@@ -23,3 +23,12 @@ Filters/search har phone ke apne rehte hain (warna ek dusre ki screen hilti rahe
   Lock dabane par hat jata hai. Team ke apne phones ke liye theek hai.
 - Data Cloudflare KV me hai, sirf sahi password wala padh/likh sakta hai.
 - Free tier: Workers 100k request/day, KV 100k read/day — team ke liye kaafi se zyada.
+
+## Data kahan hai, kaise dekhe (Karan ke liye)
+Sab kuch Cloudflare dashboard (dash.cloudflare.com) me saaf naam se milega:
+- **Worker:** Workers & Pages → `hedged-sync` (yehi sync ka server hai)
+- **Data storage:** Workers & Pages → KV → `hedged-sync` namespace → andar ek hi key `hedged-state-v1`
+  (usi me saare leads ka status, notes, pitch message aur Digital Card save hota hai)
+- Data dekhna ho to KV namespace kholo, key `hedged-state-v1` par click karo — JSON dikhega.
+  Wahan kuch edit/delete mat karna, warna team ka sync data ud jayega.
+- Secret `PW_HASH` Worker ki Settings → Variables me hai (sirf password ka hash, asli password kahin nahi).
