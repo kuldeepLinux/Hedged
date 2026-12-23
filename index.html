@@ -20,6 +20,18 @@
 .dc-back-biz{font-size:20px;font-weight:800;line-height:1.15}
 .dc-back-tag{font-size:12.5px;opacity:.88;line-height:1.45}
 .dc-back-line{font-size:13px;font-weight:700;opacity:.95}
+
+/* Final polish: graphics pe focus, motion normal smooth */
+.dc-domain{display:none!important}
+.dcard{box-shadow:0 22px 48px rgba(2,6,23,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.dc-name{font-weight:800}
+.dc-scanbox{animation:dcFadeUp .45s ease both}
+@keyframes dcFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dc-scan-profile{background:radial-gradient(320px circle at 88% -10%,rgba(56,189,248,.65),transparent 58%),radial-gradient(280px circle at 0% 110%,rgba(219,39,119,.55),transparent 58%),linear-gradient(140deg,#071633,#0b3b4f 45%,#0f766e 75%,#4c1d95)}
+.dc-scan-btns a,.dc-scan-btns button{box-shadow:0 6px 18px rgba(2,6,23,.10);transition:transform .15s ease,box-shadow .15s ease}
+.dc-scan-btns a:active,.dc-scan-btns button:active{transform:scale(.98)}
+.dc-back{justify-content:center}
+.dc-back-biz{letter-spacing:-.01em}
 /* Minimal small card face: sirf logo, company, owner, QR, domain */
 .dc-stage{max-width:340px!important}
 .dcard{min-height:196px!important;padding:14px!important}
