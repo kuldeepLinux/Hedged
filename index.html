@@ -101,6 +101,7 @@ body.daily-open .wrap>*:not(.dailybtn):not(#dailyPanel){display:none!important}
 
   <button class="dailybtn" id="dailyToggle" type="button" aria-expanded="false">🔔 Daily Leads<small>Roz Canada ki 15–20 nayi leads ka alert</small></button>
   <section class="daily" id="dailyPanel" hidden aria-label="Daily Leads">
+    <button class="save" id="dailyBack" type="button">⬅ Back — All Leads</button>
     <h2>🇨🇦 Daily Canada Leads</h2>
     <p>Apna email daalo. Roz 15–20 nayi Canada leads (website / SEO / marketing need wali) ka alert setup hoga. Purani 538 leads neeche alag rahengi.</p>
     <label>Email for daily alert<input id="dailyEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
@@ -168,6 +169,7 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 const dig = p => p.replace(/\D/g,"").slice(-10);
 const statusOf = l => st.status[dig(l.p)] || "Not called";
 const pitchText = l => (l.msg||st.msg).replace(/\{pitch\}/g,l.pitch).replace(/\{name\}/g,l.n);
+const hasWhatsApp = l => { const d=dig(l.p); if(d.length!==10) return false; if(String(l.cc||"91")==="1") return !["800","888","877","866","855","844","833","822"].includes(d.slice(0,3)); return true; };
 const waLink = l => "https://wa.me/"+(l.cc||"91")+dig(l.p)+"?text="+encodeURIComponent(pitchText(l));
 const mailLink = l => "mailto:"+l.email+"?subject="+encodeURIComponent("HexBytes services for "+l.n)+"&body="+encodeURIComponent(pitchText(l));
 const socialBtns = l => (l.social||"").split(";").map(s=>s.trim()).filter(Boolean).map(u=>{const lab=/instagram/i.test(u)?"Instagram":/facebook/i.test(u)?"Facebook":/linkedin/i.test(u)?"LinkedIn":/youtube/i.test(u)?"YouTube":"Social";return '<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+lab+"</a>";}).join("");
@@ -180,7 +182,7 @@ function card(l){
     '<div><h2>'+esc(l.n)+'</h2><div class="meta"><span>'+esc(l.area)+'</span><span>'+esc(l.cat)+'</span>'+(rating?'<span>'+rating+'</span>':'')+'</div></div>'+
     '<span class="pitch">'+esc(l.pitch)+'</span>'+
     '<div class="phone"><span class="num">'+esc(l.p)+'</span><button class="btn small copy" type="button" data-n="'+esc(l.p)+'">Copy</button></div>'+
-    '<div class="btns"><a class="btn wa" href="'+waLink(l)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+    '<div class="btns">'+(hasWhatsApp(l)?'<a class="btn wa" href="'+waLink(l)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+
       '<a class="btn" href="tel:+'+(l.cc||"91")+d+'">Call</a>'+
       (l.email?'<a class="btn" href="'+esc(mailLink(l))+'">Email</a>':'')+
       (l.web?'<a class="btn" href="'+esc(l.web)+'" target="_blank" rel="noopener">Website</a>':'')+
@@ -253,7 +255,7 @@ function setup(){
   document.getElementById("msgbox").addEventListener("input",e=>{
     st.msg = e.target.value || DEFAULT_MSG; save("outreach-msg", st.msg);
     const byD = {}; LEADS.forEach(l=>byD[dig(l.p)]=l);
-    document.querySelectorAll(".card").forEach(c=>{const l=byD[c.dataset.d]; if(l) c.querySelector(".wa").href = waLink(l);});
+    document.querySelectorAll(".card").forEach(c=>{const l=byD[c.dataset.d]; const w=c.querySelector(".wa"); if(l&&w) w.href = waLink(l);});
   });
   const list = document.getElementById("list");
   list.addEventListener("change",e=>{
@@ -283,6 +285,7 @@ setup();
   try{const d=JSON.parse(localStorage.getItem(KEY)||"null"); if(d){email.value=d.email||"";count.value=String(d.count||20);on.value=d.on||"on"; if(d.email) status.textContent="✅ Saved: "+d.email+" · roz "+(d.count||20)+" Canada leads · Alert "+String(d.on||"on").toUpperCase();}}catch(e){}
   btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;document.body.classList.toggle("daily-open",!panel.hidden);btn.setAttribute("aria-expanded",String(!panel.hidden)); if(!panel.hidden) email.focus();});
   if(location.hash==="#daily"){panel.hidden=false;document.body.classList.add("daily-open");btn.setAttribute("aria-expanded","true");}
+  document.getElementById("dailyBack").addEventListener("click",()=>{panel.hidden=true;document.body.classList.remove("daily-open");btn.setAttribute("aria-expanded","false");if(location.hash==="#daily")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"});});
   document.getElementById("dailySave").addEventListener("click",()=>{
     const v=email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){status.textContent="⚠️ Sahi email daalo bhai.";email.focus();return;}
