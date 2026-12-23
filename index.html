@@ -234,6 +234,7 @@ body.dc-scan .dc-stage,body.dc-scan .dc-webbox,body.dc-scan .dc-tplbar,body.dc-s
 #dcCard[data-pattern="4"]::after{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 32%),linear-gradient(0deg,rgba(0,0,0,.18),transparent 36%)}
 #dcCard .dc-name{text-shadow:0 1px 10px rgba(0,0,0,.22)}
 #dcCard[data-layout="minimal"] .dc-name,#dcCard[data-layout="corporate"] .dc-name,#dcCard[data-layout="editorial"] .dc-name,#dcCard[data-layout="pastel"] .dc-name,#dcCard[data-layout="retro"] .dc-name{text-shadow:none}
+
 </style>
 <title>Outreach desk</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
@@ -546,6 +547,31 @@ html.hedged-locked .wrap{visibility:hidden}
 #hedgedLock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:9998;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--fg,#111);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.14)}
 html.hedged-locked #hedgedLock{display:none}
 body.dc-scan #hedgedLock{display:none}
+/* ===== Card alignment system (Canva business-card references se) =====
+   Logo top-left zone, QR top-right bada white quiet-zone, text neeche full-width,
+   18px safe margin, naam>company>tagline hierarchy, logo par white plate nahi. */
+.dc-stage{max-width:360px!important}
+#dcCard,#dcCardBack{min-height:240px!important;padding:18px!important;box-sizing:border-box}
+#dcCard{display:grid!important;grid-template-columns:minmax(0,1fr) 160px!important;grid-template-areas:"logo qr" "text text"!important;column-gap:14px!important;row-gap:12px!important;align-items:start!important}
+#dcCard .dc-top{display:contents!important}
+#dcCard .dc-avatar{grid-area:logo;background:transparent!important;width:170px!important;max-width:100%!important;height:56px!important;padding:0!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;align-self:center}
+#dcCard .dc-avatar img{width:auto!important;height:100%!important;max-width:170px!important;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35)) drop-shadow(0 0 1px rgba(0,0,0,.25))}
+#dcCard .dc-avatar #dcMono{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:var(--dca,#38bdf8);color:#0b1e3a;font-weight:800;font-size:21px}
+#dcCard .dc-top>div:last-child{grid-area:text;min-width:0;max-width:100%}
+#dcCard .dc-name{font-size:21px!important;line-height:1.15;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#dcCard .dc-biz{font-size:13.5px!important;line-height:1.3;margin-top:3px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#dcCard .dc-tag{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px!important;line-height:1.4;overflow-wrap:anywhere}
+#dcCard .dc-domain{display:block!important;font-size:11px;font-weight:700;opacity:.8;margin-top:4px;overflow-wrap:anywhere}
+#dcCard .dc-rows,#dcCard .dc-chips,#dcCard .dc-socials,#dcCard .dc-foot{display:none!important}
+#dcCard .dc-qrwrap{grid-area:qr;margin:0!important;align-self:start;justify-self:end;gap:4px;font-size:9.5px;text-align:center}
+#dcCard .dc-qr{background:#fff!important;padding:10px!important;border-radius:4px!important;min-width:160px!important;min-height:160px!important;width:160px;height:160px;box-sizing:border-box;box-shadow:none!important;display:flex;align-items:center;justify-content:center}
+#dcCard .dc-qr img,#dcCard .dc-qr canvas{width:140px!important;height:140px!important;image-rendering:pixelated}
+#dcCardBack{padding:20px!important;gap:6px!important;justify-content:center!important}
+#dcCardBack .dc-back-biz{font-size:20px;line-height:1.2}
+#dcCardBack .dc-back-tag{font-size:12.5px;line-height:1.45}
+#dcCardBack .dc-back-line{font-size:13px;line-height:1.5}
+.dc-scan-logo{background:transparent!important}
+.dc-scan-logo img{filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
 </style>
 
 
@@ -643,7 +669,7 @@ body.dc-scan #hedgedLock{display:none}
       <div class="dc-rows" id="dcPvRows"></div>
       <div class="dc-chips" id="dcPvChips"></div>
       <div class="dc-socials" id="dcPvSocials"></div>
-      <div class="dc-qrwrap"><div class="dc-qr" id="dcQr">QR Code</div><div>Scan to view card</div></div>
+      <div class="dc-qrwrap"><a id="dcQrLink" href="#" aria-label="Open card link" style="display:block;line-height:0;text-decoration:none"><div class="dc-qr" id="dcQr">QR Code</div></a><div>Scan to view card</div></div>
       <div class="dc-foot">Digital Card</div>
     </div><div class="dcard dc-back" id="dcCardBack" data-layout="glass">
       <div class="dc-back-biz" id="dcBackBiz"></div>
@@ -1008,13 +1034,37 @@ setup();
   const DC_BASE="https://kuldeeplinux.github.io/Hedged/";
   const dcStrip=u=>String(u||"").trim().replace(/^https?:\/\/(www\.)?/i,"");
   function dcIsDefault(o){return F.every(f=>f==="logo"?(!o[f]||o[f]===DC_DEFAULT[f]):(o[f]||"")===(DC_DEFAULT[f]||""));}
+  function dcShortSocial(u){try{const p=new URL(urlOf(u)).pathname.split("/").filter(Boolean);return p.length?p[p.length-1].replace(/^@/,""):"";}catch(e){return "";}}
   function dcEncode(o,tplVal){
-    const vals=F.map(f=>["website","social","facebook","linkedin","threads","logo","x","youtube"].includes(f)?dcStrip(o[f]):(o[f]||""));
+    // Compact v2: sirf zaroori fields, social sirf handle — QR ghana nahi, scan easy
+    const vals=[o.name,o.business,(o.tagline||"").slice(0,40),
+      [o.phone,o.phone2,o.phone3].filter(Boolean).map(p=>p.replace(/[^\d+]/g,"")).join(","),
+      [o.email,o.email2].filter(Boolean).join(","),
+      dcStrip(o.website).replace(/\/$/,""),
+      dcShortSocial(o.social),dcShortSocial(o.facebook),dcShortSocial(o.linkedin),
+      dcShortSocial(o.threads),dcShortSocial(o.x),dcShortSocial(o.youtube),
+      (o.address||"").slice(0,60),""];
     while(vals.length&&!vals[vals.length-1])vals.pop();
-    return [String(tplVal||0)].concat(vals).map(v=>encodeURIComponent(v).replace(/%20/g,"+").replace(/%2F/g,"/").replace(/%3A/g,":").replace(/%40/g,"@").replace(/%2C/g,",")).join("|");
+    return "2."+String(tplVal||0)+"."+vals.map(v=>encodeURIComponent(v||"").replace(/%20/g,"+").replace(/%2F/g,"/").replace(/%3A/g,":").replace(/%40/g,"@").replace(/%2C/g,",")).join("|");
   }
   function dcDecode(str){
-    const parts=String(str||"").split("|").map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
+    str=String(str||"");
+    if(str.startsWith("2.")){
+      const rest=str.slice(2), dot=rest.indexOf(".");
+      const tplV=parseInt(rest.slice(0,dot),10)||0;
+      const parts=rest.slice(dot+1).split("|").map(x=>{try{return decodeURIComponent(x.replace(/\+/g," "));}catch(e){return x;}});
+      const ph=(parts[3]||"").split(",").filter(Boolean), em=(parts[4]||"").split(",").filter(Boolean);
+      const soc=(h,dom)=>h?("https://"+dom+"/"+h.replace(/^@/,"")):"";
+      const o={name:parts[0]||"",business:parts[1]||"",tagline:parts[2]||"",
+        phone:ph[0]||"",phone2:ph[1]||"",phone3:ph[2]||"",email:em[0]||"",email2:em[1]||"",
+        website:parts[5]?urlOf(parts[5]):"",social:soc(parts[6],"instagram.com"),
+        facebook:soc(parts[7],"facebook.com"),linkedin:soc(parts[8],"linkedin.com/in"),
+        threads:soc(parts[9],"threads.net/@"),x:soc(parts[10],"x.com"),
+        youtube:parts[11]?("https://youtube.com/@"+parts[11].replace(/^@/,"")):"",
+        address:parts[12]||"",address2:"",logo:parts[13]?urlOf(parts[13]):""};
+      return {fields:o,tpl:Math.min(99,Math.max(0,tplV))};
+    }
+    const parts=str.split("|").map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
     const o={};F.forEach((f,i)=>o[f]=parts[i+1]||"");
     ["website","social","facebook","linkedin","threads","x","youtube"].forEach(f=>{if(o[f])o[f]=urlOf(o[f]);});
     if(o.logo&&!/^data:/i.test(o.logo)&&o.logo!=="hexbytes-logo.png")o.logo=urlOf(o.logo);
@@ -1024,20 +1074,19 @@ setup();
     if(dcIsDefault(o))return DC_BASE+"?scan=1"+(tpl?"&t="+tpl:"")+"#digitalcard";
     let cur=Object.assign({},o), link=DC_BASE+"?scan=1&c="+dcEncode(cur,tpl)+"#digitalcard";
     const shrink=patch=>{cur=Object.assign({},cur,patch);link=DC_BASE+"?scan=1&c="+dcEncode(cur,tpl)+"#digitalcard";};
-    // QR chhota rakho taaki har camera/PhonePe se easily scan ho; pehle kam-zaroori cheezein chhoti karo
-    if(link.length>640&&cur.logo&&cur.logo.length>90)shrink({logo:""});
-    if(link.length>640)shrink({tagline:(cur.tagline||"").slice(0,70)});
-    if(link.length>640)shrink({address:(cur.address||"").slice(0,95),address2:(cur.address2||"").slice(0,60)});
-    if(link.length>640)shrink({tagline:""});
-    if(link.length>640)shrink({address:(cur.address||"").slice(0,70),address2:""});
-    if(link.length>640)shrink({facebook:"",threads:"",x:"",youtube:""});
+    if(link.length>300)shrink({logo:""});
+    if(link.length>300)shrink({tagline:""});
+    if(link.length>300)shrink({address:(cur.address||"").slice(0,45)});
+    if(link.length>300)shrink({facebook:"",threads:"",x:"",youtube:"",linkedin:""});
+    if(link.length>300)shrink({address:"",email2:"",phone3:""});
     return link;
   }
   function renderQR(o){
-    const box=$("dcQr");box.innerHTML="";
-    if(!(o.name||o.business||o.phone)){box.textContent="Add name / business";return;}
+    const box=$("dcQr");
+    if(!(o.name||o.business||o.phone)){box.innerHTML="";box.dataset.link="";box.textContent="Add name / business";return;}
     if(typeof QRCode==="undefined"){box.textContent="QR failed to load";return;}
-    try{new QRCode(box,{text:cardLink(o),width:320,height:320,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+    const link=cardLink(o);const ql=$("dcQrLink");if(ql)ql.href=link;if(box.dataset.link===link&&box.querySelector('canvas,img'))return;box.dataset.link=link;box.innerHTML="";
+    try{new QRCode(box,{text:link,width:520,height:520,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}
     catch(e){box.textContent="QR could not be created";}
   }
 
@@ -1071,7 +1120,8 @@ setup();
   function renderScan(o){
     const box=$("dcScanBox");if(!scanMode){box.innerHTML="";return;}
     const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("—")[0]).slice(0,64);
-    const src=logoSrc(o);
+    let src=logoSrc(o);
+    if(!src&&o.website){try{src="https://www.google.com/s2/favicons?domain="+new URL(urlOf(o.website)).hostname+"&sz=256";}catch(e){}}
     const btns=[];
     [o.phone,o.phone2,o.phone3].filter(Boolean).forEach(p=>btns.push('<a href="tel:'+esc(p.replace(/[^\d+]/g,""))+'">📞 Call '+esc(dcStripIcons(p))+'</a>'));
     if(o.phone)btns.push('<a class="primary" href="https://wa.me/'+phoneIntl(o.phone)+'" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>');
@@ -1130,9 +1180,11 @@ setup();
     const lg=$("dcLogo"),ls=logoSrc(o);
     if(ls&&/^https?:/i.test(ls)&&!pngLogoCache[ls]&&!pngLogoPending[ls]){pngLogoPending[ls]=1;
       dcLogoImage(o).then(im=>{delete pngLogoPending[ls];if(!im||!im.naturalWidth)return;
-        try{const du=dcLogoPngData(im,1200);if(du&&du.length<1200000){pngLogoCache[ls]=du;render();}}catch(e){}});}
+        try{const du=dcLogoPngData(im,800);if(du&&du.length<1200000){pngLogoCache[ls]=du;render();}}catch(e){}});}
     if(ls){if(lg.dataset.src!==ls){lg.dataset.src=ls;lg.src=ls;}lg.hidden=false;$("dcMono").style.display="none";
-      lg.onerror=()=>{lg.hidden=true;$("dcMono").style.display="";};}
+      lg.onerror=()=>{const fav=o.website?(()=>{try{return new URL(urlOf(o.website)).origin+"/favicon.ico";}catch(e){return "";}})():"";
+        if(fav&&lg.dataset.src!==fav){lg.dataset.src=fav;lg.src=fav;}
+        else{lg.hidden=true;$("dcMono").style.display="";}};}
     else{lg.hidden=true;$("dcMono").style.display="";}
     const backBizTxt=dcCleanBiz(o.business||o.name||"");$("dcBackBiz").textContent=backBizTxt;
     $("dcBackBiz").style.fontSize=backBizTxt.length>55?"15px":backBizTxt.length>40?"17px":backBizTxt.length>28?"19px":"";
@@ -1155,7 +1207,7 @@ setup();
     acts.push('<button class="btn" type="button" data-dcact="copy">⧉ Copy</button>');
     acts.push('<button class="btn" type="button" data-dcact="share">↗ Share</button>');
     $("dcActions").innerHTML=acts.join("");
-    clearTimeout(qrTimer);qrTimer=setTimeout(()=>renderQR(o),220);
+    clearTimeout(qrTimer);qrTimer=setTimeout(()=>renderQR(o),40);
   }
   function note(t){$("dcNote").textContent=t||"";}
   function openDC(){
@@ -1195,7 +1247,7 @@ setup();
   $("dcLogoFile").addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];if(!f)return;
     const r=new FileReader();r.onload=()=>{const raw=String(r.result||"");const im=new Image();
-      im.onload=()=>{try{uploadedLogo=dcLogoPngData(im,1200)||raw;}
+      im.onload=()=>{try{uploadedLogo=dcLogoPngData(im,800)||raw;}
         catch(err){uploadedLogo=raw;}
         try{if(uploadedLogo.length<250000)localStorage.setItem("hedged-dc-logo",uploadedLogo);}catch(err){}
         render();note("✅ Logo PNG format me lag gaya card par.");};
@@ -1254,7 +1306,7 @@ setup();
       const tryRoute=async i=>{
         if(done)return;
         const ctl=new AbortController();ctls.push(ctl);
-        const to=setTimeout(()=>ctl.abort(),10000);
+        const to=setTimeout(()=>ctl.abort(),5000);
         try{const res=await fetch(routes[i],{signal:ctl.signal});clearTimeout(to);
           if(res.ok){const blob=await res.blob();
             if(blob&&blob.size>=200&&blob.size<=3000000&&(!blob.type||/image\//i.test(blob.type)||/octet-stream/i.test(blob.type))){
@@ -1263,8 +1315,7 @@ setup();
         }catch(e){clearTimeout(to);}
         finished++;if(finished>=routes.length)finish(null);
       };
-      routes.slice(0,3).forEach((_,i)=>tryRoute(i));
-      routes.slice(3).forEach((_,k)=>setTimeout(()=>{if(!done)tryRoute(k+3);else{finished++;if(finished>=routes.length)finish(null);}},2000+k*700));
+      routes.forEach((_,i)=>tryRoute(i));
     });
   }
   function dcDownload(blob,name){
@@ -1349,19 +1400,20 @@ setup();
         const initials=title.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
         let tx=64,ty=118;
         let logoIm=await dcLogoImage(o);
-        if(logoIm&&logoIm.naturalWidth){const du=dcLogoPngData(logoIm,1200);
+        if(logoIm&&logoIm.naturalWidth){const du=dcLogoPngData(logoIm,800);
           if(du){logoIm=await new Promise(res=>{const im2=new Image();im2.onload=()=>res(im2);im2.onerror=()=>res(logoIm);im2.src=du;});}}
         if(logoIm&&logoIm.naturalWidth){
           const bw=420,bh=120;
           const sc=Math.min((bw-24)/logoIm.naturalWidth,(bh-16)/logoIm.naturalHeight);
           const dw=logoIm.naturalWidth*sc,dh=logoIm.naturalHeight*sc;
-          x.drawImage(logoIm,64+(bw-dw)/2,48+(bh-dh)/2,dw,dh);
+          x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=6;x.shadowOffsetY=2;
+          x.drawImage(logoIm,64+(bw-dw)/2,48+(bh-dh)/2,dw,dh);x.restore();
           ty=238;
         }else if(design!=="minimal"){
           x.beginPath();x.arc(128,128,58,0,7);x.fillStyle=design==="bold"?"#ffffff":"rgba(255,255,255,.2)";x.fill();
           x.fillStyle=design==="bold"?"#be185d":"#ffffff";x.font="700 52px Arial";x.textAlign="center";x.fillText(initials,128,146);x.textAlign="left";tx=216;
         }
-        const clip=(t,max)=>clip2(t,max), textW=(W-366)-tx;
+        const clip=(t,max)=>clip2(t,max), textW=(W-470)-tx;
         const titleSize=title.length>38?40:title.length>30?46:title.length>22?52:58;
         x.fillStyle=ink;x.font="700 "+titleSize+"px Arial";
         const titleLines=wrapLines(title,textW,2);
@@ -1376,8 +1428,10 @@ setup();
         if(o.website&&fy<H-110){x.font="400 29px Arial";x.fillStyle=sub;
           x.fillText(clip(dcStrip(o.website).replace(/\/$/,""),textW),tx,fy+8);}
         const qrEl=document.querySelector("#dcQr canvas, #dcQr img");
-        if(qrEl){x.fillStyle="#ffffff";x.fillRect(W-330,H-330,274,274);x.imageSmoothingEnabled=false;x.drawImage(qrEl,W-306,H-306,226,226);x.imageSmoothingEnabled=true;
-          x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan to view card",W-193,H-24);x.textAlign="left";}
+        if(qrEl){const qs=320,qx=W-64-qs-28,qy=H-64-qs-28;
+          x.fillStyle="#ffffff";x.fillRect(qx-28,qy-28,qs+56,qs+56);
+          x.imageSmoothingEnabled=false;x.drawImage(qrEl,qx,qy,qs,qs);x.imageSmoothingEnabled=true;
+          x.fillStyle=sub;x.font="600 24px Arial";x.textAlign="center";x.fillText("Scan to view card",qx+qs/2,H-24);x.textAlign="left";}
         x.fillStyle=sub;x.font="700 22px Arial";x.fillText("D I G I T A L   C A R D",64,H-40);
         dcExport(cv,((o.name||o.business||"digital-card").replace(/[^\w\- ]+/g,"").trim()||"digital-card")+"-front");
       }catch(err){note("PNG nahi bana — Screenshot le lo.");}
@@ -1395,6 +1449,7 @@ setup();
     out.counts=dcCounts(out.fields);return out;
   }
   async function dcFetchWebsiteCard(url,onStep,opts){
+    opts=opts||{};
     let html=await dcFetchSite(url,onStep);
     if(!html){
       const alt=url.includes("://www.")?url.replace("://www.","://"):url.replace("://","://www.");
@@ -1403,20 +1458,25 @@ setup();
     let out=html?dcParseSite(html,url):dcBasicCard(url);
     out.lists=out.lists||{phones:[out.fields.phone,out.fields.phone2,out.fields.phone3].filter(Boolean),
       emails:[out.fields.email,out.fields.email2].filter(Boolean)};
+    out.counts=dcCounts(out.fields);out.logoPng="";
+    if(opts.onPartial)try{opts.onPartial(out);}catch(e){}
     const f=out.fields;
-    if(html&&(!f.email||!(f.social||f.facebook||f.linkedin||f.threads||f.x||f.youtube)||(!f.address&&(!opts||opts.needAddress!==false))||!f.logo)){
+    const logoJob=(async()=>{
+      if(!out.fields.logo)return;
+      const im=await dcLogoImage(out.fields);
+      if(im&&im.naturalWidth){try{const du=dcLogoPngData(im,800);if(du&&du.length<900000){out.logoPng=du;
+        if(opts.onLogo)opts.onLogo(du,out);}}catch(e){}}
+    })();
+    if(html&&(!f.email||!(f.social||f.facebook||f.linkedin||f.threads||f.x||f.youtube)||(!f.address&&opts.needAddress!==false))){
       for(const path of ["/contact","/contact-us"]){
         if(onStep)onStep(0,0,"contact");
         const h2=await dcFetchSite(url.replace(/\/$/,"")+path);
         if(h2){dcMergeSiteOut(out,dcParseSite(h2,url));break;}
       }
+      out.counts=dcCounts(out.fields);
+      if(opts.onPartial)try{opts.onPartial(out);}catch(e){}
     }
-    out.counts=dcCounts(out.fields);
-    out.logoPng="";
-    if(out.fields.logo){
-      const im=await dcLogoImage(out.fields);
-      if(im&&im.naturalWidth){try{const du=dcLogoPngData(im,1200);if(du&&du.length<900000)out.logoPng=du;}catch(e){}}
-    }
+    await logoJob;
     return out;
   }
   function dcLeadBase(l){
@@ -1457,10 +1517,14 @@ setup();
       linkedin:base.linkedin||web.linkedin||"",threads:base.threads||web.threads||"",
       address,address2,logo:web.logo||base.logo||"",x:base.x||web.x||"",youtube:base.youtube||web.youtube||""};
   }
+  function dcCacheGet(k){try{const v=JSON.parse(localStorage.getItem("hedged-dc-cache:"+k)||"null");
+    if(v&&Date.now()-v.t<7*864e5)return v;}catch(e){}return null;}
+  function dcCacheSet(k,v){try{const str=JSON.stringify(Object.assign({t:Date.now()},v));
+    if(str.length<450000)localStorage.setItem("hedged-dc-cache:"+k,str);}catch(e){}}
   async function dcLeadCard(l,key){
     const seq=++dcLeadSeq, st=$("dcWebStatus");
     demo=true;scanMode=false;document.body.classList.remove("dc-scan");flipped=false;
-    const cached=dcLeadCache[key];
+    const cached=dcLeadCache[key]||dcCacheGet("lead:"+key);
     if(cached){uploadedLogo=cached.logoPng||"";fill(cached.fields);$("dcWebUrl").value=cached.fields.website||"";
       st.textContent=cached.status;note(cached.note);openDC();return;}
     const base=dcLeadBase(l);
@@ -1480,7 +1544,10 @@ setup();
         if(seq!==dcLeadSeq)return;
         st.textContent=kind==="contact"?"⏳ Contact page se bhi details la raha hu…"
           :"⏳ Website se details la raha hu… try "+i+"/"+n+" — logo, number, email, social";
-      },{needAddress:!base.address});
+      },{needAddress:!base.address,
+        onPartial:o2=>{if(seq!==dcLeadSeq)return;fill(dcMergeLeadWeb(l,o2));render();
+          st.textContent="⏳ Details aa gayi, logo load ho raha hai…";},
+        onLogo:du=>{if(seq!==dcLeadSeq)return;uploadedLogo=du;render();}});
       if(seq!==dcLeadSeq)return;
       const fields=dcMergeLeadWeb(l,out), c=dcCounts(fields);
       uploadedLogo=out.logoPng||"";
@@ -1492,6 +1559,7 @@ setup();
         :"✅ Card ready — website se saari details auto-fill ho gayi ("+c.phones+" number, "+c.emails+" email, "+c.socials+" social"+logoNote+").";
       st.textContent=status;note(demoNote);
       dcLeadCache[key]={fields,logoPng:uploadedLogo,status,note:demoNote};
+      dcCacheSet("lead:"+key,dcLeadCache[key]);
       cardEl.scrollIntoView({behavior:"smooth",block:"center"});
     }catch(e){
       if(seq!==dcLeadSeq)return;
@@ -1506,12 +1574,13 @@ setup();
     const clean=t=>String(t||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
     const meta=n=>{const m=html.match(new RegExp('<meta[^>]+(?:property|name)=["\']'+n+'["\'][^>]*>','i'));if(!m)return "";const c=m[0].match(/content=["']([^"']*)["']/i);return c?clean(c[1]):"";};
     const hrefs=[...html.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1].replace(/&amp;/g,"&"));
-    let ldName="",ldTel="",ldEmail="",ldAddr="",founder="",sameAs=[];
+    let ldName="",ldTel="",ldEmail="",ldAddr="",founder="",sameAs=[],ldLogo="";
     [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].forEach(m=>{
       try{const walk=o=>{if(!o||typeof o!=="object")return;
         if(!ldName&&o.name&&typeof o.name==="string")ldName=o.name;
         if(!ldTel&&o.telephone)ldTel=String(o.telephone);
         if(!ldEmail&&o.email)ldEmail=String(o.email);
+        if(!ldLogo&&o.logo)ldLogo=typeof o.logo==="string"?o.logo:(o.logo.url||"");
         if(o.sameAs)sameAs=sameAs.concat([].concat(o.sameAs));
         if(!founder&&(o.founder||o.author||o.employee)){const f=[].concat(o.founder||o.author||o.employee)[0];if(f&&typeof f==="object"&&f.name)founder=f.name;else if(typeof f==="string"&&f.trim().split(/\s+/).length<=4)founder=f;}
         if(!ldAddr&&o.address){const a=o.address;ldAddr=typeof a==="string"?a:[a.streetAddress,a.addressLocality,a.addressRegion,a.postalCode,a.addressCountry].filter(Boolean).join(", ");}
@@ -1540,7 +1609,13 @@ setup();
     let logo="";
     // Sabse bada/high-res logo choose karo: header logo img (srcset bada), apple-touch-icon bade size, og:image
     const cands=[];
-    const pushCand=(u,score)=>{if(u)cands.push({u,score});};
+    const pushCand=(u,score)=>{u=String(u||"").replace(/&amp;/g,"&").replace(/\\/g,"/");
+      if(u&&/^(https?:)?\/\//i.test(u)||/^\//.test(u)||/^[\w.-]+\//.test(u)){
+        if(!/data:image|sprite|pixel|tracking|whatsapp|facebook|instagram|twitter|youtube|linkedin|services|banner|slider|hero/i.test(decodeURIComponent(u)))
+          cands.push({u,score});}};
+    if(ldLogo)pushCand(ldLogo,900);
+    const imgTags=html.match(/<img[^>]+>/gi)||[];
+    const imgSrc=t=>{const m=t.match(/(?:data-src|data-lazy-src|src)=["']([^"']+)["']/i);return m?m[1].replace(/&amp;/g,"&"):"";};
     imgTags.forEach(t=>{
       const src=imgSrc(t);if(!src)return;
       const isLogo=/logo|brand/i.test(t);
@@ -1565,6 +1640,7 @@ setup();
     if(logo&&/_next\/image\?url=/i.test(logo)){try{logo=decodeURIComponent(new URL(logo,pageUrl).searchParams.get("url")||logo);}catch(e){}}
     if(!logo){const iconM=html.match(/<link[^>]+rel=["'][^"']*icon[^"']*["'][^>]*>/i);
       if(iconM){const h=iconM[0].match(/href=["']([^"']+)["']/i);if(h)logo=h[1];}}
+    if(!logo){try{logo="https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(pageUrl).hostname)+"&sz=256";}catch(e){}}
     if(logo&&!/^https?:\/\//i.test(logo)){try{logo=new URL(logo,pageUrl).href;}catch(e){logo="";}}
     const owner=dcTitleCase(founder||"");
     return {fields:{name:(owner&&owner.split(/\s+/).length<=4&&!/clinic|salon|restaurant|hospital|dental|interior|design|technologies|services/i.test(owner))?owner:"",business:biz,tagline:tag,phone:phones[0]||"",phone2:phones[1]||"",phone3:phones[2]||"",
@@ -1589,7 +1665,7 @@ setup();
       const tryRoute=async i=>{
         if(done)return;
         const ctl=new AbortController();ctls.push(ctl);
-        const to=setTimeout(()=>ctl.abort(),10000);
+        const to=setTimeout(()=>ctl.abort(),5000);
         try{
           const res=await fetch(routes[i],{signal:ctl.signal});clearTimeout(to);
           if(res.ok){let t=await res.text();
@@ -1598,8 +1674,7 @@ setup();
         }catch(e){clearTimeout(to);}
         finished++;if(finished>=routes.length)finish(null);
       };
-      routes.slice(0,3).forEach((_,i)=>tryRoute(i));
-      routes.slice(3).forEach((_,k)=>setTimeout(()=>{if(!done)tryRoute(k+3);else{finished++;if(finished>=routes.length)finish(null);}},2200+k*700));
+      routes.forEach((_,i)=>tryRoute(i));
     });
   }
   function dcBasicCard(url){
@@ -1615,14 +1690,20 @@ setup();
     const raw=$("dcWebUrl").value.trim().replace(/\s+/g,""),st=$("dcWebStatus");
     if(!raw||!raw.includes(".")){st.textContent="Pehle sahi website daalo, e.g. hexbytes.in";return;}
     const url=urlOf(raw.replace(/\/$/,"")),btn=$("dcWebBtn"),seq=++dcLeadSeq;
+    const cachedW=dcCacheGet("web:"+url);
+    if(cachedW){demo=true;uploadedLogo=cachedW.logoPng||"";fill(cachedW.fields);render();
+      st.textContent=cachedW.status;note("🌐 Website se card bana hai — details check kar lo.");
+      cardEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    demo=true;uploadedLogo="";fill(dcBasicCard(url).fields);render();
     btn.disabled=true;btn.textContent="⏳ Card ban raha hai…";
-    st.textContent="⏳ Website se details la raha hu — logo, number, email, social sab auto-fill hoga…";
+    st.textContent="⏳ Card dikh gaya — website se details/logo background me aa raha hai…";
     try{
       const out=await dcFetchWebsiteCard(url,(i,n,kind)=>{
         if(seq!==dcLeadSeq)return;
         st.textContent=kind==="contact"?"⏳ Contact page se bhi details la raha hu…"
-          :"⏳ Website se details la raha hu… try "+i+"/"+n+" — logo, number, email, social";
-      });
+          :"⏳ Website se details la raha hu…";
+      },{onPartial:o2=>{if(seq!==dcLeadSeq)return;fill(o2.fields);render();},
+        onLogo:du=>{if(seq!==dcLeadSeq)return;uploadedLogo=du;render();}});
       if(seq!==dcLeadSeq)return;
       demo=true;uploadedLogo=out.logoPng||"";fill(out.fields);render();
       const c=dcCounts(out.fields);
@@ -1631,6 +1712,7 @@ setup();
       st.textContent=(out.basic?"⚠️ Site ne detail nahi di, phir bhi basic card ban gaya (naam + website + logo). Number/email neeche manual bhar do. "
         :"✅ Card ban gaya — "+c.phones+" number, "+c.emails+" email, "+c.socials+" social"+logoNote+". ")
         +"Naam/details check karke Design Next karo, pasand aaye to neeche Save dabao.";
+      dcCacheSet("web:"+url,{fields:out.fields,logoPng:out.logoPng||"",status:st.textContent});
       note("🌐 Website se card bana hai — details check kar lo.");
       cardEl.scrollIntoView({behavior:"smooth",block:"center"});
     }catch(e){
