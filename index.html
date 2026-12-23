@@ -446,36 +446,6 @@ body.hv-open .wrap>*:not(#hvPanel){display:none!important}
 .dcbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
 body.dc-open .wrap>*:not(#dcPanel){display:none!important}
 
-/* PageSpeed Test: alag tool, Google PSI real data */
-.psbtn{width:100%;border:0;background:linear-gradient(135deg,#174ea6,#1a73e8 55%,#0f9d58);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 8px 24px rgba(26,115,232,.30)}
-.psbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
-body.ps-open .wrap>*:not(#psPanel){display:none!important}
-.ps-panel{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 76px}
-.ps-panel h2{margin:0;font-size:22px}.ps-sub{margin:0;color:var(--muted);font-size:14px}
-.ps-row{display:flex;gap:10px;flex-wrap:wrap}
-.ps-row input{flex:1;min-width:200px;box-sizing:border-box;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--fg);outline:none}
-.ps-row input:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.25)}
-.ps-run{font:inherit;font-size:15px;font-weight:700;padding:12px 22px;border:0;border-radius:24px;background:#1a73e8;color:#fff;cursor:pointer;min-height:48px}
-.ps-run:disabled{opacity:.55}
-.ps-keybox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
-.ps-keybox input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:var(--bg);color:var(--fg)}
-.ps-tabs{display:flex;gap:8px}
-.ps-tabs button{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:10px 20px;border-radius:24px;cursor:pointer;min-height:44px}
-.ps-tabs button.on{background:#d3e3fd;color:#174ea6;font-weight:700;border-color:#d3e3fd}
-.ps-status{font-size:14px;color:var(--muted)}.ps-status:empty{display:none}.ps-err{color:#d93025;white-space:pre-wrap}
-.ps-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ps-score{text-align:center}.ps-score svg{width:84px;height:84px;transform:rotate(-90deg)}
-.ps-score .ps-num{font-size:25px;font-weight:600;margin-top:-58px}
-.ps-score .ps-lab{margin-top:34px;font-size:12.5px;color:var(--muted)}
-.ps-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.ps-metric{border:1px solid var(--line);border-radius:12px;padding:14px}
-.ps-metric b{display:block;font-size:19px;margin-top:6px}.ps-metric span{font-size:12px;color:var(--muted)}
-.ps-panel h3{font-size:18px;margin:10px 0 0}
-.ps-audit{border-top:1px solid var(--line);padding:12px 2px;font-size:14px}
-.ps-audit small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
-.ps-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.ps-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-@media(max-width:560px){.ps-scores{grid-template-columns:repeat(2,1fr)}}
 .dc-panel{display:flex;flex-direction:column;gap:14px}
 .dc-panel h2{margin:0;font-size:22px}
 .dc-panel .dc-sub{margin:0;color:var(--muted);font-size:14px}
@@ -973,16 +943,6 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
       <button class="btn" id="dcSaveMine" type="button">💾 Save Card</button>
       <button class="btn" id="dcClear" type="button">✕ Clear</button>
     </div>
-  </section>
-
-  <button class="psbtn" id="psToggle" type="button" aria-expanded="false">⚡ PageSpeed Test<small>Website speed score — bina key, permanent, Mobile + Desktop</small></button>
-  <section class="ps-panel" id="psPanel" hidden aria-label="PageSpeed Test">
-    <button class="btn" id="psBack" type="button">⬅ Back</button>
-    <h2>⚡ PageSpeed Test</h2>
-    <p class="ps-sub">Bina key, bina setup — permanent chalta hai. Google mile to Google ka exact score, warna HexBytes server check ka score (sach label ke saath).</p>
-    <div class="ps-row"><input id="psUrl" type="url" inputmode="url" placeholder="https://hexbytes.in" value="https://hexbytes.in" aria-label="Website URL"><button class="ps-run" id="psRun" type="button">Analyze</button></div>
-    <div class="ps-tabs"><button id="psTabM" class="on" type="button">📱 Mobile</button><button id="psTabD" type="button">🖥 Desktop</button></div>
-    <div class="ps-status" id="psStatus"></div><div id="psOut"></div>
   </section>
 
   <section class="progress" aria-label="Progress">
@@ -2247,101 +2207,6 @@ setup();
     const k=(e.key||"").toLowerCase(), mod=e.ctrlKey||e.metaKey;
     if(e.key==="F12"||(mod&&e.shiftKey&&["i","j","c","k"].includes(k))||(mod&&["u","s","p"].includes(k))||(mod&&!editable(e)&&["c","x","a"].includes(k)))e.preventDefault();
   },{capture:true});
-})();
-</script>
-
-<script>
-// PageSpeed Test: permanent, bina key. Server (hedged-sync worker) check karta hai.
-(function(){
-"use strict";
-var $=function(id){return document.getElementById(id);};
-var panel=$("psPanel"),btn=$("psToggle");if(!panel||!btn)return;
-var strategy="mobile",cache={};
-function openPS(){panel.hidden=false;document.body.classList.add("ps-open");btn.setAttribute("aria-expanded","true");window.scrollTo(0,0);}
-function closePS(){panel.hidden=true;document.body.classList.remove("ps-open");btn.setAttribute("aria-expanded","false");if(location.hash==="#pagespeed")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"});}
-btn.addEventListener("click",openPS);
-$("psBack").addEventListener("click",closePS);
-if(location.hash==="#pagespeed")openPS();
-function setTab(s){strategy=s;$("psTabM").classList.toggle("on",s==="mobile");$("psTabD").classList.toggle("on",s==="desktop");if(cache[s])render(cache[s],s);}
-$("psTabM").addEventListener("click",function(){setTab("mobile");});
-$("psTabD").addEventListener("click",function(){setTab("desktop");});
-function color(v){return v>=90?"#188038":v>=50?"#e8710a":"#d93025";}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
-function circle(label,v){
- if(v==null)return '<div class="ps-score"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e8eaed" stroke-width="7"/></svg><div class="ps-num">–</div><div class="ps-lab">'+label+'</div></div>';
- var c=2*Math.PI*42;
- return '<div class="ps-score"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e8eaed" stroke-width="7"/><circle cx="48" cy="48" r="42" fill="none" stroke="'+color(v)+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*v/100)+' '+c+'"/></svg><div class="ps-num" style="color:'+color(v)+'">'+v+'</div><div class="ps-lab">'+label+'</div></div>';
-}
-function parsePSI(d){
- var lh=d.lighthouseResult||{},cats=lh.categories||{},aud=lh.audits||{};
- function sc(k){return cats[k]&&cats[k].score!=null?Math.round(cats[k].score*100):null;}
- var met=[["first-contentful-paint","First Contentful Paint"],["largest-contentful-paint","Largest Contentful Paint"],["total-blocking-time","Total Blocking Time"],["cumulative-layout-shift","Cumulative Layout Shift"],["speed-index","Speed Index"]]
-  .map(function(x){var a=aud[x[0]]||{};return {lab:x[1],val:a.displayValue||"–",score:a.score};});
- var opps=Object.values(aud).filter(function(a){return a&&a.score!=null&&a.score<0.9&&a.details&&(a.details.type==="opportunity"||a.scoreDisplayMode==="metricSavings");})
-  .sort(function(a,b){return a.score-b.score;})
-  .map(function(a){return {title:a.title,desc:(a.description||"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"),val:a.displayValue||"",score:a.score};});
- return {performance:sc("performance"),accessibility:sc("accessibility"),bestPractices:sc("best-practices"),seo:sc("seo"),
-  metrics:met,opps:opps,finalUrl:lh.finalDisplayedUrl||lh.finalUrl||d.id||"",fetchTime:lh.fetchTime||"",version:lh.lighthouseVersion||"",
-  field:(d.loadingExperience&&d.loadingExperience.overall_category)||""};
-}
-function render(r,s){
- $("psOut").innerHTML='<div class="ps-meta">'+esc(r.finalUrl)+' · '+s+' · '+esc(r.label||"")+'</div>'
- +'<div class="ps-scores">'+circle("Performance",r.performance)+circle("Accessibility",r.accessibility)+circle("Best Practices",r.bestPractices)+circle("SEO",r.seo)+'</div>'
- +'<h3>Metrics</h3><div class="ps-metrics">'+r.metrics.map(function(m){return '<div class="ps-metric"><span>'+esc(m.lab)+'</span><b style="color:'+(m.score==null?"inherit":color(Math.round(m.score*100)))+'">'+esc(m.val)+'</b></div>';}).join("")+'</div>'
- +'<h3>Kami / Sudhaar ('+r.opps.length+')</h3>'+(r.opps.length?r.opps.map(function(o){return '<div class="ps-audit"><span class="ps-dot" style="background:'+color(Math.round(o.score*100))+'"></span><b>'+esc(o.title)+'</b> '+esc(o.val)+'<small>'+esc(o.desc)+'</small></div>';}).join(""):'<p class="ps-status">Koi badi kami nahi mili 🎉</p>');
-}
-async function runOne(s,url){
- var pw="";try{pw=localStorage.getItem("hedged-sync-pw")||"";}catch(e){}
- if(!pw){var e0=new Error("Password session khatam hai — ek baar password daal do, phir Analyze dabao.");e0.code=401;throw e0;}
- var ctl=("AbortController" in window)?new AbortController():null;
- var timer=ctl?setTimeout(function(){ctl.abort();},90000):null;
- try{
-  var res=await fetch("https://hedged-sync.hexbytes.workers.dev/pagespeed?strategy="+s+"&url="+encodeURIComponent(url),
-    {headers:{"X-Hedged-Password":pw},cache:"no-store",signal:ctl?ctl.signal:undefined});
-  var d=await res.json().catch(function(){return {};});
-  if(res.status===401){var e1=new Error("Password session khatam hai — ek baar password daal do, phir Analyze dabao.");e1.code=401;throw e1;}
-  if(!res.ok)throw new Error(d.error||("Server error "+res.status+" — dobara Analyze dabao."));
-  if(!d||!Array.isArray(d.metrics)||!Array.isArray(d.opps))throw new Error("Result sahi nahi aaya — dobara Analyze dabao.");
-  return d;
- }catch(e){
-  if(e&&e.code===401)throw e;
-  if(e&&(e.name==="AbortError"))throw new Error("Test me zyada time lag gaya — internet check karke dobara Analyze dabao.");
-  if(e instanceof TypeError)throw new Error("Server se connection nahi hua — internet check karke dobara Analyze dabao.");
-  throw e;
- }finally{if(timer)clearTimeout(timer);}
-}
-var psRunning=false;
-$("psRun").addEventListener("click",async function(){
- if(psRunning)return;
- var url=$("psUrl").value.trim();
- if(!url){$("psStatus").innerHTML='<span class="ps-err">❌ Website URL daalo.</span>';$("psUrl").focus();return;}
- if(!/^https?:\/\//i.test(url))url="https://"+url;
- try{new URL(url);}catch(e){$("psStatus").innerHTML='<span class="ps-err">❌ Sahi website URL daalo.</span>';return;}
- psRunning=true;$("psRun").disabled=true;$("psRun").textContent="Testing…";cache={};$("psOut").innerHTML="";
- var first=strategy,second=strategy==="mobile"?"desktop":"mobile",started=Date.now(),errors=[];
- var tick=setInterval(function(){
-  var sec=Math.max(1,Math.round((Date.now()-started)/1000));
-  $("psStatus").textContent="⏳ Speed test chal raha hai… "+sec+" sec — page band mat karo";
- },1000);
- try{
-  $("psStatus").textContent="⏳ Speed test chal raha hai… 1 sec — page band mat karo";
-  try{cache[first]=await runOne(first,url);render(cache[first],first);}catch(e){errors.push(e);if(e.code===401)throw e;}
-  try{cache[second]=await runOne(second,url);if(strategy===second)render(cache[second],second);}catch(e){errors.push(e);if(e.code===401)throw e;}
-  if(cache.mobile||cache.desktop){
-   if(cache[strategy])render(cache[strategy],strategy);
-   $("psStatus").textContent=errors.length?"⚠️ Ek result aa gaya, dusra nahi aaya — tab badal ke dekho ya dobara Analyze dabao.":"✅ Ho gaya — Mobile/Desktop tab badal ke dekho.";
-  }else throw errors[0]||new Error("Result nahi aaya — dobara Analyze dabao.");
- }catch(e){
-  $("psStatus").innerHTML='<span class="ps-err">❌ '+esc(e.message||"Result nahi aaya — dobara Analyze dabao.")+'</span>';
-  if(e&&e.code===401){
-   try{localStorage.removeItem("hedged-unlock");localStorage.removeItem("hedged-sync-pw");}catch(e2){}
-   document.documentElement.classList.add("hedged-locked");
-   var pwBox=$("hedgedGatePw");if(pwBox)setTimeout(function(){pwBox.focus();},100);
-  }
- }finally{
-  clearInterval(tick);psRunning=false;$("psRun").disabled=false;$("psRun").textContent="Analyze";
- }
-});
 })();
 </script>
 </body>
