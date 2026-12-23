@@ -745,6 +745,40 @@ body.dc-scan #hedgedLock{display:none}
 .dc-scanbox .dc-rows span:first-child{width:auto}
 .dc-scan-logo{background:rgba(255,255,255,.94)!important;border-radius:18px;padding:10px 16px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .dc-scan-logo img{filter:none!important}
+
+/* ===== Scan page PRIME premium: upar wala header hata diya, sirf sections ===== */
+body.dc-scan{background:radial-gradient(420px circle at 92% -6%,rgba(56,189,248,.34),transparent 60%),radial-gradient(380px circle at -8% 34%,rgba(219,39,119,.26),transparent 60%),radial-gradient(360px circle at 108% 78%,rgba(45,212,191,.22),transparent 60%),linear-gradient(165deg,#040a1e,#071633 42%,#0a2438 72%,#160b33);min-height:100dvh}
+body.dc-scan .dc-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 2px 26px!important}
+body.dc-scan .dc-scanbox{gap:16px;max-width:440px;padding:2px 2px 10px}
+body.dc-scan .dc-backbtn{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22);padding:10px 17px 10px 13px;transition:transform .18s ease,background .18s ease}
+body.dc-scan .dc-backbtn:active{transform:scale(.96)}
+body.dc-scan .dc-sec{position:relative;border-radius:24px;padding:18px 15px 15px;background:linear-gradient(155deg,rgba(255,255,255,.115),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.17);box-shadow:0 22px 46px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+body.dc-scan .dc-sec::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.75),rgba(45,212,191,.75),rgba(244,114,182,.65),transparent)}
+body.dc-scan .dc-sec-h{color:rgba(255,255,255,.82);font-size:11px;letter-spacing:.2em;margin:0 3px 13px}
+body.dc-scan .dc-sec-h::after{background:linear-gradient(90deg,rgba(255,255,255,.28),transparent)}
+body.dc-scan .dc-sec-ic{width:27px;height:27px;border-radius:9px;box-shadow:0 8px 18px rgba(14,165,233,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+body.dc-scan .dc-rows,body.dc-scan .dc-social{gap:10px}
+body.dc-scan .dc-row,body.dc-scan .dc-soc,body.dc-scan .dc-addr{background:linear-gradient(150deg,rgba(255,255,255,.105),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:17px;box-shadow:0 12px 26px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.dc-scan .dc-row{padding:14px 15px;font-size:15px}
+body.dc-scan .dc-row .tx small,body.dc-scan .dc-soc .tx small{color:rgba(255,255,255,.66)}
+body.dc-scan .dc-row .go{color:rgba(255,255,255,.55)}
+body.dc-scan .dc-row .ic,body.dc-scan .dc-soc .ic,body.dc-scan .dc-addr .ic{border-radius:13px;box-shadow:0 10px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+body.dc-scan .dc-row.wa{background:linear-gradient(135deg,#22c55e,#0f766e);border-color:rgba(255,255,255,.22);box-shadow:0 16px 32px rgba(22,163,74,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+body.dc-scan .dc-row.save{background:linear-gradient(135deg,#1d4ed8,#0e7490 60%,#6d28d9);border-color:rgba(255,255,255,.22);box-shadow:0 16px 32px rgba(37,99,235,.34),inset 0 1px 0 rgba(255,255,255,.3)}
+body.dc-scan .dc-soc{padding:13px}
+body.dc-scan .dc-addr{color:rgba(255,255,255,.92);line-height:1.5}
+body.dc-scan .dc-makeown{align-self:center;margin-top:2px;padding:12px 20px;border-radius:99px;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(124,58,237,.24));border:1px solid rgba(255,255,255,.24);color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.dc-scan .dc-sec{animation:dcRise .6s cubic-bezier(.22,.8,.3,1) both}
+body.dc-scan .dc-scanbox .dc-sec:nth-of-type(1){animation-delay:.05s}
+body.dc-scan .dc-scanbox .dc-sec:nth-of-type(2){animation-delay:.13s}
+body.dc-scan .dc-scanbox .dc-sec:nth-of-type(3){animation-delay:.21s}
+body.dc-scan .dc-scanbox .dc-sec:nth-of-type(4){animation-delay:.29s}
+body.dc-scan .dc-scanbox .dc-sec:nth-of-type(5){animation-delay:.37s}
+@media(hover:hover){body.dc-scan .dc-row:hover,body.dc-scan .dc-soc:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18)}}
+body.dc-scan .dc-soc:only-child{grid-column:1/-1}
+body.dc-scan .dc-row .tx{overflow-wrap:break-word;word-break:normal}
+body.dc-scan .dc-row.mail{font-size:14px}
+@media(prefers-reduced-motion:reduce){body.dc-scan .dc-sec{animation:none!important}}
 </style>
 
 
@@ -1335,9 +1369,6 @@ setup();
   };
   function renderScan(o){
     const box=$("dcScanBox");if(!scanMode){box.innerHTML="";return;}
-    const title=dcTitleCase(o.name||o.business||"Digital Card"), biz=o.name?dcCleanBiz(o.business):dcCleanText((o.tagline||"").split("\u2014")[0]).slice(0,64);
-    let src=logoSrc(o);
-    if(!src&&o.website){try{src="https://www.google.com/s2/favicons?domain="+new URL(urlOf(o.website)).hostname+"&sz=256";}catch(e){}}
     const row=(href,cls,ic,label,sub)=>'<a class="dc-row '+cls+'" href="'+esc(href)+'"><span class="ic">'+ic+'</span><span class="tx">'+esc(label)+(sub?'<small>'+esc(sub)+'</small>':"")+'</span><span class="go">\u203a</span></a>';
     const sec=(icon,name,inner)=>inner?'<section class="dc-sec"><div class="dc-sec-h"><span class="dc-sec-ic">'+icon+'</span>'+name+'</div>'+inner+'</section>':"";
     // Contact: sirf call / WhatsApp / save
@@ -1357,11 +1388,7 @@ setup();
     const mapQ=dcCleanText(o.address||o.address2||o.business||"");
     const loc=[o.address,o.address2].filter(Boolean).map(d=>'<div class="dc-addr"><span class="ic">'+DC_ICONS.map+'</span><span>'+esc(dcCleanText(d))+'</span></div>');
     if(mapQ)loc.push(row("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapQ),"map",DC_ICONS.map,"Map / Directions","Google Maps me kholo",1));
-    const mono=esc(dcStripIcons(o.business||title).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join("")||"?");
-    box.innerHTML='<button type="button" class="dc-backbtn" id="dcScanBack">'+DC_ICONS.back+'<span>Back</span></button><div class="dc-scan-profile"><div class="dc-hdr-art" aria-hidden="true"><span class="dc-hex h1"></span><span class="dc-hex h2"></span><span class="dc-hex h3"></span><span class="dc-ring"></span><span class="dc-dots"></span></div><div class="dc-scan-logo">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.parentNode.textContent=\''+mono+'\'">':mono)+'</div>'
-      +'<div class="dc-scan-name">'+esc(title)+'</div>'+(biz?'<div class="dc-scan-biz">'+esc(biz)+'</div>':"")
-      +'<div class="dc-hdr-rule" aria-hidden="true"><span></span></div>'
-      +((o.tagline&&(o.name||o.tagline.includes("\u2014")))?'<div class="dc-scan-tag">'+esc(dcCleanText(o.name?o.tagline:o.tagline.split("\u2014").slice(1).join("\u2014")))+'</div>':"")+'</div>'
+    box.innerHTML='<button type="button" class="dc-backbtn" id="dcScanBack">'+DC_ICONS.back+'<span>Back</span></button>'
       +sec(DC_ICONS.call,"Contact",'<div class="dc-rows">'+contact.join("")+'</div>')
       +sec(DC_ICONS.mail,"Email",mails.length?'<div class="dc-rows">'+mails.join("")+'</div>':"")
       +sec(DC_ICONS.web,"Website",web.length?'<div class="dc-rows">'+web.join("")+'</div>':"")
