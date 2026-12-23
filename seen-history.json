@@ -1,0 +1,247 @@
+{
+ "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
+ "updated": "2026-12-23",
+ "count": 30,
+ "seen": [
+  {
+   "name": "Alderney Dental Group",
+   "phone": "+19027017739",
+   "phone_norm": "9027017739",
+   "name_norm": "alderney dental group",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Americano",
+   "phone": "+919321104682",
+   "phone_norm": "9321104682",
+   "name_norm": "americano",
+   "area": "Mumbai (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Blond Studio",
+   "phone": "+13065852563",
+   "phone_norm": "3065852563",
+   "name_norm": "blond studio",
+   "area": "Regina, SK (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Burma Burma Restaurant and Tea Room",
+   "phone": "+919920240034",
+   "phone_norm": "9920240034",
+   "name_norm": "burma burma restaurant tea room",
+   "area": "Mumbai (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Foundation Chiropractic and Sports Therapy",
+   "phone": "+17785944022",
+   "phone_norm": "7785944022",
+   "name_norm": "foundation chiropractic sports therapy",
+   "area": "Kelowna, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Golden City Restaurant",
+   "phone": "+12505900226",
+   "phone_norm": "2505900226",
+   "name_norm": "golden city restaurant",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Green Leaf Vietnamese Bistro",
+   "phone": "+12505908302",
+   "phone_norm": "2505908302",
+   "name_norm": "green leaf vietnamese bistro",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Honeycomb Hair",
+   "phone": "+13065255115",
+   "phone_norm": "3065255115",
+   "name_norm": "honeycomb hair",
+   "area": "Regina, SK (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Island Poke",
+   "phone": "+12505900801",
+   "phone_norm": "2505900801",
+   "name_norm": "island poke",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "John's Place Restaurant",
+   "phone": "+12503890711",
+   "phone_norm": "2503890711",
+   "name_norm": "john s place restaurant",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "K Salons Professionals",
+   "phone": "+919326862959",
+   "phone_norm": "9326862959",
+   "name_norm": "k salons professionals",
+   "area": "Pune (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "KDG Medical & Dental Centre",
+   "phone": "+918290090138",
+   "phone_norm": "8290090138",
+   "name_norm": "kdg medical dental centre",
+   "area": "Jaipur (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Lawen Dentistry",
+   "phone": "+19024241888",
+   "phone_norm": "9024241888",
+   "name_norm": "lawen dentistry",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Master Cut The Unisex Salon",
+   "phone": "+919730800612",
+   "phone_norm": "9730800612",
+   "name_norm": "master cut unisex salon",
+   "area": "Pune (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "The Mint",
+   "phone": "+12503866468",
+   "phone_norm": "2503866468",
+   "name_norm": "mint",
+   "area": "Victoria, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "N99 Unisex Salon",
+   "phone": "+919132227555",
+   "phone_norm": "9132227555",
+   "name_norm": "n99 unisex salon",
+   "area": "Pune (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "New Leaf Physiotherapy",
+   "phone": "+12508267300",
+   "phone_norm": "2508267300",
+   "name_norm": "new leaf physiotherapy",
+   "area": "Kelowna, BC (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Okanagan Athletic Therapy",
+   "phone": "+12505750818",
+   "phone_norm": "2505750818",
+   "name_norm": "okanagan athletic therapy",
+   "area": "Kelowna, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Park Lane Dental Specialists",
+   "phone": "+19024225454",
+   "phone_norm": "9024225454",
+   "name_norm": "park lane dental specialists",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Passion Salon and Spa",
+   "phone": "+13062099059",
+   "phone_norm": "3062099059",
+   "name_norm": "passion salon spa",
+   "area": "Regina, SK (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Rue Du Liban",
+   "phone": "+917045000014",
+   "phone_norm": "7045000014",
+   "name_norm": "rue du liban",
+   "area": "Mumbai (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Rustico",
+   "phone": "+919833849313",
+   "phone_norm": "9833849313",
+   "name_norm": "rustico",
+   "area": "Mumbai (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Salon Snax Ltd",
+   "phone": "+13063593242",
+   "phone_norm": "3063593242",
+   "name_norm": "salon snax ltd",
+   "area": "Regina, SK (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Sante Dental",
+   "phone": "+19024233234",
+   "phone_norm": "9024233234",
+   "name_norm": "sante dental",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Saving Grace Hair Studio",
+   "phone": "+13062054566",
+   "phone_norm": "3062054566",
+   "name_norm": "saving grace hair studio",
+   "area": "Regina, SK (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Scotia Dental",
+   "phone": "+19027068235",
+   "phone_norm": "9027068235",
+   "name_norm": "scotia dental",
+   "area": "Halifax, NS (Canada)",
+   "first_seen_commit": "3c2b246"
+  },
+  {
+   "name": "Sun City Physiotherapy",
+   "phone": "+12508618056",
+   "phone_norm": "2508618056",
+   "name_norm": "sun city physiotherapy",
+   "area": "Kelowna, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Thaper Dental Clinic",
+   "phone": "+919829390222",
+   "phone_norm": "9829390222",
+   "name_norm": "thaper dental clinic",
+   "area": "Jaipur (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Walia Dental Clinic",
+   "phone": "+919828098000",
+   "phone_norm": "9828098000",
+   "name_norm": "walia dental clinic",
+   "area": "Jaipur (India)",
+   "first_seen_commit": "3c2fe75"
+  },
+  {
+   "name": "Wave Physiotherapy",
+   "phone": "+12507639283",
+   "phone_norm": "2507639283",
+   "name_norm": "wave physiotherapy",
+   "area": "Kelowna, BC (Canada)",
+   "first_seen_commit": "3c2fe75"
+  }
+ ]
+}
