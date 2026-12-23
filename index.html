@@ -31,6 +31,99 @@
 .dc-alldetails{max-width:430px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:5px;font-size:13px}
 .dc-alldetails div,.dc-alldetails a{display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);text-decoration:none;overflow-wrap:anywhere}
 .dc-alldetails span:first-child{flex:none;width:20px;text-align:center}
+
+/* ===== 20 layout families: har Next par structure badle ===== */
+/* purane layouts palette se bhi badlein (dusra cycle same na lage) */
+.dcard[data-layout=glass]{background:linear-gradient(135deg,var(--dc1),var(--dc2))}
+.dcard[data-layout=bold]{background:linear-gradient(150deg,var(--dca),var(--dc2) 55%,var(--dc1))}
+.dcard[data-layout=neon]{border-color:var(--dca)}
+.dcard[data-layout=canva]::before{background:linear-gradient(120deg,color-mix(in srgb,var(--dc1) 78%,transparent),transparent 60%,color-mix(in srgb,var(--dc2) 55%,transparent))}
+/* 11 Corporate Clean: safed, upar accent bar, QR neeche-dayein, rows 2 column */
+.dcard[data-layout=corporate]{background:#ffffff;color:#14213d;border-top:8px solid var(--dc2);display:grid;grid-template-columns:1fr auto;gap:10px;align-content:start;font-family:Helvetica,Arial,sans-serif;box-shadow:0 18px 40px rgba(20,33,61,.18)}
+.dcard[data-layout=corporate]::before{display:none}
+.dcard[data-layout=corporate] .dc-top{grid-column:1/-1;display:flex;gap:11px;align-items:center}
+.dcard[data-layout=corporate] .dc-avatar{background:var(--dc1);color:#fff;border-radius:8px}
+.dcard[data-layout=corporate] .dc-biz{color:var(--dc2);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.dcard[data-layout=corporate] .dc-rows{display:grid;grid-template-columns:1fr 1fr;color:#334155}
+.dcard[data-layout=corporate] .dc-rows div{background:#f1f5f9;border-color:#e2e8f0}
+.dcard[data-layout=corporate] .dc-chips,.dcard[data-layout=corporate] .dc-socials,.dcard[data-layout=corporate] .dc-foot{grid-column:1/-1}
+.dcard[data-layout=corporate] .dc-qrwrap{grid-column:2;justify-self:end}
+/* 12 Emblem: beech me bada gola avatar, serif naam, QR beech-neeche */
+.dcard[data-layout=emblem]{background:radial-gradient(420px circle at 50% -10%,var(--dc2),var(--dc1) 68%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}
+.dcard[data-layout=emblem] .dc-top{display:flex;flex-direction:column;align-items:center;gap:7px}
+.dcard[data-layout=emblem] .dc-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid var(--dca);font-size:27px}
+.dcard[data-layout=emblem] .dc-name{font-family:Georgia,'Times New Roman',serif;font-size:25px}
+.dcard[data-layout=emblem] .dc-rows{align-items:center;width:100%}
+.dcard[data-layout=emblem] .dc-chips,.dcard[data-layout=emblem] .dc-socials{justify-content:center}
+/* 13 Wave: leher wala neeche curve, QR baayein, details dayein */
+.dcard[data-layout=wave]{background:linear-gradient(160deg,var(--dc2),var(--dc1));color:#fff;border-radius:18px 18px 64px 18px;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start}
+.dcard[data-layout=wave] .dc-top{grid-column:1/-1;display:flex;gap:11px;align-items:center}
+.dcard[data-layout=wave] .dc-avatar{border-radius:50% 50% 50% 6px;background:#fff;color:var(--dc1)}
+.dcard[data-layout=wave] .dc-qrwrap{grid-column:1;grid-row:2}
+.dcard[data-layout=wave] .dc-rows{grid-column:2;grid-row:2}
+.dcard[data-layout=wave] .dc-chips,.dcard[data-layout=wave] .dc-socials,.dcard[data-layout=wave] .dc-foot{grid-column:1/-1}
+/* 14 Hexagon: kone kate hue, hex avatar, angular */
+.dcard[data-layout=hexagon]{background:linear-gradient(135deg,var(--dc1) 55%,var(--dc2));color:#fff;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px));border-radius:0;display:grid;grid-template-columns:1fr auto;gap:10px;align-content:start}
+.dcard[data-layout=hexagon] .dc-top{grid-column:1/-1;display:flex;gap:11px;align-items:center}
+.dcard[data-layout=hexagon] .dc-avatar{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0;background:var(--dca);color:#111;width:54px;height:60px}
+.dcard[data-layout=hexagon] .dc-name{text-transform:uppercase;letter-spacing:.03em}
+.dcard[data-layout=hexagon] .dc-chips span{border-radius:3px;transform:skewX(-12deg)}
+.dcard[data-layout=hexagon] .dc-chips,.dcard[data-layout=hexagon] .dc-socials,.dcard[data-layout=hexagon] .dc-foot{grid-column:1/-1}
+/* 15 Editorial: akhbaar style, bada serif naam, patli linein, QR neeche-baayein */
+.dcard[data-layout=editorial]{background:#fdfcf8;color:#111;border:1px solid #111;border-radius:4px;display:flex;flex-direction:column;gap:9px;font-family:Georgia,serif;box-shadow:6px 6px 0 var(--dc2)}
+.dcard[data-layout=editorial]::before{display:none}
+.dcard[data-layout=editorial] .dc-avatar{display:none}
+.dcard[data-layout=editorial] .dc-name{font-size:30px;line-height:1.02}
+.dcard[data-layout=editorial] .dc-biz{text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;border-bottom:2px solid #111;padding-bottom:6px}
+.dcard[data-layout=editorial] .dc-rows{display:grid;grid-template-columns:1fr 1fr;color:#333}
+.dcard[data-layout=editorial] .dc-rows div{background:transparent;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:3px 2px}
+.dcard[data-layout=editorial] .dc-chips span{border-radius:0;border-color:#111;background:transparent}
+.dcard[data-layout=editorial] .dc-qrwrap{align-self:flex-start}
+/* 16 Ticket: stub wala, dashed line, mono font, QR dayein stub me */
+.dcard[data-layout=ticket]{background:linear-gradient(90deg,var(--dc1) 72%,color-mix(in srgb,var(--dc2) 85%,#000) 72.2%);color:#fff;display:grid;grid-template-columns:1fr auto;gap:12px;align-content:start;font-family:'Courier New',monospace;border-radius:14px}
+.dcard[data-layout=ticket] .dc-top{grid-column:1;display:flex;gap:10px;align-items:center}
+.dcard[data-layout=ticket] .dc-avatar{background:#fff;color:var(--dc1);border-radius:6px}
+.dcard[data-layout=ticket] .dc-rows{grid-column:1}
+.dcard[data-layout=ticket] .dc-qrwrap{grid-column:2;grid-row:1/span 4;border-left:2px dashed rgba(255,255,255,.65);padding-left:12px;align-self:center}
+.dcard[data-layout=ticket] .dc-chips,.dcard[data-layout=ticket] .dc-socials{grid-column:1}
+.dcard[data-layout=ticket] .dc-foot{grid-column:1/-1;letter-spacing:.34em}
+/* 17 Blob: gol-gol rang, QR upar-dayein, naam neeche bada */
+.dcard[data-layout=blob]{background:radial-gradient(240px circle at 88% 8%,var(--dca),transparent 62%),radial-gradient(300px circle at 8% 96%,var(--dc2),transparent 65%),var(--dc1);color:#fff;border-radius:34px;display:flex;flex-direction:column;gap:9px}
+.dcard[data-layout=blob] .dc-qrwrap{order:-1;align-self:flex-end;margin-bottom:-58px}
+.dcard[data-layout=blob] .dc-top{display:flex;gap:11px;align-items:flex-end;margin-top:26px}
+.dcard[data-layout=blob] .dc-avatar{border-radius:58% 42% 55% 45%/48% 56% 44% 52%;background:#fff;color:var(--dc1);width:58px;height:58px}
+.dcard[data-layout=blob] .dc-name{font-size:25px}
+.dcard[data-layout=blob] .dc-chips span{background:rgba(255,255,255,.2)}
+/* 18 Grid Tech: kaala grid, mono, QR baayein, chaukor chips */
+.dcard[data-layout=gridtech]{background:#0a0f14;color:#a5f3fc;border:1px solid #164e63;border-radius:8px;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;font-family:'Courier New',monospace}
+.dcard[data-layout=gridtech]::before{background-image:linear-gradient(rgba(103,232,249,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.13) 1px,transparent 1px);background-size:22px 22px;inset:0;filter:none;animation:none}
+.dcard[data-layout=gridtech] .dc-top{grid-column:1/-1;display:flex;gap:11px;align-items:center}
+.dcard[data-layout=gridtech] .dc-avatar{background:transparent;border:2px solid #22d3ee;color:#22d3ee;border-radius:4px}
+.dcard[data-layout=gridtech] .dc-qrwrap{grid-column:1;grid-row:2}
+.dcard[data-layout=gridtech] .dc-rows{grid-column:2;grid-row:2}
+.dcard[data-layout=gridtech] .dc-rows div{background:rgba(8,47,73,.55);border-color:#155e75;border-radius:3px}
+.dcard[data-layout=gridtech] .dc-chips span{border-radius:2px}
+.dcard[data-layout=gridtech] .dc-chips,.dcard[data-layout=gridtech] .dc-socials,.dcard[data-layout=gridtech] .dc-foot{grid-column:1/-1}
+/* 19 Pastel: halka naram rang, beech me QR neeche, script-ish naam */
+.dcard[data-layout=pastel]{background:linear-gradient(150deg,#fdf2f8,#e0f2fe 55%,#dcfce7);color:#3b0764;border-radius:26px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:0 18px 40px rgba(219,39,119,.18)}
+.dcard[data-layout=pastel]::before{background:radial-gradient(200px circle at 12% 10%,rgba(244,114,182,.4),transparent 62%),radial-gradient(200px circle at 90% 90%,rgba(56,189,248,.4),transparent 62%);filter:none;animation:none}
+.dcard[data-layout=pastel] .dc-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dcard[data-layout=pastel] .dc-avatar{background:#fff;color:#db2777;border-radius:50%;box-shadow:0 8px 20px rgba(219,39,119,.25)}
+.dcard[data-layout=pastel] .dc-name{font-family:'Segoe Script','Brush Script MT',cursive;font-size:26px}
+.dcard[data-layout=pastel] .dc-rows{align-items:center;width:100%}
+.dcard[data-layout=pastel] .dc-rows div{background:rgba(255,255,255,.65);border-color:rgba(219,39,119,.18)}
+.dcard[data-layout=pastel] .dc-chips,.dcard[data-layout=pastel] .dc-socials{justify-content:center}
+/* 20 Retro: cream kagaz, double border, display serif, QR beech me */
+.dcard[data-layout=retro]{background:#f7ead1;color:#4a2c14;border:3px double #92400e;border-radius:6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-family:Georgia,serif;box-shadow:0 16px 36px rgba(146,64,14,.25)}
+.dcard[data-layout=retro]::before{display:none}
+.dcard[data-layout=retro] .dc-top{display:flex;flex-direction:column;align-items:center;gap:5px}
+.dcard[data-layout=retro] .dc-avatar{background:#92400e;color:#f7ead1;border-radius:50%;border:2px solid #f7ead1;outline:2px solid #92400e}
+.dcard[data-layout=retro] .dc-name{font-size:27px;letter-spacing:.04em;text-transform:uppercase}
+.dcard[data-layout=retro] .dc-biz{letter-spacing:.26em;text-transform:uppercase;font-size:11.5px}
+.dcard[data-layout=retro] .dc-rows{align-items:center;width:100%}
+.dcard[data-layout=retro] .dc-rows div{background:rgba(146,64,14,.07);border-color:rgba(146,64,14,.25)}
+.dcard[data-layout=retro] .dc-chips,.dcard[data-layout=retro] .dc-socials{justify-content:center}
+.dcard[data-layout=retro] .dc-chips span{border-radius:2px}
 </style>
 <title>Outreach desk</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
@@ -546,7 +639,7 @@ setup();
   const $=id=>document.getElementById(id);
   const panel=$("dcPanel"), cardEl=$("dcCard");
   let design="glass", tpl=0, demo=false, returnTo=null, qrTimer=null;
-  const DC_LAYOUTS=["glass","neon","minimal","bold","canva","split","sidebar","centered","diagonal","luxury"];
+  const DC_LAYOUTS=["glass","neon","minimal","bold","canva","split","sidebar","centered","diagonal","luxury","corporate","emblem","wave","hexagon","editorial","ticket","blob","gridtech","pastel","retro"];
   const DC_PALETTES=[["#0b1e3a","#0f766e","#38bdf8"],["#1e1b4b","#7c3aed","#f472b6"],["#111827","#b45309","#f59e0b"],["#052e16","#16a34a","#86efac"],["#3b0764","#db2777","#fbbf24"],["#0c4a6e","#0891b2","#67e8f9"],["#450a0a","#dc2626","#fca5a5"],["#172554","#2563eb","#93c5fd"],["#2e1065","#9333ea","#d8b4fe"],["#111111","#374151","#e5e7eb"]];
   const read=()=>{const o={};F.forEach(f=>o[f]=$("dc-"+f).value.trim());return o;};
   const fill=o=>{F.forEach(f=>$("dc-"+f).value=(o&&o[f])||"");};
@@ -591,13 +684,13 @@ setup();
   function render(){
     const o=read();
     tpl=((tpl%100)+100)%100;
-    const layout=DC_LAYOUTS[tpl%10], pal=DC_PALETTES[Math.floor(tpl/10)%10];
+    const layout=DC_LAYOUTS[tpl%20], pal=DC_PALETTES[Math.floor(tpl/20)%5];
     design=layout;
     cardEl.dataset.layout=layout;
-    cardEl.dataset.pattern=String(Math.floor(tpl/10)%5);
+    cardEl.dataset.pattern=String(Math.floor(tpl/20)%5);
     cardEl.style.setProperty("--dc1",pal[0]);cardEl.style.setProperty("--dc2",pal[1]);cardEl.style.setProperty("--dca",pal[2]);
     $("dcTplCount").textContent="Design "+(tpl+1)+"/100";
-    document.querySelectorAll("#dcDesigns button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===layout&&tpl<10)));
+    document.querySelectorAll("#dcDesigns button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===layout&&tpl<20)));
     const title=o.name||o.business||"Your Name";
     $("dcPvName").textContent=title;
     $("dcPvBiz").textContent=o.name?o.business:"";
@@ -672,11 +765,11 @@ setup();
       try{
         const W=1080,H=640,cv=document.createElement("canvas");cv.width=W;cv.height=H;
         const x=cv.getContext("2d");
-        const pal=DC_PALETTES[Math.floor(tpl/10)%10];
+        const pal=DC_PALETTES[Math.floor(tpl/20)%5];
         const grads={glass:[pal[0],pal[1]],neon:["#05070d","#05070d"],minimal:["#fbfaf7","#f3ecdd"],bold:[pal[2],pal[1]],canva:["#0b1e3a","#7c3aed"],split:[pal[0],pal[1]],sidebar:[pal[0],pal[1]],centered:[pal[1],pal[0]],diagonal:[pal[1],pal[0]],luxury:["#0a0a0c","#1c1a17"]};
-        const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,grads[design][0]);g.addColorStop(1,grads[design][1]);
+        const gg=grads[design]||[pal[0],pal[1]];const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,gg[0]);g.addColorStop(1,gg[1]);
         x.fillStyle=g;x.fillRect(0,0,W,H);
-        const dark=design!=="minimal", ink=dark?"#ffffff":"#191713", sub=dark?"rgba(255,255,255,.85)":"#4b463c";
+        const dark=!["minimal","corporate","pastel","editorial","retro"].includes(design), ink=dark?"#ffffff":"#191713", sub=dark?"rgba(255,255,255,.85)":"#4b463c";
         if(design==="neon"){x.strokeStyle="#00e5ff";x.lineWidth=6;x.strokeRect(14,14,W-28,H-28);}
         if(design==="minimal"){x.fillStyle="#f59e0b";x.fillRect(0,0,14,H);}
         const title=o.name||o.business||"Your Name";
