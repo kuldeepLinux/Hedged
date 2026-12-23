@@ -445,6 +445,37 @@ body.hv-open .wrap>*:not(#hvPanel){display:none!important}
 .dcbtn{width:100%;border:0;background:linear-gradient(135deg,#3b0764,#7c3aed 55%,#db2777);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 8px 24px rgba(124,58,237,.35)}
 .dcbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
 body.dc-open .wrap>*:not(#dcPanel){display:none!important}
+
+/* PageSpeed Test: alag tool, Google PSI real data */
+.psbtn{width:100%;border:0;background:linear-gradient(135deg,#174ea6,#1a73e8 55%,#0f9d58);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 8px 24px rgba(26,115,232,.30)}
+.psbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
+body.ps-open .wrap>*:not(#psPanel){display:none!important}
+.ps-panel{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 76px}
+.ps-panel h2{margin:0;font-size:22px}.ps-sub{margin:0;color:var(--muted);font-size:14px}
+.ps-row{display:flex;gap:10px;flex-wrap:wrap}
+.ps-row input{flex:1;min-width:200px;box-sizing:border-box;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--fg);outline:none}
+.ps-row input:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.25)}
+.ps-run{font:inherit;font-size:15px;font-weight:700;padding:12px 22px;border:0;border-radius:24px;background:#1a73e8;color:#fff;cursor:pointer;min-height:48px}
+.ps-run:disabled{opacity:.55}
+.ps-keybox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.ps-keybox input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:var(--bg);color:var(--fg)}
+.ps-tabs{display:flex;gap:8px}
+.ps-tabs button{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:10px 20px;border-radius:24px;cursor:pointer;min-height:44px}
+.ps-tabs button.on{background:#d3e3fd;color:#174ea6;font-weight:700;border-color:#d3e3fd}
+.ps-status{font-size:14px;color:var(--muted)}.ps-status:empty{display:none}.ps-err{color:#d93025;white-space:pre-wrap}
+.ps-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ps-score{text-align:center}.ps-score svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ps-score .ps-num{font-size:25px;font-weight:600;margin-top:-58px}
+.ps-score .ps-lab{margin-top:34px;font-size:12.5px;color:var(--muted)}
+.ps-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ps-metric{border:1px solid var(--line);border-radius:12px;padding:14px}
+.ps-metric b{display:block;font-size:19px;margin-top:6px}.ps-metric span{font-size:12px;color:var(--muted)}
+.ps-panel h3{font-size:18px;margin:10px 0 0}
+.ps-audit{border-top:1px solid var(--line);padding:12px 2px;font-size:14px}
+.ps-audit small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
+.ps-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.ps-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:560px){.ps-scores{grid-template-columns:repeat(2,1fr)}}
 .dc-panel{display:flex;flex-direction:column;gap:14px}
 .dc-panel h2{margin:0;font-size:22px}
 .dc-panel .dc-sub{margin:0;color:var(--muted);font-size:14px}
@@ -942,6 +973,18 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
       <button class="btn" id="dcSaveMine" type="button">💾 Save Card</button>
       <button class="btn" id="dcClear" type="button">✕ Clear</button>
     </div>
+  </section>
+
+  <button class="psbtn" id="psToggle" type="button" aria-expanded="false">⚡ PageSpeed Test<small>Website speed score — Google PageSpeed ka real data, Mobile + Desktop</small></button>
+  <section class="ps-panel" id="psPanel" hidden aria-label="PageSpeed Test">
+    <button class="btn" id="psBack" type="button">⬅ Back</button>
+    <h2>⚡ PageSpeed Test</h2>
+    <p class="ps-sub">Google PageSpeed Insights ka real data — wahi score jo Google deta hai. Mobile / Desktop alag-alag.</p>
+    <div class="ps-row"><input id="psUrl" type="url" inputmode="url" placeholder="https://hexbytes.in" value="https://hexbytes.in" aria-label="Website URL"><button class="ps-run" id="psRun" type="button">Analyze</button></div>
+    <div class="ps-keybox">🔑 Google API key (free) — bina key Google 429 quota error deta hai. Key sirf isi phone/browser me save hogi, sirf Google ko jayegi. Chat me key mat bhejo.
+    <input id="psKey" type="password" placeholder="Apni Google PageSpeed API key yahan daalo" autocomplete="off" aria-label="Google API key"></div>
+    <div class="ps-tabs"><button id="psTabM" class="on" type="button">📱 Mobile</button><button id="psTabD" type="button">🖥 Desktop</button></div>
+    <div class="ps-status" id="psStatus"></div><div id="psOut"></div>
   </section>
 
   <section class="progress" aria-label="Progress">
@@ -2209,5 +2252,70 @@ setup();
 })();
 </script>
 
+<script>
+// PageSpeed Test: Google PSI real data, apna calculation nahi. Key sirf phone me (localStorage), code/chat me nahi.
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var panel=$("psPanel"),btn=$("psToggle");if(!panel||!btn)return;
+var strategy="mobile",cache={};
+function openPS(){panel.hidden=false;document.body.classList.add("ps-open");btn.setAttribute("aria-expanded","true");window.scrollTo(0,0);}
+function closePS(){panel.hidden=true;document.body.classList.remove("ps-open");btn.setAttribute("aria-expanded","false");if(location.hash==="#pagespeed")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"});}
+btn.addEventListener("click",openPS);
+$("psBack").addEventListener("click",closePS);
+if(location.hash==="#pagespeed")openPS();
+try{$("psKey").value=localStorage.getItem("psiKey")||"";}catch(e){}
+$("psKey").addEventListener("change",function(){try{localStorage.setItem("psiKey",$("psKey").value.trim());}catch(e){}});
+function setTab(s){strategy=s;$("psTabM").classList.toggle("on",s==="mobile");$("psTabD").classList.toggle("on",s==="desktop");if(cache[s])render(cache[s],s);}
+$("psTabM").addEventListener("click",function(){setTab("mobile");});
+$("psTabD").addEventListener("click",function(){setTab("desktop");});
+function color(v){return v>=90?"#188038":v>=50?"#e8710a":"#d93025";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+function circle(label,v){
+ if(v==null)return '<div class="ps-score"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e8eaed" stroke-width="7"/></svg><div class="ps-num">–</div><div class="ps-lab">'+label+'</div></div>';
+ var c=2*Math.PI*42;
+ return '<div class="ps-score"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e8eaed" stroke-width="7"/><circle cx="48" cy="48" r="42" fill="none" stroke="'+color(v)+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*v/100)+' '+c+'"/></svg><div class="ps-num" style="color:'+color(v)+'">'+v+'</div><div class="ps-lab">'+label+'</div></div>';
+}
+function parsePSI(d){
+ var lh=d.lighthouseResult||{},cats=lh.categories||{},aud=lh.audits||{};
+ function sc(k){return cats[k]&&cats[k].score!=null?Math.round(cats[k].score*100):null;}
+ var met=[["first-contentful-paint","First Contentful Paint"],["largest-contentful-paint","Largest Contentful Paint"],["total-blocking-time","Total Blocking Time"],["cumulative-layout-shift","Cumulative Layout Shift"],["speed-index","Speed Index"]]
+  .map(function(x){var a=aud[x[0]]||{};return {lab:x[1],val:a.displayValue||"–",score:a.score};});
+ var opps=Object.values(aud).filter(function(a){return a&&a.score!=null&&a.score<0.9&&a.details&&(a.details.type==="opportunity"||a.scoreDisplayMode==="metricSavings");})
+  .sort(function(a,b){return a.score-b.score;})
+  .map(function(a){return {title:a.title,desc:(a.description||"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"),val:a.displayValue||"",score:a.score};});
+ return {performance:sc("performance"),accessibility:sc("accessibility"),bestPractices:sc("best-practices"),seo:sc("seo"),
+  metrics:met,opps:opps,finalUrl:lh.finalDisplayedUrl||lh.finalUrl||d.id||"",fetchTime:lh.fetchTime||"",version:lh.lighthouseVersion||"",
+  field:(d.loadingExperience&&d.loadingExperience.overall_category)||""};
+}
+function render(d,s){var r=parsePSI(d);
+ $("psOut").innerHTML='<div class="ps-meta">'+esc(r.finalUrl)+' · '+s+' · Lighthouse '+esc(r.version)+' · '+esc(r.fetchTime)+(r.field?' · Real users (28 din): '+esc(r.field):'')+'</div>'
+ +'<div class="ps-scores">'+circle("Performance",r.performance)+circle("Accessibility",r.accessibility)+circle("Best Practices",r.bestPractices)+circle("SEO",r.seo)+'</div>'
+ +'<h3>Metrics</h3><div class="ps-metrics">'+r.metrics.map(function(m){return '<div class="ps-metric"><span>'+esc(m.lab)+'</span><b style="color:'+(m.score==null?"inherit":color(Math.round(m.score*100)))+'">'+esc(m.val)+'</b></div>';}).join("")+'</div>'
+ +'<h3>Kami / Sudhaar ('+r.opps.length+')</h3>'+(r.opps.length?r.opps.map(function(o){return '<div class="ps-audit"><span class="ps-dot" style="background:'+color(Math.round(o.score*100))+'"></span><b>'+esc(o.title)+'</b> '+esc(o.val)+'<small>'+esc(o.desc)+'</small></div>';}).join(""):'<p class="ps-status">Koi badi kami nahi mili 🎉</p>');
+}
+async function runOne(s,url,key){
+ var api="https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url="+encodeURIComponent(url)+"&strategy="+s+"&category=performance&category=accessibility&category=best-practices&category=seo";
+ var res=await fetch(api,{headers:key?{"X-goog-api-key":key}:{}});
+ var d=await res.json().catch(function(){return {};});
+ if(!res.ok){var msg=(d&&d.error&&d.error.message)||("HTTP "+res.status);
+  throw new Error(res.status===429&&!key?"Google ne bina key ke quota band kar diya hai (429). Upar apni free Google PageSpeed API key daalo, phir chalega.":msg);}
+ if(d.lighthouseResult&&d.lighthouseResult.runtimeError)throw new Error(d.lighthouseResult.runtimeError.message||"Page load nahi hua");
+ return d;
+}
+$("psRun").addEventListener("click",async function(){
+ var url=$("psUrl").value.trim();if(!url)return;if(!/^https?:\/\//i.test(url))url="https://"+url;
+ var key=$("psKey").value.trim();try{localStorage.setItem("psiKey",key);}catch(e){}
+ $("psRun").disabled=true;cache={};$("psOut").innerHTML="";
+ try{
+  for(var i=0;i<2;i++){var s=["mobile","desktop"][i];
+   $("psStatus").textContent="⏳ Google test kar raha hai ("+s+")… 10-30 second lag sakte hain";
+   cache[s]=await runOne(s,url,key);if(s===strategy)render(cache[s],s);}
+  $("psStatus").textContent="✅ Ho gaya — Mobile/Desktop tab badal ke dekho.";
+ }catch(e){$("psStatus").innerHTML='<span class="ps-err">❌ '+esc(e.message)+'</span>';}
+ $("psRun").disabled=false;
+});
+})();
+</script>
 </body>
 </html>
