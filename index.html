@@ -124,6 +124,13 @@
 .dcard[data-layout=retro] .dc-rows div{background:rgba(146,64,14,.07);border-color:rgba(146,64,14,.25)}
 .dcard[data-layout=retro] .dc-chips,.dcard[data-layout=retro] .dc-socials{justify-content:center}
 .dcard[data-layout=retro] .dc-chips span{border-radius:2px}
+
+.dc-webbox{max-width:430px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+.dc-webbox label{font-weight:800;font-size:15px}
+.dc-webrow{display:flex;gap:8px}
+.dc-webrow input{flex:1;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);font:inherit}
+.dc-webrow .btn{flex:none;font-weight:800}
+.dc-webstatus{margin:0;font-size:13px;color:var(--muted)}
 </style>
 <title>Outreach desk</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
@@ -373,6 +380,11 @@ img,a{-webkit-user-drag:none}
   <section class="dc-panel" id="dcPanel" hidden aria-label="Digital Card">
     <button class="btn" id="dcBack" type="button">⬅ Back</button>
     <div><h2>💳 Digital Card</h2><p class="dc-sub">Details bharo, design chuno, card ready. QR scan karne se pura card khul jayega. Tumhara card isi phone me save rehta hai.</p></div>
+    <div class="dc-webbox">
+      <label for="dcWebUrl">🌐 Website se Card Banao</label>
+      <div class="dc-webrow"><input id="dcWebUrl" type="url" inputmode="url" placeholder="e.g. hexbytes.in" autocomplete="url"><button class="btn" id="dcWebBtn" type="button">Card Banao</button></div>
+      <p class="dc-webstatus" id="dcWebStatus">Website daalo — number, email, social, naam apne aap card me bhar jayega. Kuch sites block karti hain, tab manual bharna padega.</p>
+    </div>
     <div class="dc-stage"><div class="dcard" id="dcCard" data-layout="glass">
       <div class="dc-top"><div class="dc-avatar" id="dcAvatar">?</div><div><div class="dc-name" id="dcPvName">Your Name</div><div class="dc-biz" id="dcPvBiz"></div><div class="dc-tag" id="dcPvTag"></div></div></div>
       <div class="dc-rows" id="dcPvRows"></div>
@@ -797,6 +809,84 @@ setup();
         document.body.appendChild(a);a.click();a.remove();note("✅ Card PNG download ho gaya.");
       }catch(err){note("PNG nahi bana — Screenshot le lo.");}
     }
+  });
+
+  // Website se Card: site ki public info nikaal ke card bharo
+  function dcParseSite(html,pageUrl){
+    const clean=t=>String(t||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
+    const meta=n=>{const m=html.match(new RegExp('<meta[^>]+(?:property|name)=["\']'+n+'["\'][^>]*>','i'));if(!m)return "";const c=m[0].match(/content=["']([^"']*)["']/i);return c?clean(c[1]):"";};
+    const hrefs=[...html.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1].replace(/&amp;/g,"&"));
+    let ldName="",ldTel="",ldEmail="",ldAddr="",founder="",sameAs=[];
+    [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].forEach(m=>{
+      try{const walk=o=>{if(!o||typeof o!=="object")return;
+        if(!ldName&&o.name&&typeof o.name==="string")ldName=o.name;
+        if(!ldTel&&o.telephone)ldTel=String(o.telephone);
+        if(!ldEmail&&o.email)ldEmail=String(o.email);
+        if(o.sameAs)sameAs=sameAs.concat([].concat(o.sameAs));
+        if(o.founder){const f=[].concat(o.founder)[0];if(f&&f.name)founder=f.name;}
+        if(!ldAddr&&o.address){const a=o.address;ldAddr=typeof a==="string"?a:[a.streetAddress,a.addressLocality,a.addressRegion,a.postalCode,a.addressCountry].filter(Boolean).join(", ");}
+        Object.values(o).forEach(walk);};walk(JSON.parse(m[1]));}catch(e){}
+    });
+    const titleM=html.match(/<title>([\s\S]*?)<\/title>/i)||html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    let biz=meta("og:site_name")||ldName||(titleM?clean(titleM[1]).split(/\s*[|\-–—:]\s*/)[0]:"");
+    const tag=(meta("description")||meta("og:description")||"").slice(0,140);
+    const phones=[],seenP=new Set();
+    const addPhone=p=>{p=String(p||"").replace(/^tel:/i,"").trim();const d=p.replace(/\D/g,"");
+      if(d.length<10||d.length>15||seenP.has(d))return;seenP.add(d);phones.push(p);};
+    hrefs.filter(h=>/^tel:/i.test(h)).forEach(addPhone);addPhone(ldTel);
+    (html.replace(/<[^>]+>/g," ").match(/(?:\+?\d[\d\s\-()]{8,}\d)/g)||[]).forEach(p=>{
+      const d=p.replace(/\D/g,"");if(d.length>=10&&d.length<=13&&(p.trim().startsWith("+")||d.length===10||d.startsWith("91")||d.startsWith("1")))addPhone(p.trim());});
+    const emails=[],seenE=new Set();
+    const addEmail=e=>{e=String(e||"").replace(/^mailto:/i,"").split("?")[0].trim().toLowerCase();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||seenE.has(e)||/\.(png|jpg|jpeg|gif|svg|webp)$/.test(e))return;seenE.add(e);emails.push(e);};
+    hrefs.filter(h=>/^mailto:/i.test(h)).forEach(addEmail);addEmail(ldEmail);
+    (html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]).forEach(addEmail);
+    const soc={};let socCount=0;
+    const allLinks=hrefs.concat(sameAs.map(String));
+    [["social","instagram.com"],["facebook","facebook.com"],["linkedin","linkedin.com"],["threads","threads.net"],["threads","threads.com"],["x","twitter.com"],["x","x.com"],["youtube","youtube.com"]].forEach(([k,dom])=>{
+      if(soc[k])return;const u=allLinks.find(h=>h.toLowerCase().includes(dom)&&!/sharer|\/share|intent\/|plugins\//i.test(h));
+      if(u){soc[k]=u.startsWith("http")?u:"https://"+u.replace(/^\/\//,"");socCount++;}});
+    if(!soc.social&&(soc.x||soc.youtube))soc.social=soc.x||soc.youtube;
+    return {fields:{name:founder||"",business:biz,tagline:tag,phone:phones[0]||"",phone2:phones[1]||"",phone3:phones[2]||"",
+      email:emails[0]||"",email2:emails[1]||"",website:pageUrl,social:soc.social||"",facebook:soc.facebook||"",
+      linkedin:soc.linkedin||"",threads:soc.threads||"",address:ldAddr||"",address2:""},
+      counts:{phones:Math.min(phones.length,3),emails:Math.min(emails.length,2),socials:socCount}};
+  }
+  async function dcFetchSite(url){
+    const routes=[url,"https://api.allorigins.win/raw?url="+encodeURIComponent(url),
+      "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(url),
+      "https://corsproxy.io/?url="+encodeURIComponent(url)];
+    for(const r of routes){
+      try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),14000);
+        const res=await fetch(r,{signal:ctl.signal});clearTimeout(to);
+        if(!res.ok)continue;const t=await res.text();
+        if(t&&t.length>300&&/<html|<title|href=/i.test(t))return t;}catch(e){}
+    }
+    return null;
+  }
+  $("dcWebBtn").addEventListener("click",async()=>{
+    const raw=$("dcWebUrl").value.trim(),st=$("dcWebStatus");
+    if(!raw){st.textContent="Pehle website daalo, e.g. hexbytes.in";return;}
+    const url=urlOf(raw),btn=$("dcWebBtn");
+    btn.disabled=true;btn.textContent="⏳ Card ban raha hai…";
+    st.textContent="Website padh raha hu — number, email, social dhoondh raha hu…";
+    try{
+      let html=await dcFetchSite(url);
+      if(!html){st.textContent="❌ Ye site block kar rahi hai, info nahi mili. Neeche manual bhar do, card ban jayega.";return;}
+      let out=dcParseSite(html,url);
+      if(!out.counts.phones&&!out.counts.emails){
+        const contact=url.replace(/\/$/,"")+"/contact";
+        const h2=await dcFetchSite(contact);
+        if(h2){const o2=dcParseSite(h2,url);
+          F.forEach(f=>{if(!out.fields[f]&&o2.fields[f])out.fields[f]=o2.fields[f];});
+          out.counts={phones:Math.max(out.counts.phones,o2.counts.phones),emails:Math.max(out.counts.emails,o2.counts.emails),socials:Math.max(out.counts.socials,o2.counts.socials)};}
+      }
+      demo=true;fill(out.fields);render();
+      st.textContent="✅ Card ban gaya — "+out.counts.phones+" number, "+out.counts.emails+" email, "+out.counts.socials+" social mile. Naam/details check karke Design Next karo, pasand aaye to neeche Save dabao.";
+      note("🌐 Website se card bana hai — details check kar lo.");
+      cardEl.scrollIntoView({behavior:"smooth",block:"center"});
+    }catch(e){st.textContent="❌ Kuch gadbad hui — website check karke dobara try karo, ya manual bhar do.";}
+    finally{btn.disabled=false;btn.textContent="Card Banao";}
   });
   // 3D tilt (mouse + touch)
   const stage=cardEl.parentElement;
