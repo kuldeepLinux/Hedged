@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-23",
- "count": 60,
+ "updated": "2026-12-24",
+ "count": 80,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -482,6 +482,166 @@
    "name_norm": "dizzi designs",
    "area": "Kitchener, ON (Canada)",
    "date": "2026-12-23"
+  },
+  {
+   "name": "Indore Convent School",
+   "phone": "+919109472272",
+   "phone_norm": "9109472272",
+   "name_norm": "indore convent school",
+   "area": "Indore (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jagrani Hospital - Multispeciality Hospital Kalyanpur Lucknow",
+   "phone": "+918960099939",
+   "phone_norm": "8960099939",
+   "name_norm": "jagrani hospital multispeciality hospital kalyanpur lucknow",
+   "area": "Lucknow (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Divine Yog Foundation",
+   "phone": "+919979004582",
+   "phone_norm": "9979004582",
+   "name_norm": "divine yog foundation",
+   "area": "Ahmedabad (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Surat Bakery",
+   "phone": "+919979663775",
+   "phone_norm": "9979663775",
+   "name_norm": "surat bakery",
+   "area": "Surat (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Jass Global Legal Consultancy - Best Advocates near High Court Kochi - Ernakulam",
+   "phone": "+919188405803",
+   "phone_norm": "9188405803",
+   "name_norm": "jass global legal consultancy best advocates near high court kochi ernakulam",
+   "area": "Kochi (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Aanchal Boutique",
+   "phone": "+917122538053",
+   "phone_norm": "7122538053",
+   "name_norm": "aanchal boutique",
+   "area": "Nagpur (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Shiv Shakti Tour And Travels",
+   "phone": "+919685225577",
+   "phone_norm": "9685225577",
+   "name_norm": "shiv shakti tour travels",
+   "area": "Bhopal (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Spa Influence Coimbatore",
+   "phone": "+914224981143",
+   "phone_norm": "4224981143",
+   "name_norm": "spa influence coimbatore",
+   "area": "Coimbatore (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Swamina International",
+   "phone": "+912652410764",
+   "phone_norm": "2652410764",
+   "name_norm": "swamina international",
+   "area": "Vadodara (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Alliance Overseas Logistic",
+   "phone": "+919356000042",
+   "phone_norm": "9356000042",
+   "name_norm": "alliance overseas logistic",
+   "area": "Ludhiana (India)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Iqra Islamic School",
+   "phone": "+12046151119",
+   "phone_norm": "2046151119",
+   "name_norm": "iqra islamic school",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Bread + Butter Bakery",
+   "phone": "+17807619300",
+   "phone_norm": "7807619300",
+   "name_norm": "bread butter bakery",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "NAV Law Firm",
+   "phone": "+16138903183",
+   "phone_norm": "6138903183",
+   "name_norm": "nav law firm",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Adam & Eve",
+   "phone": "+14186140889",
+   "phone_norm": "4186140889",
+   "name_norm": "adam eve",
+   "area": "Québec, QC (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Travel Masters Calgary",
+   "phone": "+14032651777",
+   "phone_norm": "4032651777",
+   "name_norm": "travel masters calgary",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Saskatoon Detox Hijama Cupping Clinic",
+   "phone": "+13067134525",
+   "phone_norm": "3067134525",
+   "name_norm": "saskatoon detox hijama cupping clinic",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Trendex Construction & Management Inc",
+   "phone": "+19053192477",
+   "phone_norm": "9053192477",
+   "name_norm": "trendex construction management inc",
+   "area": "St John's, NL (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "S/S Tire & Auto Service",
+   "phone": "+15064588262",
+   "phone_norm": "5064588262",
+   "name_norm": "s s tire auto service",
+   "area": "Fredericton, NB (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Dundee Arms Inn",
+   "phone": "+19028922496",
+   "phone_norm": "9028922496",
+   "name_norm": "dundee arms inn",
+   "area": "Charlottetown, PE (Canada)",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Boardera Software Inc",
+   "phone": "+15194988239",
+   "phone_norm": "5194988239",
+   "name_norm": "boardera software inc",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-24"
   }
  ]
 }
