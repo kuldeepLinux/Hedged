@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-24",
- "count": 80,
+ "updated": "2026-12-25",
+ "count": 100,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -642,6 +642,166 @@
    "name_norm": "boardera software inc",
    "area": "Kitchener, ON (Canada)",
    "date": "2026-12-24"
+  },
+  {
+   "name": "Protree Academy",
+   "phone": "+919158455717",
+   "phone_norm": "9158455717",
+   "name_norm": "protree academy",
+   "area": "Mysuru (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Doyen The Gym",
+   "phone": "+919334080901",
+   "phone_norm": "9334080901",
+   "name_norm": "doyen gym",
+   "area": "Patna (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Glow Day Unisex Salon and Spa",
+   "phone": "+917070444858",
+   "phone_norm": "7070444858",
+   "name_norm": "glow day unisex salon spa",
+   "area": "Ranchi (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "The Bibliophilia Cafe",
+   "phone": "+917002414647",
+   "phone_norm": "7002414647",
+   "name_norm": "bibliophilia cafe",
+   "area": "Guwahati (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Naman Estates",
+   "phone": "+917500894141",
+   "phone_norm": "7500894141",
+   "name_norm": "naman estates",
+   "area": "Dehradun (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "One Edge Designs",
+   "phone": "+919166195350",
+   "phone_norm": "9166195350",
+   "name_norm": "one edge designs",
+   "area": "Jodhpur (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Raghvendra Auto Garage and Auto Service Station",
+   "phone": "+919033316001",
+   "phone_norm": "9033316001",
+   "name_norm": "raghvendra auto garage auto service station",
+   "area": "Rajkot (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "City Dental Care The Implant Clinic",
+   "phone": "+919246630400",
+   "phone_norm": "9246630400",
+   "name_norm": "city dental care implant clinic",
+   "area": "Vijayawada (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Cyriac & Associates Chartered Accountants",
+   "phone": "+919947445870",
+   "phone_norm": "9947445870",
+   "name_norm": "cyriac associates chartered accountants",
+   "area": "Thiruvananthapuram (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Reeta Jewellers",
+   "phone": "+919742597131",
+   "phone_norm": "9742597131",
+   "name_norm": "reeta jewellers",
+   "area": "Bhubaneswar (India)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Trillium Waldorf School",
+   "phone": "+15198215140",
+   "phone_norm": "5198215140",
+   "name_norm": "trillium waldorf school",
+   "area": "Guelph, ON (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Resolution Physiotherapy & IMS Clinic",
+   "phone": "+17052525200",
+   "phone_norm": "7052525200",
+   "name_norm": "resolution physiotherapy ims clinic",
+   "area": "Barrie, ON (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Body Basics Fitness Center",
+   "phone": "+14033436601",
+   "phone_norm": "4033436601",
+   "name_norm": "body basics fitness center",
+   "area": "Red Deer, AB (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Sonder Coffee Bar",
+   "phone": "+14039427759",
+   "phone_norm": "4039427759",
+   "name_norm": "sonder coffee bar",
+   "area": "Lethbridge, AB (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Sutton-Harrison Realty",
+   "phone": "+12045715900",
+   "phone_norm": "2045715900",
+   "name_norm": "sutton harrison realty",
+   "area": "Brandon, MB (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Trenz Hair Studio",
+   "phone": "+18076236651",
+   "phone_norm": "8076236651",
+   "name_norm": "trenz hair studio",
+   "area": "Thunder Bay, ON (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Castle Plumbing and Heating",
+   "phone": "+17056718014",
+   "phone_norm": "7056718014",
+   "name_norm": "castle plumbing heating",
+   "area": "Sudbury, ON (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "NWE Weddings & Events",
+   "phone": "+15066403377",
+   "phone_norm": "5066403377",
+   "name_norm": "nwe weddings events",
+   "area": "Saint John, NB (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Maid 4 U Cleaning",
+   "phone": "+19026006996",
+   "phone_norm": "9026006996",
+   "name_norm": "maid 4 u cleaning",
+   "area": "Dartmouth, NS (Canada)",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "BAC Auto Centre",
+   "phone": "+15197461070",
+   "phone_norm": "5197461070",
+   "name_norm": "bac auto centre",
+   "area": "Waterloo, ON (Canada)",
+   "date": "2026-12-25"
   }
  ]
 }
