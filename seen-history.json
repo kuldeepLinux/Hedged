@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-25",
- "count": 100,
+ "updated": "2026-12-26",
+ "count": 120,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -802,6 +802,166 @@
    "name_norm": "bac auto centre",
    "area": "Waterloo, ON (Canada)",
    "date": "2026-12-25"
+  },
+  {
+   "name": "Silver Oak Universal School",
+   "phone": "+917506276444",
+   "phone_norm": "7506276444",
+   "name_norm": "silver oak universal school",
+   "area": "Nashik (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Sachan Clinic",
+   "phone": "+919450126086",
+   "phone_norm": "9450126086",
+   "name_norm": "sachan clinic",
+   "area": "Kanpur (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Alwin Industries",
+   "phone": "+919316916814",
+   "phone_norm": "9316916814",
+   "name_norm": "alwin industries",
+   "area": "Ludhiana (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Hotel Dayal",
+   "phone": "+918003333377",
+   "phone_norm": "8003333377",
+   "name_norm": "hotel dayal",
+   "area": "Udaipur (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Serosoft Solutions",
+   "phone": "+917314010724",
+   "phone_norm": "7314010724",
+   "name_norm": "serosoft solutions",
+   "area": "Indore (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Boost Shipping and Logistics",
+   "phone": "+919825462233",
+   "phone_norm": "9825462233",
+   "name_norm": "boost shipping logistics",
+   "area": "Surat (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "sWISHin Events LLP",
+   "phone": "+919828060003",
+   "phone_norm": "9828060003",
+   "name_norm": "swishin events",
+   "area": "Jaipur (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Shreyas Aircon",
+   "phone": "+919822220699",
+   "phone_norm": "9822220699",
+   "name_norm": "shreyas aircon",
+   "area": "Nagpur (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Marian Packers and Movers",
+   "phone": "+919946611000",
+   "phone_norm": "9946611000",
+   "name_norm": "marian packers movers",
+   "area": "Kochi (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Palak Travels",
+   "phone": "+919825805700",
+   "phone_norm": "9825805700",
+   "name_norm": "palak travels",
+   "area": "Vadodara (India)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Hamilton School of Careers and Hamilton Institute of Technology",
+   "phone": "+19055779733",
+   "phone_norm": "9055779733",
+   "name_norm": "hamilton school careers hamilton institute technology",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Unified Design and Manufacturing",
+   "phone": "+15199668931",
+   "phone_norm": "5199668931",
+   "name_norm": "unified design manufacturing",
+   "area": "Windsor, ON (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Jeniks Logistics",
+   "phone": "+19052912951",
+   "phone_norm": "9052912951",
+   "name_norm": "jeniks logistics",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "The Belvedere Hotel & Spa",
+   "phone": "+16133442423",
+   "phone_norm": "6133442423",
+   "name_norm": "belvedere hotel spa",
+   "area": "Kingston, ON (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Momentum IT Group",
+   "phone": "+19024294182",
+   "phone_norm": "9024294182",
+   "name_norm": "momentum it group",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Deborah B Event Management",
+   "phone": "+12508824527",
+   "phone_norm": "2508824527",
+   "name_norm": "deborah b event management",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "First Klass Mechanical",
+   "phone": "+12508602610",
+   "phone_norm": "2508602610",
+   "name_norm": "first klass mechanical",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Cary's Moving and Storage",
+   "phone": "+13065378255",
+   "phone_norm": "3065378255",
+   "name_norm": "cary s moving storage",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Lebreton Law P.C. Inc.",
+   "phone": "+15062320459",
+   "phone_norm": "5062320459",
+   "name_norm": "lebreton law p c",
+   "area": "Moncton, NB (Canada)",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "AcornAdventure",
+   "phone": "+19029163102",
+   "phone_norm": "9029163102",
+   "name_norm": "acornadventure",
+   "area": "Charlottetown, PE (Canada)",
+   "date": "2026-12-26"
   }
  ]
 }
