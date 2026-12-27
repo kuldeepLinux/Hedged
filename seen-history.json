@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-26",
- "count": 120,
+ "updated": "2026-12-27",
+ "count": 140,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -962,6 +962,166 @@
    "name_norm": "acornadventure",
    "area": "Charlottetown, PE (Canada)",
    "date": "2026-12-26"
+  },
+  {
+   "name": "Geetika Coaching Centre",
+   "phone": "+919988743388",
+   "phone_norm": "9988743388",
+   "name_norm": "geetika coaching centre",
+   "area": "Amritsar (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "HYDRA X fitness centre",
+   "phone": "+919058495750",
+   "phone_norm": "9058495750",
+   "name_norm": "hydra x fitness centre",
+   "area": "Agra (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Sukkoon Salon",
+   "phone": "+918448440382",
+   "phone_norm": "8448440382",
+   "name_norm": "sukkoon salon",
+   "area": "Meerut (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Alimento Restaurant and Cafe",
+   "phone": "+919580462170",
+   "phone_norm": "9580462170",
+   "name_norm": "alimento restaurant cafe",
+   "area": "Prayagraj (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Neoteric Properties",
+   "phone": "+919179096306",
+   "phone_norm": "9179096306",
+   "name_norm": "neoteric properties",
+   "area": "Gwalior (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Anami Decors",
+   "phone": "+919630151090",
+   "phone_norm": "9630151090",
+   "name_norm": "anami decors",
+   "area": "Jabalpur (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "F.I Auto Service",
+   "phone": "+919828399770",
+   "phone_norm": "9828399770",
+   "name_norm": "f i auto service",
+   "area": "Kota (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Dentes Dental Clinic",
+   "phone": "+918098004142",
+   "phone_norm": "8098004142",
+   "name_norm": "dentes dental clinic",
+   "area": "Madurai (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Karthik Guptha and Co",
+   "phone": "+919751550099",
+   "phone_norm": "9751550099",
+   "name_norm": "karthik guptha",
+   "area": "Salem (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Rajam Jewellery",
+   "phone": "+919443888009",
+   "phone_norm": "9443888009",
+   "name_norm": "rajam jewellery",
+   "area": "Tiruchirappalli (India)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Academy of Learning Career College",
+   "phone": "+16474947766",
+   "phone_norm": "6474947766",
+   "name_norm": "academy learning career college",
+   "area": "Oshawa, ON (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Fitness 2000",
+   "phone": "+16044214554",
+   "phone_norm": "6044214554",
+   "name_norm": "fitness 2000",
+   "area": "Burnaby, BC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Mauve Hair",
+   "phone": "+16043706519",
+   "phone_norm": "6043706519",
+   "name_norm": "mauve hair",
+   "area": "Richmond, BC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "The Old Curiosity Tea Shop",
+   "phone": "+19054729927",
+   "phone_norm": "9054729927",
+   "name_norm": "old curiosity tea shop",
+   "area": "Markham, ON (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Brixton Commercial Realty",
+   "phone": "+14164928700",
+   "phone_norm": "4164928700",
+   "name_norm": "brixton commercial realty",
+   "area": "Vaughan, ON (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Kreative Design Group",
+   "phone": "+17783163910",
+   "phone_norm": "7783163910",
+   "name_norm": "kreative design group",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Garage TM Auto Service Inc",
+   "phone": "+14506818219",
+   "phone_norm": "4506818219",
+   "name_norm": "garage tm auto service",
+   "area": "Laval, QC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Clinique Médico-Dentaire de la Gatineau",
+   "phone": "+18196637731",
+   "phone_norm": "8196637731",
+   "name_norm": "clinique m dico dentaire de la gatineau",
+   "area": "Gatineau, QC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Daniel Gamache CPA inc.",
+   "phone": "+18195666115",
+   "phone_norm": "8195666115",
+   "name_norm": "daniel gamache cpa",
+   "area": "Sherbrooke, QC (Canada)",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Peacock Jewellers Studio & Boutique",
+   "phone": "+12505911498",
+   "phone_norm": "2505911498",
+   "name_norm": "peacock jewellers studio boutique",
+   "area": "Nanaimo, BC (Canada)",
+   "date": "2026-12-27"
   }
  ]
 }
