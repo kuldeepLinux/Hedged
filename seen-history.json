@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-27",
- "count": 140,
+ "updated": "2026-12-28",
+ "count": 160,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -1122,6 +1122,166 @@
    "name_norm": "peacock jewellers studio boutique",
    "area": "Nanaimo, BC (Canada)",
    "date": "2026-12-27"
+  },
+  {
+   "name": "Gyanda Institute",
+   "phone": "+919074628572",
+   "phone_norm": "9074628572",
+   "name_norm": "gyanda institute",
+   "area": "Indore (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Manas Physiotherapy Clinic",
+   "phone": "+918887614375",
+   "phone_norm": "8887614375",
+   "name_norm": "manas physiotherapy clinic",
+   "area": "Lucknow (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Santhi School of Yoga & Vedanta Studies",
+   "phone": "+917907714144",
+   "phone_norm": "7907714144",
+   "name_norm": "santhi school of yoga vedanta studies",
+   "area": "Kochi (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Gokul Bakery Cake & Pestri",
+   "phone": "+919925556622",
+   "phone_norm": "9925556622",
+   "name_norm": "gokul bakery cake pestri",
+   "area": "Surat (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Adv. Gajanan Hemke",
+   "phone": "+919890268655",
+   "phone_norm": "9890268655",
+   "name_norm": "adv gajanan hemke",
+   "area": "Nagpur (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Happy Journey Holidays",
+   "phone": "+916374509488",
+   "phone_norm": "6374509488",
+   "name_norm": "happy journey holidays",
+   "area": "Coimbatore (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Cleaning Expert",
+   "phone": "+919825365457",
+   "phone_norm": "9825365457",
+   "name_norm": "cleaning expert",
+   "area": "Vadodara (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "The Atrium Boutique Hotel",
+   "phone": "+918212565678",
+   "phone_norm": "8212565678",
+   "name_norm": "atrium boutique hotel",
+   "area": "Mysuru (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Kryston Infratech",
+   "phone": "+919122255727",
+   "phone_norm": "9122255727",
+   "name_norm": "kryston infratech",
+   "area": "Patna (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "NAAP by Nancy",
+   "phone": "+919864123338",
+   "phone_norm": "9864123338",
+   "name_norm": "naap by nancy",
+   "area": "Guwahati (India)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "One Physio & Mobility Clinic",
+   "phone": "+14039841669",
+   "phone_norm": "4039841669",
+   "name_norm": "one physio mobility clinic",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Sullivan McMullan",
+   "phone": "+12049552700",
+   "phone_norm": "2049552700",
+   "name_norm": "sullivan mcmullan",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Halifax Yoga",
+   "phone": "+19024069642",
+   "phone_norm": "9024069642",
+   "name_norm": "halifax yoga",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Saskatoon Islamic Academy",
+   "phone": "+13062625633",
+   "phone_norm": "3062625633",
+   "name_norm": "saskatoon islamic academy",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Travel VIP",
+   "phone": "+17807601244",
+   "phone_norm": "7807601244",
+   "name_norm": "travel vip",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Fatolix Cleaning Services",
+   "phone": "+16395548869",
+   "phone_norm": "6395548869",
+   "name_norm": "fatolix cleaning services",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "The Great George",
+   "phone": "+19028920606",
+   "phone_norm": "9028920606",
+   "name_norm": "great george",
+   "area": "Charlottetown, PE (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Nailed It Developments Inc.",
+   "phone": "+12504888686",
+   "phone_norm": "2504888686",
+   "name_norm": "nailed it developments inc",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Kemmy Cares Afro Elegance",
+   "phone": "+17097250145",
+   "phone_norm": "7097250145",
+   "name_norm": "kemmy cares afro elegance",
+   "area": "St. John's, NL (Canada)",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Mom's Cake Café",
+   "phone": "+12505905543",
+   "phone_norm": "2505905543",
+   "name_norm": "mom s cake caf",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28"
   }
  ]
 }
