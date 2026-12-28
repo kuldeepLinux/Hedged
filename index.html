@@ -874,6 +874,31 @@ input,select,textarea{font-size:16px}/* iPhone par tap par zoom nahi hoga */
 body.dc-scan .dc-row,body.dc-scan .dc-soc{transition:transform .16s var(--hb-ease)}
 body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Security UI polish v2 (skills: frontend_design/ui_ux_pro_max/design_taste/60fps) */
+.sec-panel{gap:12px;padding:14px;border-radius:24px;border:1px solid #164e63}
+.sec-head{padding:18px;border-radius:20px}
+.sec-logo{max-width:172px}
+.sec-head h2{font-size:24px;margin-top:10px}
+.sec-head p{font-size:13px;line-height:1.5;color:#d7f3ee}
+.sec-stats{gap:6px;margin-top:14px}
+.sec-stats div{padding:8px 2px;border-radius:11px}
+.sec-stats b{font-size:14px}.sec-stats span{font-size:9.5px;line-height:1.25;display:block}
+@media(max-width:520px){.sec-stats{grid-template-columns:repeat(4,1fr)}}
+.sec-seg{border-radius:14px}
+.sec-seg button{transition:transform .15s ease,opacity .15s ease}
+.sec-seg button:active,.sec-scan:active,.sec-panel .btn:active,.sec-wa:active{transform:scale(.98)}
+.sec-row input:focus,.sec-num:focus,.sec-pitch:focus{outline:2px solid #2dd4bf;outline-offset:1px;border-color:#2dd4bf}
+.sec-scan{padding:0 16px;white-space:nowrap}
+.sec-note{line-height:1.55}
+.sec-score{border-radius:20px;padding:16px;gap:14px}.sec-dial{width:104px;height:104px}.sec-dial svg{width:104px;height:104px}.sec-verdict{min-width:148px}.sec-dial-c b{font-size:30px}
+.sec-box,.sec-cats{border-radius:18px}
+.sec-item{border-radius:14px}
+.sec-panel .btn{border-radius:12px;font-weight:700}
+.btn.sec-lead{background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff;border:0;font-weight:800;box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.btn.sec-lead:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none;cursor:not-allowed}
+.sec-lead-ctx{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.45);color:#99f6e4;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.sec-panel *{transition:none!important;animation:none!important}}
 </style>
 
 
@@ -1033,7 +1058,7 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
       <button type="button" id="secModeCompare" aria-pressed="false">Compare</button>
     </div>
     <div class="sec-row">
-      <input id="secUrl" type="url" inputmode="url" placeholder="Pehli site — e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
+      <input id="secUrl" type="url" inputmode="url" placeholder="Website — e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
       <button class="sec-scan" id="secScan" type="button">Scan Karo</button>
     </div>
     <div class="sec-row" id="secRow2" hidden>
@@ -1129,7 +1154,8 @@ function card(l,score){
       (l.web?'<a class="btn" href="'+esc(l.web)+'" target="_blank" rel="noopener">Website</a>':'')+
       socialBtns(l)+
       (l.maps?'<a class="btn" href="'+esc(l.maps)+'" target="_blank" rel="noopener">Map</a>':'')+
-      '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button></div>'+
+      '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button>'+
+      (l.web?'<button class="btn sec-lead" type="button" data-web="'+esc(l.web)+'" data-name="'+esc(l.n)+'" data-phone="'+esc((l.cc||"91")+d)+'" aria-label="Security scan '+esc(l.n)+'">🛡️ Security</button>':'<button class="btn sec-lead" type="button" disabled title="Is lead ki website nahi hai">🛡️ Security</button>')+'</div>'+
     ((l.addr||l.hrs)?'<div class="addr">'+esc(l.addr)+(l.hrs?' · '+esc(l.hrs):'')+'</div>':'')+
     '<select class="stsel" id="st-'+d+'" aria-label="Call status for '+esc(l.n)+'">'+opts+'</select>'+
     '<input class="noteinp" type="text" maxlength="300" placeholder="📝 Note likho (team ko dikhega)" value="'+esc(st.notes[d]||"")+'" aria-label="Note for '+esc(l.n)+'">'+
@@ -2309,7 +2335,7 @@ setup();
   const $=id=>document.getElementById(id);
   const panel=$("secPanel"); if(!panel) return;
   const esc=t=>String(t==null?"":t).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let last=null, mode="single", filter="all";
+  let last=null, mode="single", filter="all", leadCtx=null;
   function open(){panel.hidden=false;document.body.classList.add("sec-open");$("secToggle").setAttribute("aria-expanded","true");window.scrollTo(0,0);}
   function close(){panel.hidden=true;document.body.classList.remove("sec-open");$("secToggle").setAttribute("aria-expanded","false");if(location.hash==="#security")history.replaceState(null,"",location.pathname+location.search);}
   $("secToggle").addEventListener("click",open);
@@ -2450,7 +2476,7 @@ setup();
   function verdict(r){return r.score>=85?"Bahut badhiya security":r.score>=70?"Achhi hai, kuch fix baki":r.score>=50?"Kamzor hai, fix zaroori":"Risk zyada hai, turant fix karo";}
   function pitchText(r){
     const kami=r.findings.filter(f=>f.status==="fail"||f.status==="warn").map(f=>f.name);
-    return "Namaste, humne aapki website "+r.domain+" ki security check ki — score "+r.score+"/100 (Grade "+r.grade+") aaya."+
+    return (leadCtx&&leadCtx.name?"Namaste "+leadCtx.name+" ji, humne aapki website ":"Namaste, humne aapki website ")+r.domain+" ki security check ki — score "+r.score+"/100 (Grade "+r.grade+") aaya."+
       (kami.length?" Kuch kamiya mili: "+kami.slice(0,5).join(", ")+".":"")+
       " Inka fix aur poori security testing hum HexBytes se kar sakte hain, taaki aapki site aur customer data safe rahe. Baat karein? — HexBytes (hexbytes.in)";
   }
@@ -2479,15 +2505,43 @@ setup();
     x.fillStyle="#5eead4";x.font="bold 27px Arial";x.fillText("✓ Verified by HexBytes",216,184);
     const lg=new Image();lg.onload=()=>{x.drawImage(lg,430,14,236,65);cv.toBlob(b=>download("security-badge-"+r.domain+".png",b),"image/png");};lg.onerror=()=>cv.toBlob(b=>download("security-badge-"+r.domain+".png",b),"image/png");lg.src=SEC_LOGO;
   }
-  function reportHTML(r){
+  function reportHTML(r,client){
     const icon={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
+    const col=r.score>=75?"#14b8a6":r.score>=55?"#f59e0b":"#ef4444";
+    const c=2*Math.PI*52, off=(c*(1-r.score/100)).toFixed(1);
+    const catNames=["Security Headers","HTTPS / SSL","Email Security","Exposure"];
+    const catRows=catNames.map(n=>{
+      const fs=r.findings.filter(f=>f.cat===n&&f.status!=="unknown");
+      const p=fs.reduce((a,f)=>a+f.w,0), e=fs.reduce((a,f)=>a+f.got,0);
+      const pct=p?Math.round(e/p*100):0;
+      return '<div class="cat"><span>'+n+'</span><span class="bar"><i style="width:'+pct+'%"></i></span><b>'+(p?pct+"%":"—")+"</b></div>";
+    }).join("");
+    const items=r.findings.map(f=>'<div class="item '+f.status+'"><b>'+icon[f.status]+" "+esc(f.name)+'</b><p>'+esc(f.detail)+"</p>"+
+      (!client&&f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join("");
     return "<!doctype html><html><head><meta charset=utf-8><title>Security Report — "+esc(r.domain)+"</title>"+
-      "<style>body{font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px}.item{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}code{display:block;background:#0b1220;color:#a5f3fc;padding:9px;border-radius:8px;white-space:pre-wrap;word-break:break-all}.score{font-size:44px;font-weight:800}</style></head><body>"+
-      '<img src="https://www.hexbytes.in/1.png" alt="HexBytes" style="max-width:200px">'+
-      "<h1>Website Security Report — "+esc(r.domain)+"</h1><p>"+esc(r.when)+" · HexBytes Technologies</p>"+
-      '<div class="score">'+r.score+'/100 <span style="font-size:20px">Grade '+r.grade+"</span></div>"+
-      r.findings.map(f=>'<div class="item"><b>'+icon[f.status]+" "+esc(f.name)+"</b><p>"+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join("")+
-      "<p>Ye public checks par based report hai. Poori security testing ke liye HexBytes se sampark karein — hexbytes.in</p></body></html>";
+      "<style>*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;max-width:760px;margin:0 auto;padding:18px;color:#0f172a;background:#f1f5f9}"+
+      ".hero{background:linear-gradient(140deg,#041f1d,#06283a 55%,#0f766e);color:#fff;border-radius:20px;padding:24px;position:relative;overflow:hidden}"+
+      ".hero img{max-width:190px;display:block}.hero h1{font-size:24px;margin:14px 0 4px}.hero p{margin:0;opacity:.9;font-size:13px}"+
+      ".scorecard{display:flex;gap:20px;align-items:center;background:#071423;color:#e6f2f0;border-radius:20px;padding:20px;margin:14px 0;flex-wrap:wrap}"+
+      ".dial{position:relative;width:128px;height:128px;flex:none}.dial svg{transform:rotate(-90deg)}"+
+      ".dialc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dialc b{font-size:38px;line-height:1}.dialc span{font-size:11px;color:#9fc4bd}"+
+      ".grade{display:inline-block;background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.45);border-radius:99px;padding:4px 12px;font-weight:bold;font-size:13px}"+
+      ".cats{background:#fff;border-radius:16px;padding:16px;margin:14px 0}.cat{display:grid;grid-template-columns:130px 1fr 46px;gap:10px;align-items:center;font-size:13px;margin:8px 0}"+
+      ".bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#22d3ee);border-radius:99px}"+
+      ".item{background:#fff;border:1px solid #e2e8f0;border-left:6px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:10px 0}"+
+      ".item.pass{border-left-color:#22c55e}.item.warn{border-left-color:#f59e0b}.item.fail{border-left-color:#ef4444}.item.unknown{border-left-color:#64748b}"+
+      ".item p{margin:4px 0 0;color:#475569;font-size:13px;overflow-wrap:anywhere}"+
+      "code{display:block;background:#020617;color:#67e8f9;padding:9px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-size:12px;margin-top:8px}"+
+      ".foot{background:linear-gradient(135deg,#052e2b,#0f766e);color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:bold;margin-top:16px}"+
+      "@media print{body{background:#fff;padding:0}.item,.cats{break-inside:avoid}}</style></head><body>"+
+      '<div class="hero"><img src="'+SEC_LOGO+'" alt="HexBytes"><h1>🛡️ Website Security Report</h1><p>'+esc(r.domain)+" · "+esc(r.when)+" · HexBytes Technologies</p></div>"+
+      '<div class="scorecard"><div class="dial"><svg width="128" height="128" viewBox="0 0 128 128">'+
+      '<circle cx="64" cy="64" r="52" fill="none" stroke="#17303f" stroke-width="10"/>'+
+      '<circle cx="64" cy="64" r="52" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off+'"/></svg>'+
+      '<div class="dialc"><b>'+r.score+'</b><span>/100</span></div></div>'+
+      '<div><span class="grade">Grade '+r.grade+" · "+verdict(r)+'</span><p style="color:#9fc4bd;font-size:13px">'+r.known+"/"+r.findings.length+" checks real data se hue.</p></div></div>"+
+      '<div class="cats"><b>Category Score</b>'+catRows+"</div>"+items+
+      '<div class="foot">Fix aur poori security testing ke liye HexBytes — hexbytes.in</div></body></html>';
   }
   function saveHist(r){
     let h=histData();
@@ -2500,20 +2554,22 @@ setup();
     const icon={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
     const fixFirst=r.findings.filter(f=>f.status==="fail"||f.status==="warn").sort((a,b)=>(b.w-b.got)-(a.w-a.got)).slice(0,5);
     const pitch=pitchText(r);
+    const isLead=leadCtx&&leadCtx.web&&leadCtx.web.toLowerCase().includes(r.domain);
     $("secResult").innerHTML=
+      (isLead?'<div class="sec-lead-ctx">🛡️ '+esc(leadCtx.name)+' ki site scan hui — WhatsApp pitch seedha unke number par jayega.</div>':"")+
       '<div class="sec-score">'+dial(r)+'<div class="sec-verdict"><h3>'+esc(r.domain)+'</h3><span class="sec-grade">Grade '+r.grade+" · "+verdict(r)+'</span><p class="sec-note" style="margin-top:8px">'+r.known+"/"+r.findings.length+" checks real data se hue"+(r.headOk?"":" · headers API limit ki wajah se kuch checks bache")+".<br>"+esc(r.when)+"</p></div></div>"+
       cats(r)+
       (fixFirst.length?'<div class="sec-box"><h3>🔧 Fix these first</h3><ol class="sec-fixfirst">'+fixFirst.map(f=>"<li>"+esc(f.name)+"</li>").join("")+"</ol></div>":"")+
       '<div class="sec-box"><h3>💬 Client ko WhatsApp pitch — bina fix ke</h3>'+
       '<textarea class="sec-pitch" id="secPitch" aria-label="Client pitch">'+esc(pitch)+"</textarea>"+
-      '<input class="sec-num" id="secWaNum" type="tel" inputmode="tel" placeholder="Client ka WhatsApp number (optional, country code ke saath)" aria-label="Client WhatsApp number">'+
+      '<input class="sec-num" id="secWaNum" type="tel" inputmode="tel" value="'+(isLead?esc(leadCtx.phone):"")+'" placeholder="Client ka WhatsApp number (country code ke saath)" aria-label="Client WhatsApp number">'+
       '<a class="sec-wa" id="secWa" href="#" target="_blank" rel="noopener">🟢 One-Tap WhatsApp par bhejo</a>'+
       '<div class="sec-actions"><button class="btn" id="secCopyPitch" type="button">Pitch Copy</button><button class="btn" id="secAgain" type="button">↻ Dobara Scan</button></div>'+
       '<p class="sec-note">Pitch me sirf score aur kamiyon ke naam hain, fix/solution nahi — taaki client fix aur testing HexBytes se hi karwaye. Number khali rakho to WhatsApp share picker khulega.</p></div>'+
       '<div class="sec-box"><h3>🏅 Score Badge — client ki site ke liye</h3><div class="sec-badge">'+badgeSVG(r)+"</div>"+
       '<div class="sec-actions"><button class="btn" id="secBadgePng" type="button">⬇ Badge PNG</button><button class="btn" id="secBadgeSvg" type="button">⬇ Badge SVG</button><button class="btn" id="secBadgeEmbed" type="button">Embed Code</button></div>'+
       '<textarea class="sec-embed" id="secEmbed" readonly aria-label="Badge embed code"></textarea></div>'+
-      '<div class="sec-actions"><button class="btn" id="secReport" type="button">⬇ Report Download</button><button class="btn" id="secPdf" type="button">🖨 PDF / Print</button></div>'+
+      '<div class="sec-actions"><button class="btn" id="secReport" type="button">⬇ Full Report (Team)</button><button class="btn" id="secPdf" type="button">🖨 Client PDF</button><button class="btn" id="secShare" type="button">📤 PDF Share</button></div>'+
       '<div class="sec-filters" role="group" aria-label="Findings filter">'+
       '<button type="button" data-f="all" aria-pressed="true">Sab Checks</button><button type="button" data-f="issues" aria-pressed="false">Sirf Kamiya</button><button type="button" data-f="pass" aria-pressed="false">Pass</button></div>'+
       '<div class="sec-find" id="secFind"></div>';
@@ -2550,8 +2606,15 @@ setup();
     $("secReport").addEventListener("click",()=>download("security-report-"+r.domain+".html",new Blob([reportHTML(r)],{type:"text/html"})));
     $("secPdf").addEventListener("click",()=>{
       const w=window.open("","_blank");
-      if(!w){download("security-report-"+r.domain+".html",new Blob([reportHTML(r)],{type:"text/html"}));return;}
-      w.document.write(reportHTML(r));w.document.close();w.focus();setTimeout(()=>w.print(),600);
+      if(!w){download("security-report-"+r.domain+".html",new Blob([reportHTML(r,true)],{type:"text/html"}));return;}
+      w.document.write(reportHTML(r,true));w.document.close();w.focus();setTimeout(()=>w.print(),600);
+    });
+    $("secShare").addEventListener("click",async()=>{
+      const file=new File([reportHTML(r,true)],"security-report-"+r.domain+".html",{type:"text/html"});
+      try{
+        if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Security Report — "+r.domain,text:pitchText(r)});return;}
+        throw new Error("noshare");
+      }catch(e){ if(e&&e.name==="AbortError")return; download(file.name,file); }
     });
   }
   function renderCompare(a,b){
@@ -2588,6 +2651,14 @@ setup();
     btn.disabled=false;btn.textContent=mode==="compare"?"Scan & Compare":"Scan Karo";
   }
   $("secScan").addEventListener("click",scan);
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest(".sec-lead[data-web]");if(!b)return;
+    leadCtx={name:b.dataset.name||"",phone:(b.dataset.phone||"").replace(/\D/g,""),web:b.dataset.web};
+    // Daily/HighValue panel band karke Security kholo
+    ["dailyPanel","hvPanel","dcPanel"].forEach(id=>{const p=$(id);if(p)p.hidden=true;});
+    document.body.classList.remove("daily-open","hv-open","dc-open");
+    open();setMode("single");$("secUrl").value=leadCtx.web;scan();
+  });
   $("secUrl").addEventListener("keydown",e=>{if(e.key==="Enter")scan();});
   $("secUrl2").addEventListener("keydown",e=>{if(e.key==="Enter")scan();});
 })();
