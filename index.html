@@ -446,34 +446,68 @@ body.hv-open .wrap>*:not(#hvPanel){display:none!important}
 .dcbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
 body.dc-open .wrap>*:not(#dcPanel){display:none!important}
 
-/* Security tab: Digital Card jaisa icon button, same size/style */
+/* Security tab: HexBytes Security Score space jaisi premium dark console UI */
 .secbtn{width:100%;border:0;background:linear-gradient(135deg,#052e2b,#0f766e 55%,#0891b2);color:#fff;padding:16px;border-radius:14px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left;box-shadow:0 8px 24px rgba(15,118,110,.35)}
 .secbtn small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:3px}
 body.sec-open .wrap>*:not(#secPanel){display:none!important}
-.sec-panel{display:flex;flex-direction:column;gap:14px}
-.sec-head{background:linear-gradient(140deg,#041f1d,#0b3b4f 55%,#0f766e);color:#fff;border-radius:18px;padding:18px;box-shadow:0 16px 36px rgba(4,31,29,.35)}
-.sec-logo{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex;max-width:190px}
+.sec-panel{display:flex;flex-direction:column;gap:14px;background:radial-gradient(700px 340px at 85% -60px,rgba(20,184,166,.28),transparent 60%),radial-gradient(520px 300px at -80px 30%,rgba(8,145,178,.22),transparent 60%),#050b14;color:#e6f2f0;border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(3,10,18,.5)}
+.sec-panel .btn{background:#0d1b2a;color:#e6f2f0;border:1px solid #1e3a4a;min-height:44px}
+.sec-head{position:relative;overflow:hidden;background:linear-gradient(140deg,#041f1d,#06283a 55%,#0f766e);color:#fff;border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:20px;box-shadow:0 16px 36px rgba(4,31,29,.45)}
+.sec-head::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at 88% 0%,rgba(45,212,191,.35),transparent 55%);pointer-events:none}
+.sec-logo{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex;max-width:190px;position:relative;z-index:1}
 .sec-logo img{width:100%;height:auto;display:block}
-.sec-head h2{margin:12px 0 4px;font-size:23px}
-.sec-head p{margin:0;font-size:13.5px;opacity:.9}
+.sec-head h2{margin:14px 0 4px;font-size:26px;letter-spacing:-.02em;position:relative;z-index:1}
+.sec-head p{margin:0;font-size:13.5px;opacity:.92;position:relative;z-index:1}
+.sec-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.sec-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 6px;text-align:center}
+.sec-stats b{display:block;font-size:17px}.sec-stats span{font-size:11px;opacity:.85}
+.sec-seg{display:grid;grid-template-columns:1fr 1fr;background:#0a1726;border:1px solid #1e3a4a;border-radius:13px;padding:4px;gap:4px}
+.sec-seg button{border:0;background:transparent;color:#9fc4bd;padding:12px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.sec-seg button[aria-pressed=true]{background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.4)}
 .sec-row{display:flex;gap:8px}
-.sec-row input{flex:1;min-width:0;box-sizing:border-box;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--fg);font:inherit;font-size:16px}
-.sec-scan{border:0;background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff;padding:0 20px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+.sec-row input,.sec-num{flex:1;min-width:0;box-sizing:border-box;padding:13px;border:1px solid #1e3a4a;border-radius:11px;background:#0a1726;color:#e6f2f0;font:inherit;font-size:16px;min-height:48px}
+.sec-row input::placeholder,.sec-num::placeholder{color:#6f8f8a}
+.sec-scan{border:0;background:linear-gradient(135deg,#14b8a6,#0891b2);color:#fff;padding:0 20px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;box-shadow:0 8px 22px rgba(20,184,166,.35)}
 .sec-scan:disabled{opacity:.55}
-.sec-note{font-size:12.5px;color:var(--muted);margin:0}
-.sec-score{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.sec-dial{flex:none;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800}
-.sec-dial b{font-size:30px;line-height:1}.sec-dial span{font-size:11px;opacity:.9}
+.sec-note{font-size:12.5px;color:#9fc4bd;margin:0}
+.sec-score{display:flex;align-items:center;gap:16px;background:linear-gradient(150deg,#0a1e2e,#071423);border:1px solid #1e3a4a;border-radius:18px;padding:18px;flex-wrap:wrap}
+.sec-dial{flex:none;width:118px;height:118px;position:relative}
+.sec-dial svg{transform:rotate(-90deg)}
+.sec-dial .ring-bg{stroke:#17303f}.sec-dial .ring-fg{transition:stroke-dashoffset .8s ease}
+.sec-dial-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sec-dial-c b{font-size:34px;line-height:1}.sec-dial-c span{font-size:11px;color:#9fc4bd}
+.sec-verdict{flex:1;min-width:170px}.sec-verdict h3{margin:0 0 4px;font-size:19px;overflow-wrap:anywhere}
+.sec-grade{display:inline-block;background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.4);border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:800}
+.sec-cats{display:flex;flex-direction:column;gap:10px;background:#081627;border:1px solid #1e3a4a;border-radius:16px;padding:16px}
+.sec-cats h3,.sec-box h3{margin:0 0 4px;font-size:16px}
+.sec-cat{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.sec-bar{height:9px;background:#12293a;border-radius:99px;overflow:hidden}
+.sec-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#22d3ee);transition:width .7s ease}
+.sec-box{background:#081627;border:1px solid #1e3a4a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sec-fixfirst{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .sec-find{display:flex;flex-direction:column;gap:9px}
-.sec-item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px}
-.sec-item.pass{border-left-color:#16a34a}.sec-item.warn{border-left-color:#d97706}.sec-item.fail{border-left-color:#dc2626}.sec-item.unknown{border-left-color:#9ca3af}
+.sec-item{background:#081627;border:1px solid #1e3a4a;border-left:5px solid #1e3a4a;border-radius:12px;padding:12px}
+.sec-item.pass{border-left-color:#22c55e}.sec-item.warn{border-left-color:#f59e0b}.sec-item.fail{border-left-color:#ef4444}.sec-item.unknown{border-left-color:#64748b}
 .sec-item h3{margin:0 0 3px;font-size:15px}
-.sec-item p{margin:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.sec-item code{display:block;margin-top:8px;background:#0b1220;color:#a5f3fc;border-radius:9px;padding:9px;font-size:12px;overflow-x:auto;white-space:pre}
+.sec-item p{margin:0;font-size:13px;color:#9fc4bd;overflow-wrap:anywhere}
+.sec-item code{display:block;margin-top:8px;background:#020617;color:#67e8f9;border:1px solid #164e63;border-radius:9px;padding:9px;font-size:12px;overflow-x:auto;white-space:pre}
 .sec-actions{display:flex;flex-wrap:wrap;gap:8px}.sec-actions .btn{flex:1 1 40%}
-.sec-pitch{width:100%;box-sizing:border-box;min-height:96px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--fg);font:inherit;font-size:14px}
-.sec-hist{display:flex;flex-wrap:wrap;gap:7px}
-.sec-hist button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sec-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#16a34a,#128c4a);color:#fff!important;border:0!important;font-weight:800;text-decoration:none;border-radius:12px;padding:15px;font-size:16px;min-height:52px;box-shadow:0 10px 26px rgba(22,163,74,.4);flex:1 1 100%}
+.sec-pitch{width:100%;box-sizing:border-box;min-height:96px;padding:11px;border:1px solid #1e3a4a;border-radius:11px;background:#0a1726;color:#e6f2f0;font:inherit;font-size:14px}
+.sec-badge{display:flex;justify-content:center;background:radial-gradient(300px 140px at 50% 0%,rgba(45,212,191,.22),transparent 65%),#04101d;border:1px solid #1e3a4a;border-radius:16px;padding:18px 10px}
+.sec-embed{display:none;width:100%;box-sizing:border-box;min-height:74px;padding:10px;border:1px solid #1e3a4a;border-radius:11px;background:#020617;color:#67e8f9;font:12px monospace}
+.sec-embed.show{display:block}
+.sec-filters{display:flex;gap:7px;flex-wrap:wrap}
+.sec-filters button{border:1px solid #1e3a4a;background:#0a1726;color:#9fc4bd;border-radius:99px;padding:9px 15px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:40px}
+.sec-filters button[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#14b8a6}
+.sec-hist{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.sec-hist .chip{display:inline-flex;align-items:center;gap:2px;border:1px solid #1e3a4a;background:#0a1726;border-radius:99px;padding:3px 4px 3px 13px}
+.sec-hist .chip button{border:0;background:transparent;color:#e6f2f0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.sec-hist .chip .del{color:#f87171;padding:0 9px}
+.sec-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec-compare .sec-score{flex-direction:column;text-align:center;align-items:center}
+.sec-winner{background:linear-gradient(135deg,#052e2b,#0f766e);border:1px solid rgba(45,212,191,.5);border-radius:14px;padding:14px;font-weight:800;text-align:center}
+@media(max-width:520px){.sec-stats{grid-template-columns:repeat(2,1fr)}.sec-compare{grid-template-columns:1fr}.sec-cat{grid-template-columns:96px 1fr 40px}}
 
 .dc-panel{display:flex;flex-direction:column;gap:14px}
 .dc-panel h2{margin:0;font-size:22px}
@@ -981,15 +1015,32 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
     <div class="sec-head">
       <span class="sec-logo"><img src="https://www.hexbytes.in/1.png" alt="HexBytes"></span>
       <h2>🛡️ Security Score</h2>
-      <p>Website ka URL dalo — live checks, score/grade, har kami ka fix aur report download.</p>
+      <p>Website ka URL dalo — live checks, score/grade, har kami ka fix, badge aur report.</p>
+      <div class="sec-stats">
+        <div><b>15</b><span>Live checks</span></div>
+        <div><b>Score</b><span>Grade ke saath</span></div>
+        <div><b>Badge</b><span>Client site ke liye</span></div>
+        <div><b>WhatsApp</b><span>One-tap pitch</span></div>
+      </div>
+    </div>
+    <div class="sec-seg" role="group" aria-label="Scan mode">
+      <button type="button" id="secModeSingle" aria-pressed="true">Single Scan</button>
+      <button type="button" id="secModeCompare" aria-pressed="false">Compare</button>
     </div>
     <div class="sec-row">
-      <input id="secUrl" type="url" inputmode="url" placeholder="e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
+      <input id="secUrl" type="url" inputmode="url" placeholder="Pehli site — e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
       <button class="sec-scan" id="secScan" type="button">Scan Karo</button>
+    </div>
+    <div class="sec-row" id="secRow2" hidden>
+      <input id="secUrl2" type="url" inputmode="url" placeholder="Doosri site — e.g. competitor.com" autocomplete="url" aria-label="Doosri website URL">
     </div>
     <p class="sec-note">Real checks: security headers, HTTPS/SSL expiry, cookies, SPF/DMARC, mixed content, security.txt. Headers ek public API se aate hain — uski roz ki limit khatam ho to wo checks "pata nahi chala" dikhenge, fake score nahi banega.</p>
     <div id="secResult"></div>
-    <div class="sec-hist" id="secHist"></div>
+    <div class="sec-box">
+      <h3>🕘 History</h3>
+      <input class="sec-num" id="secHistQ" type="search" placeholder="History me site dhundo" aria-label="History search">
+      <div class="sec-hist" id="secHist"></div>
+    </div>
   </section>
 
   <section class="progress" aria-label="Progress">
@@ -2246,39 +2297,52 @@ setup();
 })();
 
 
-// Security Score tab: alag section, baaki features untouched. Real public checks only.
+// Security Score tab: HexBytes Security Score space jaisi UI, real public checks only.
 (function(){
   const $=id=>document.getElementById(id);
   const panel=$("secPanel"); if(!panel) return;
-  const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let last=null;
+  const esc=t=>String(t==null?"":t).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let last=null, mode="single", filter="all";
   function open(){panel.hidden=false;document.body.classList.add("sec-open");$("secToggle").setAttribute("aria-expanded","true");window.scrollTo(0,0);}
   function close(){panel.hidden=true;document.body.classList.remove("sec-open");$("secToggle").setAttribute("aria-expanded","false");if(location.hash==="#security")history.replaceState(null,"",location.pathname+location.search);}
   $("secToggle").addEventListener("click",open);
   $("secBack").addEventListener("click",close);
   if(location.hash==="#security")open();
+  function setMode(m){mode=m;$("secModeSingle").setAttribute("aria-pressed",m==="single");$("secModeCompare").setAttribute("aria-pressed",m==="compare");$("secRow2").hidden=m!=="compare";$("secScan").textContent=m==="compare"?"Scan & Compare":"Scan Karo";}
+  $("secModeSingle").addEventListener("click",()=>setMode("single"));
+  $("secModeCompare").addEventListener("click",()=>setMode("compare"));
   async function get(url,ms){
     const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||15000);
     try{const r=await fetch(url,{signal:c.signal});return await r.text();}
     finally{clearTimeout(t);}
   }
+  function histData(){try{return JSON.parse(localStorage.getItem("sec-history")||"[]");}catch(e){return[];}}
   function hist(){
-    let h=[];try{h=JSON.parse(localStorage.getItem("sec-history")||"[]");}catch(e){}
-    $("secHist").innerHTML=h.map(x=>'<button type="button" data-d="'+esc(x.d)+'">'+esc(x.d)+" · "+x.s+"/100</button>").join("");
+    const q=($("secHistQ").value||"").toLowerCase();
+    const h=histData().filter(x=>!q||x.d.toLowerCase().includes(q));
+    $("secHist").innerHTML=h.length?h.map(x=>'<span class="chip"><button type="button" data-d="'+esc(x.d)+'">'+esc(x.d)+" · "+x.s+'/100</button><button type="button" class="del" data-del="'+esc(x.d)+'" aria-label="History se hatao">✕</button></span>').join(""):'<p class="sec-note">Abhi koi scan history nahi hai.</p>';
   }
-  $("secHist").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;$("secUrl").value=b.dataset.d;scan();});
+  $("secHistQ").addEventListener("input",hist);
+  $("secHist").addEventListener("click",e=>{
+    const del=e.target.closest("button[data-del]");
+    if(del){try{localStorage.setItem("sec-history",JSON.stringify(histData().filter(x=>x.d!==del.dataset.del)));}catch(err){}hist();return;}
+    const b=e.target.closest("button[data-d]");if(!b)return;$("secUrl").value=b.dataset.d;setMode("single");scan();
+  });
   hist();
   function grade(s){return s>=90?"A":s>=75?"B":s>=60?"C":s>=45?"D":"F";}
-  async function scan(){
-    let raw=$("secUrl").value.trim(); if(!raw){$("secUrl").focus();return;}
+  function catOf(name){
+    if(/HTTPS|SSL/.test(name))return "HTTPS / SSL";
+    if(/SPF|DMARC/.test(name))return "Email Security";
+    if(/Cookie|Server|Mixed|security\.txt/.test(name))return "Exposure";
+    return "Security Headers";
+  }
+  async function performScan(rawIn){
+    let raw=String(rawIn||"").trim();
     if(!/^https?:\/\//i.test(raw))raw="https://"+raw;
-    let u;try{u=new URL(raw);}catch(e){$("secResult").innerHTML='<p class="sec-note">❌ Sahi URL dalo, jaise hexbytes.in</p>';return;}
+    const u=new URL(raw);
     const domain=u.hostname.replace(/^www\./,"");
-    const btn=$("secScan");btn.disabled=true;btn.textContent="Scan ho raha hai…";
-    $("secResult").innerHTML='<p class="sec-note">⏳ Live checks chal rahe hain…</p>';
-    const F=[]; // {name,status,detail,fix,w,got}
-    const add=(name,status,detail,fix,w,got)=>F.push({name,status,detail,fix:fix||"",w,got:status==="unknown"?0:got});
-    // 1) Headers (public API, CORS open)
+    const F=[];
+    const add=(name,status,detail,fix,w,got)=>F.push({name,status,detail,fix:fix||"",w,got:status==="unknown"?0:got,cat:catOf(name)});
     let headOk=false;
     try{
       const txt=await get("https://api.hackertarget.com/httpheaders/?q="+encodeURIComponent(u.hostname),20000);
@@ -2316,7 +2380,6 @@ setup();
       ["HTTPS","HSTS","Content Security Policy (CSP)","Clickjacking protection (X-Frame)","X-Content-Type-Options","Referrer-Policy","Permissions-Policy","Cross-Origin isolation (COOP/CORP)","Server version chhupana","Cookie security"]
       .forEach((n,i)=>add(n,"unknown","Headers wali public API se jawab nahi aaya (roz ki limit ho sakti hai) — isliye ye check nahi ho paya, galat score nahi diya.","",[10,10,12,8,6,6,5,4,5,8][i],0));
     }
-    // 2) SSL expiry (CertSpotter CT log)
     try{
       const j=JSON.parse(await get("https://api.certspotter.com/v1/issuances?domain="+encodeURIComponent(domain)+"&include_subdomains=false",15000));
       const now=Date.now();
@@ -2328,7 +2391,6 @@ setup();
         add("SSL certificate expiry",days>30?"pass":days>7?"warn":"fail","Certificate "+valid.not_after.slice(0,10)+" tak hai ("+days+" din bache).","Auto-renew ON rakho (Let's Encrypt / hosting panel).",10,days>30?10:days>7?5:0);
       }
     }catch(e){add("SSL certificate expiry","unknown","Certificate ki jaankari nahi mil payi.","",10,0);}
-    // 3) SPF + DMARC (Google DNS)
     async function txt(name){
       const j=JSON.parse(await get("https://dns.google/resolve?name="+encodeURIComponent(name)+"&type=TXT",12000));
       return ((j&&j.Answer)||[]).map(a=>String(a.data).replace(/"/g,""));
@@ -2343,64 +2405,185 @@ setup();
       const pol=dm&&(dm.match(/p=(\w+)/)||[])[1];
       add("DMARC (email security)",!dm?"fail":pol==="none"?"warn":"pass",dm||"DMARC record nahi hai.",'_dmarc.'+domain+'  TXT  "v=DMARC1; p=quarantine; rua=mailto:you@'+domain+'"',8,!dm?0:pol==="none"?4:8);
     }catch(e){add("DMARC (email security)","unknown","DNS se jawab nahi aaya.","",8,0);}
-    // 4) Mixed content (page HTML via proxy, jaise Digital Card fetch)
     try{
       const html=await get("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://"+u.hostname+"/"),20000);
       if(!/<html|<!doctype/i.test(html))throw new Error("nohtml");
       const mixed=(html.match(/(?:src|href)\s*=\s*["']http:\/\//gi)||[]).length;
       add("Mixed content",mixed?"warn":"pass",mixed?mixed+" jagah http:// resource hai HTTPS page par.":"Page par http:// resource nahi mila.","Saare src/href https:// karo.",5,mixed?1:5);
     }catch(e){add("Mixed content","unknown","Page ka HTML nahi mil paya (site block kar sakti hai).","",5,0);}
-    // 5) security.txt
     try{
       const st=await get("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://"+u.hostname+"/.well-known/security.txt"),15000);
       if(/contact\s*:/i.test(st))add("security.txt","pass","security.txt mila, Contact ke saath.","",3,3);
       else if(/error code/i.test(st))add("security.txt","unknown","security.txt check nahi ho paya (proxy jawab nahi de paya).","",3,0);
       else add("security.txt","fail","/.well-known/security.txt nahi mila.","/.well-known/security.txt banao: Contact: mailto:you@"+domain,3,0);
     }catch(e){add("security.txt","unknown","security.txt check nahi ho paya.","",3,0);}
-
     const known=F.filter(f=>f.status!=="unknown");
     const possible=known.reduce((a,f)=>a+f.w,0), earned=known.reduce((a,f)=>a+f.got,0);
     const score=possible?Math.round(earned/possible*100):0;
-    const g=grade(score);
-    const icon={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
-    last={domain,score,grade:g,findings:F,when:new Date().toLocaleString("en-IN")};
-    const colour=score>=75?"linear-gradient(135deg,#16a34a,#0f766e)":score>=55?"linear-gradient(135deg,#d97706,#b45309)":"linear-gradient(135deg,#dc2626,#991b1b)";
-    const fixFirst=F.filter(f=>f.status==="fail"||f.status==="warn").sort((a,b)=>(b.w-b.got)-(a.w-a.got)).slice(0,3);
-    $("secResult").innerHTML=
-      '<div class="sec-score"><div class="sec-dial" style="background:'+colour+'"><b>'+score+'</b><span>/100 · Grade '+g+'</span></div>'+
-      '<div><b>'+esc(domain)+'</b><p class="sec-note">'+known.length+"/"+F.length+" checks real data se hue"+(headOk?"":" · headers API limit ki wajah se kuch checks bache")+".<br>"+esc(last.when)+"</p></div></div>"+
-      (fixFirst.length?'<p class="sec-note"><b>Pehle ye fix karo:</b> '+fixFirst.map(f=>esc(f.name)).join(" · ")+"</p>":"")+
-      '<div class="sec-actions"><button class="btn" id="secReport" type="button">⬇ Report Download</button><button class="btn" id="secAgain" type="button">↻ Dobara Scan</button></div>'+
-      '<textarea class="sec-pitch" id="secPitch" aria-label="Client pitch"></textarea>'+
-      '<div class="sec-find">'+F.map(f=>'<div class="sec-item '+f.status+'"><h3>'+icon[f.status]+" "+esc(f.name)+'</h3><p>'+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join("")+"</div>";
-    const kami=F.filter(f=>f.status==="fail").map(f=>f.name);
-    $("secPitch").value="Namaste, humne aapki website "+domain+" ki security check ki — score "+score+"/100 (Grade "+g+") aaya."+(kami.length?" Kuch kamiya mili: "+kami.slice(0,4).join(", ")+".":"")+" Hum HexBytes se ye sab fix karke score badha sakte hain. Baat karein?";
-    $("secAgain").addEventListener("click",scan);
-    $("secReport").addEventListener("click",report);
-    let h=[];try{h=JSON.parse(localStorage.getItem("sec-history")||"[]");}catch(e){}
-    h=[{d:domain,s:score}].concat(h.filter(x=>x.d!==domain)).slice(0,10);
-    try{localStorage.setItem("sec-history",JSON.stringify(h));}catch(e){}
-    hist();
-    btn.disabled=false;btn.textContent="Scan Karo";
+    return {domain,score,grade:grade(score),findings:F,known:known.length,headOk,when:new Date().toLocaleString("en-IN")};
   }
-  function report(){
-    if(!last)return;
+  function dial(r){
+    const col=r.score>=75?"#2dd4bf":r.score>=55?"#f59e0b":"#ef4444";
+    const c=2*Math.PI*50, off=c*(1-r.score/100);
+    return '<div class="sec-dial"><svg width="118" height="118" viewBox="0 0 118 118">'+
+      Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180;return '<line x1="'+(59+54*Math.cos(a)).toFixed(1)+'" y1="'+(59+54*Math.sin(a)).toFixed(1)+'" x2="'+(59+57*Math.cos(a)).toFixed(1)+'" y2="'+(59+57*Math.sin(a)).toFixed(1)+'" stroke="#1e3a4a" stroke-width="2"/>';}).join("")+
+      '<circle class="ring-bg" cx="59" cy="59" r="50" fill="none" stroke-width="9"/>'+
+      '<circle class="ring-fg" cx="59" cy="59" r="50" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'+
+      '<div class="sec-dial-c"><b>'+r.score+'</b><span>/100</span></div></div>';
+  }
+  function cats(r){
+    const names=["Security Headers","HTTPS / SSL","Email Security","Exposure"];
+    return '<div class="sec-cats"><h3>Category Score</h3>'+names.map(n=>{
+      const fs=r.findings.filter(f=>f.cat===n&&f.status!=="unknown");
+      const p=fs.reduce((a,f)=>a+f.w,0), e=fs.reduce((a,f)=>a+f.got,0);
+      const pct=p?Math.round(e/p*100):null;
+      return '<div class="sec-cat"><span>'+n+'</span><span class="sec-bar"><i style="width:'+(pct||0)+'%"></i></span><b>'+(pct===null?"—":pct+"%")+"</b></div>";
+    }).join("")+"</div>";
+  }
+  function verdict(r){return r.score>=85?"Bahut badhiya security":r.score>=70?"Achhi hai, kuch fix baki":r.score>=50?"Kamzor hai, fix zaroori":"Risk zyada hai, turant fix karo";}
+  function pitchText(r){
+    const kami=r.findings.filter(f=>f.status==="fail"||f.status==="warn").map(f=>f.name);
+    return "Namaste, humne aapki website "+r.domain+" ki security check ki — score "+r.score+"/100 (Grade "+r.grade+") aaya."+
+      (kami.length?" Kuch kamiya mili: "+kami.slice(0,5).join(", ")+".":"")+
+      " Inka fix aur poori security testing hum HexBytes se kar sakte hain, taaki aapki site aur customer data safe rahe. Baat karein? — HexBytes (hexbytes.in)";
+  }
+  function badgeSVG(r){
+    const col=r.score>=75?"#2dd4bf":r.score>=55?"#f59e0b":"#ef4444";
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="110" viewBox="0 0 340 110">'+
+      '<rect width="340" height="110" rx="16" fill="#04101d" stroke="#1e3a4a"/>'+
+      '<circle cx="55" cy="55" r="38" fill="none" stroke="#17303f" stroke-width="8"/>'+
+      '<circle cx="55" cy="55" r="38" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(2*Math.PI*38).toFixed(1)+'" stroke-dashoffset="'+(2*Math.PI*38*(1-r.score/100)).toFixed(1)+'" transform="rotate(-90 55 55)"/>'+
+      '<text x="55" y="62" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#ffffff">'+r.score+'</text>'+
+      '<text x="108" y="40" font-family="Arial" font-size="15" font-weight="bold" fill="#ffffff">Security Score '+r.score+'/100 · Grade '+r.grade+'</text>'+
+      '<text x="108" y="62" font-family="Arial" font-size="13" fill="#9fc4bd">'+esc(r.domain)+'</text>'+
+      '<text x="108" y="84" font-family="Arial" font-size="13" font-weight="bold" fill="#5eead4">✓ Verified by HexBytes</text></svg>';
+  }
+  function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+  function badgePNG(r){
+    const cv=document.createElement("canvas");cv.width=680;cv.height=220;const x=cv.getContext("2d");
+    const col=r.score>=75?"#2dd4bf":r.score>=55?"#f59e0b":"#ef4444";
+    x.fillStyle="#04101d";x.beginPath();x.roundRect(0,0,680,220,32);x.fill();
+    x.strokeStyle="#17303f";x.lineWidth=16;x.beginPath();x.arc(110,110,76,0,7);x.stroke();
+    x.strokeStyle=col;x.lineCap="round";x.beginPath();x.arc(110,110,76,-Math.PI/2,-Math.PI/2+2*Math.PI*r.score/100);x.stroke();
+    x.fillStyle="#fff";x.font="bold 52px Arial";x.textAlign="center";x.fillText(r.score,110,128);
+    x.textAlign="left";x.font="bold 31px Arial";x.fillText("Security Score "+r.score+"/100 · Grade "+r.grade,216,82);
+    x.fillStyle="#9fc4bd";x.font="27px Arial";x.fillText(r.domain,216,126);
+    x.fillStyle="#5eead4";x.font="bold 27px Arial";x.fillText("✓ Verified by HexBytes",216,170);
+    cv.toBlob(b=>download("security-badge-"+r.domain+".png",b),"image/png");
+  }
+  function reportHTML(r){
     const icon={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
-    const html="<!doctype html><html><head><meta charset=utf-8><title>Security Report — "+esc(last.domain)+"</title>"+
+    return "<!doctype html><html><head><meta charset=utf-8><title>Security Report — "+esc(r.domain)+"</title>"+
       "<style>body{font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px}.item{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}code{display:block;background:#0b1220;color:#a5f3fc;padding:9px;border-radius:8px;white-space:pre-wrap;word-break:break-all}.score{font-size:44px;font-weight:800}</style></head><body>"+
       '<img src="https://www.hexbytes.in/1.png" alt="HexBytes" style="max-width:200px">'+
-      "<h1>Website Security Report — "+esc(last.domain)+"</h1><p>"+esc(last.when)+" · HexBytes Technologies</p>"+
-      '<div class="score">'+last.score+'/100 <span style="font-size:20px">Grade '+last.grade+"</span></div>"+
-      last.findings.map(f=>'<div class="item"><b>'+icon[f.status]+" "+esc(f.name)+"</b><p>"+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join("")+
+      "<h1>Website Security Report — "+esc(r.domain)+"</h1><p>"+esc(r.when)+" · HexBytes Technologies</p>"+
+      '<div class="score">'+r.score+'/100 <span style="font-size:20px">Grade '+r.grade+"</span></div>"+
+      r.findings.map(f=>'<div class="item"><b>'+icon[f.status]+" "+esc(f.name)+"</b><p>"+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join("")+
       "<p>Ye public checks par based report hai. Poori security testing ke liye HexBytes se sampark karein — hexbytes.in</p></body></html>";
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
-    a.download="security-report-"+last.domain+".html";a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  function saveHist(r){
+    let h=histData();
+    h=[{d:r.domain,s:r.score}].concat(h.filter(x=>x.d!==r.domain)).slice(0,12);
+    try{localStorage.setItem("sec-history",JSON.stringify(h));}catch(e){}
+    hist();
+  }
+  function renderSingle(r){
+    last=r;filter="all";
+    const icon={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
+    const fixFirst=r.findings.filter(f=>f.status==="fail"||f.status==="warn").sort((a,b)=>(b.w-b.got)-(a.w-a.got)).slice(0,5);
+    const pitch=pitchText(r);
+    $("secResult").innerHTML=
+      '<div class="sec-score">'+dial(r)+'<div class="sec-verdict"><h3>'+esc(r.domain)+'</h3><span class="sec-grade">Grade '+r.grade+" · "+verdict(r)+'</span><p class="sec-note" style="margin-top:8px">'+r.known+"/"+r.findings.length+" checks real data se hue"+(r.headOk?"":" · headers API limit ki wajah se kuch checks bache")+".<br>"+esc(r.when)+"</p></div></div>"+
+      cats(r)+
+      (fixFirst.length?'<div class="sec-box"><h3>🔧 Fix these first</h3><ol class="sec-fixfirst">'+fixFirst.map(f=>"<li>"+esc(f.name)+"</li>").join("")+"</ol></div>":"")+
+      '<div class="sec-box"><h3>💬 Client ko WhatsApp pitch — bina fix ke</h3>'+
+      '<textarea class="sec-pitch" id="secPitch" aria-label="Client pitch">'+esc(pitch)+"</textarea>"+
+      '<input class="sec-num" id="secWaNum" type="tel" inputmode="tel" placeholder="Client ka WhatsApp number (optional, country code ke saath)" aria-label="Client WhatsApp number">'+
+      '<a class="sec-wa" id="secWa" href="#" target="_blank" rel="noopener">🟢 One-Tap WhatsApp par bhejo</a>'+
+      '<div class="sec-actions"><button class="btn" id="secCopyPitch" type="button">Pitch Copy</button><button class="btn" id="secAgain" type="button">↻ Dobara Scan</button></div>'+
+      '<p class="sec-note">Pitch me sirf score aur kamiyon ke naam hain, fix/solution nahi — taaki client fix aur testing HexBytes se hi karwaye. Number khali rakho to WhatsApp share picker khulega.</p></div>'+
+      '<div class="sec-box"><h3>🏅 Score Badge — client ki site ke liye</h3><div class="sec-badge">'+badgeSVG(r)+"</div>"+
+      '<div class="sec-actions"><button class="btn" id="secBadgePng" type="button">⬇ Badge PNG</button><button class="btn" id="secBadgeSvg" type="button">⬇ Badge SVG</button><button class="btn" id="secBadgeEmbed" type="button">Embed Code</button></div>'+
+      '<textarea class="sec-embed" id="secEmbed" readonly aria-label="Badge embed code"></textarea></div>'+
+      '<div class="sec-actions"><button class="btn" id="secReport" type="button">⬇ Report Download</button><button class="btn" id="secPdf" type="button">🖨 PDF / Print</button></div>'+
+      '<div class="sec-filters" role="group" aria-label="Findings filter">'+
+      '<button type="button" data-f="all" aria-pressed="true">Sab Checks</button><button type="button" data-f="issues" aria-pressed="false">Sirf Kamiya</button><button type="button" data-f="pass" aria-pressed="false">Pass</button></div>'+
+      '<div class="sec-find" id="secFind"></div>';
+    function drawFind(){
+      const list=r.findings.filter(f=>filter==="all"||(filter==="issues"?(f.status==="fail"||f.status==="warn"):f.status==="pass"));
+      $("secFind").innerHTML=list.length?list.map(f=>'<div class="sec-item '+f.status+'"><h3>'+icon[f.status]+" "+esc(f.name)+'</h3><p>'+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join(""):'<p class="sec-note">Is filter me kuch nahi hai.</p>';
+    }
+    drawFind();
+    document.querySelectorAll(".sec-filters button").forEach(b=>b.addEventListener("click",()=>{
+      filter=b.dataset.f;
+      document.querySelectorAll(".sec-filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      drawFind();
+    }));
+    function waLink(){
+      const num=$("secWaNum").value.replace(/\D/g,"");
+      const text=encodeURIComponent($("secPitch").value);
+      $("secWa").href=num?"https://wa.me/"+num+"?text="+text:"https://api.whatsapp.com/send?text="+text;
+    }
+    waLink();
+    $("secWaNum").addEventListener("input",waLink);
+    $("secPitch").addEventListener("input",waLink);
+    $("secCopyPitch").addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText($("secPitch").value);$("secCopyPitch").textContent="✓ Copy ho gaya";}
+      catch(e){$("secPitch").select();}
+    });
+    $("secAgain").addEventListener("click",scan);
+    $("secBadgePng").addEventListener("click",()=>badgePNG(r));
+    $("secBadgeSvg").addEventListener("click",()=>download("security-badge-"+r.domain+".svg",new Blob([badgeSVG(r)],{type:"image/svg+xml"})));
+    $("secBadgeEmbed").addEventListener("click",async()=>{
+      const code='<a href="https://hexbytes.in" target="_blank" rel="noopener" title="Security Score verified by HexBytes">'+badgeSVG(r)+"</a>";
+      const box=$("secEmbed");box.value=code;box.classList.toggle("show");
+      try{await navigator.clipboard.writeText(code);$("secBadgeEmbed").textContent="✓ Embed Copy ho gaya";}catch(e){}
+    });
+    $("secReport").addEventListener("click",()=>download("security-report-"+r.domain+".html",new Blob([reportHTML(r)],{type:"text/html"})));
+    $("secPdf").addEventListener("click",()=>{
+      const w=window.open("","_blank");
+      if(!w){download("security-report-"+r.domain+".html",new Blob([reportHTML(r)],{type:"text/html"}));return;}
+      w.document.write(reportHTML(r));w.document.close();w.focus();setTimeout(()=>w.print(),600);
+    });
+  }
+  function renderCompare(a,b){
+    const win=a.score===b.score?null:(a.score>b.score?a:b);
+    const gap=Math.abs(a.score-b.score);
+    const card=r=>'<div class="sec-score">'+dial(r)+'<div class="sec-verdict"><h3>'+esc(r.domain)+'</h3><span class="sec-grade">Grade '+r.grade+"</span><p class=\"sec-note\" style=\"margin-top:8px\">"+r.known+"/"+r.findings.length+" checks hue</p></div></div>";
+    const rows=a.findings.map((f,i)=>{
+      const g=b.findings[i]||{status:"unknown"};
+      const ic={pass:"✅",warn:"⚠️",fail:"❌",unknown:"❓"};
+      return '<div class="sec-item"><h3>'+esc(f.name)+'</h3><p>'+esc(a.domain)+": "+ic[f.status]+" &nbsp;·&nbsp; "+esc(b.domain)+": "+ic[g.status]+"</p></div>";
+    }).join("");
+    $("secResult").innerHTML=
+      '<div class="sec-winner">'+(win?"🏆 "+esc(win.domain)+" zyada secure hai — "+gap+" point aage":"🤝 Dono ka score barabar hai")+"</div>"+
+      '<div class="sec-compare">'+card(a)+card(b)+"</div>"+cats(a)+cats(b)+
+      '<div class="sec-box"><h3>Check-wise farak</h3><div class="sec-find">'+rows+"</div></div>"+
+      '<p class="sec-note">Badge, WhatsApp pitch aur report ke liye Single Scan me ek site scan karo.</p>';
+  }
+  async function scan(){
+    const raw=$("secUrl").value.trim();
+    if(!raw){$("secUrl").focus();return;}
+    const raw2=$("secUrl2").value.trim();
+    if(mode==="compare"&&!raw2){$("secUrl2").focus();return;}
+    const btn=$("secScan");btn.disabled=true;btn.textContent="Scan ho raha hai…";
+    $("secResult").innerHTML='<p class="sec-note">⏳ Live checks chal rahe hain…</p>';
+    try{
+      const a=await performScan(raw);saveHist(a);
+      if(mode==="compare"){
+        const b=await performScan(raw2);saveHist(b);
+        renderCompare(a,b);
+      }else renderSingle(a);
+    }catch(e){
+      $("secResult").innerHTML='<p class="sec-note">❌ Sahi URL dalo, jaise hexbytes.in</p>';
+    }
+    btn.disabled=false;btn.textContent=mode==="compare"?"Scan & Compare":"Scan Karo";
   }
   $("secScan").addEventListener("click",scan);
   $("secUrl").addEventListener("keydown",e=>{if(e.key==="Enter")scan();});
+  $("secUrl2").addEventListener("keydown",e=>{if(e.key==="Enter")scan();});
 })();
+
 
 // Copy/inspect rok (deterrent hai, public page ka data pura chhupana possible nahi)
 (function(){
