@@ -897,6 +897,22 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
 .sec-panel .btn{border-radius:12px;font-weight:700}
 .btn.sec-lead{background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff;border:0;font-weight:800;box-shadow:0 6px 16px rgba(15,118,110,.35)}
 .btn.sec-lead:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none;cursor:not-allowed}
+.sec-lead-big{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff;font-size:16px;font-weight:900;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 20px rgba(15,118,110,.4);-webkit-tap-highlight-color:transparent}
+.sec-lead-big:active{transform:scale(.985)}
+.sec-lead-big:disabled{background:#e5e7eb;color:#9ca3af;box-shadow:none;cursor:not-allowed;font-size:14px}
+.sec-find{display:grid;grid-template-columns:1fr;gap:12px}
+.sec-item{position:relative;border:1.5px solid #1e3a4a;border-left:6px solid #1e3a4a;border-radius:16px;padding:14px 14px 14px 16px;background:#081627}
+.sec-item.pass{border-color:rgba(34,197,94,.55);border-left-color:#22c55e;background:rgba(34,197,94,.07)}
+.sec-item.warn{border-color:rgba(245,158,11,.55);border-left-color:#f59e0b;background:rgba(245,158,11,.07)}
+.sec-item.fail{border-color:rgba(239,68,68,.55);border-left-color:#ef4444;background:rgba(239,68,68,.07)}
+.sec-item.unknown{border-color:rgba(100,116,139,.6);border-left-color:#64748b;background:rgba(100,116,139,.08)}
+.sec-item h3{font-size:16px;padding-right:86px}
+.sec-pill{position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:.6px}
+.sec-item.pass .sec-pill{background:#14532d;color:#86efac}
+.sec-item.warn .sec-pill{background:#713f12;color:#fcd34d}
+.sec-item.fail .sec-pill{background:#7f1d1d;color:#fca5a5}
+.sec-item.unknown .sec-pill{background:#334155;color:#cbd5e1}
+.sec-checks-head{margin:4px 0 0;font-size:17px;color:#e6f2f0}
 .sec-lead-ctx{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.45);color:#99f6e4;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.sec-panel *{transition:none!important;animation:none!important}}
 </style>
@@ -1154,8 +1170,8 @@ function card(l,score){
       (l.web?'<a class="btn" href="'+esc(l.web)+'" target="_blank" rel="noopener">Website</a>':'')+
       socialBtns(l)+
       (l.maps?'<a class="btn" href="'+esc(l.maps)+'" target="_blank" rel="noopener">Map</a>':'')+
-      '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button>'+
-      (l.web?'<button class="btn sec-lead" type="button" data-web="'+esc(l.web)+'" data-name="'+esc(l.n)+'" data-phone="'+esc((l.cc||"91")+d)+'" aria-label="Security scan '+esc(l.n)+'">🛡️ Security</button>':'<button class="btn sec-lead" type="button" disabled title="Is lead ki website nahi hai">🛡️ Security</button>')+'</div>'+
+      '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button></div>'+
+    (l.web?'<button class="sec-lead-big sec-lead" type="button" data-web="'+esc(l.web)+'" data-name="'+esc(l.n)+'" data-phone="'+esc((l.cc||"91")+d)+'" aria-label="Security scan '+esc(l.n)+'">🛡️ Security Scan Karo — Score + WhatsApp Pitch</button>':'<button class="sec-lead-big" type="button" disabled title="Is lead ki website nahi hai">🛡️ Security — is lead ki website nahi hai</button>')+
     ((l.addr||l.hrs)?'<div class="addr">'+esc(l.addr)+(l.hrs?' · '+esc(l.hrs):'')+'</div>':'')+
     '<select class="stsel" id="st-'+d+'" aria-label="Call status for '+esc(l.n)+'">'+opts+'</select>'+
     '<input class="noteinp" type="text" maxlength="300" placeholder="📝 Note likho (team ko dikhega)" value="'+esc(st.notes[d]||"")+'" aria-label="Note for '+esc(l.n)+'">'+
@@ -2572,10 +2588,12 @@ setup();
       '<div class="sec-actions"><button class="btn" id="secReport" type="button">⬇ Full Report (Team)</button><button class="btn" id="secPdf" type="button">🖨 Client PDF</button><button class="btn" id="secShare" type="button">📤 PDF Share</button></div>'+
       '<div class="sec-filters" role="group" aria-label="Findings filter">'+
       '<button type="button" data-f="all" aria-pressed="true">Sab Checks</button><button type="button" data-f="issues" aria-pressed="false">Sirf Kamiya</button><button type="button" data-f="pass" aria-pressed="false">Pass</button></div>'+
+      '<h3 class="sec-checks-head">📋 Sab Checks — har check ka alag box ('+r.findings.length+')</h3>'+
       '<div class="sec-find" id="secFind"></div>';
     function drawFind(){
       const list=r.findings.filter(f=>filter==="all"||(filter==="issues"?(f.status==="fail"||f.status==="warn"):f.status==="pass"));
-      $("secFind").innerHTML=list.length?list.map(f=>'<div class="sec-item '+f.status+'"><h3>'+icon[f.status]+" "+esc(f.name)+'</h3><p>'+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join(""):'<p class="sec-note">Is filter me kuch nahi hai.</p>';
+      const pill={pass:"✓ PASS",warn:"⚠ KAMI",fail:"✕ FAIL",unknown:"? PATA NAHI"};
+      $("secFind").innerHTML=list.length?list.map((f,i)=>'<div class="sec-item '+f.status+'"><span class="sec-pill">'+pill[f.status]+'</span><h3>'+icon[f.status]+" "+(i+1)+". "+esc(f.name)+'</h3><p>'+esc(f.detail)+"</p>"+(f.fix&&f.status!=="pass"?"<code>"+esc(f.fix)+"</code>":"")+"</div>").join(""):'<p class="sec-note">Is filter me kuch nahi hai.</p>';
     }
     drawFind();
     document.querySelectorAll(".sec-filters button").forEach(b=>b.addEventListener("click",()=>{
