@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
  "updated": "2026-12-28",
- "count": 160,
+ "count": 415,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -1282,6 +1282,2301 @@
    "name_norm": "mom s cake caf",
    "area": "Victoria, BC (Canada)",
    "date": "2026-12-28"
+  },
+  {
+   "name": "Yonge and Front Dental",
+   "phone": "+14163642444",
+   "phone_norm": "4163642444",
+   "name_norm": "yonge front dental",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Fort Dental Clinic",
+   "phone": "+16477482388",
+   "phone_norm": "6477482388",
+   "name_norm": "fort dental clinic",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Moxie Dental",
+   "phone": "+16476019474",
+   "phone_norm": "6476019474",
+   "name_norm": "moxie dental",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dentistry on King",
+   "phone": "+14163688000",
+   "phone_norm": "4163688000",
+   "name_norm": "dentistry on king",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "PhysioPro Physiotherapy & Massage Therapy Clinic",
+   "phone": "+16043360280",
+   "phone_norm": "6043360280",
+   "name_norm": "physiopro physiotherapy massage therapy clinic",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Physiolab Keefer",
+   "phone": "+16046845826",
+   "phone_norm": "6046845826",
+   "name_norm": "physiolab keefer",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "West 4th Physiotherapy Clinic",
+   "phone": "+16047309478",
+   "phone_norm": "6047309478",
+   "name_norm": "west 4th physiotherapy clinic",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Fairview Physiotherapy",
+   "phone": "+16048710365",
+   "phone_norm": "6048710365",
+   "name_norm": "fairview physiotherapy",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Acadia Drive Animal Clinic",
+   "phone": "+14032783168",
+   "phone_norm": "4032783168",
+   "name_norm": "acadia drive animal clinic",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Alpine 24/7 Pet Hospital",
+   "phone": "+14032124008",
+   "phone_norm": "4032124008",
+   "name_norm": "alpine 24 7 pet hospital",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Properties Animal Clinic",
+   "phone": "+14032855111",
+   "phone_norm": "4032855111",
+   "name_norm": "properties animal clinic",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Castleridge Veterinary Clinic",
+   "phone": "+14032801585",
+   "phone_norm": "4032801585",
+   "name_norm": "castleridge veterinary clinic",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ever Square Medical Clinic",
+   "phone": "+17804342893",
+   "phone_norm": "7804342893",
+   "name_norm": "ever square medical clinic",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Verra Health Clinic",
+   "phone": "+15874042000",
+   "phone_norm": "5874042000",
+   "name_norm": "verra health clinic",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hudson Medical Clinic & Pharmacy",
+   "phone": "+15874596139",
+   "phone_norm": "5874596139",
+   "name_norm": "hudson medical clinic pharmacy",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Oxford Medical Clinic",
+   "phone": "+17804065514",
+   "phone_norm": "7804065514",
+   "name_norm": "oxford medical clinic",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ottawa Health: Performance and Rehabilitation",
+   "phone": "+16137289414",
+   "phone_norm": "6137289414",
+   "name_norm": "ottawa health performance rehabilitation",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "CURAVITA Glebe",
+   "phone": "+16132379000",
+   "phone_norm": "6132379000",
+   "name_norm": "curavita glebe",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Restore Health & Wellness Clinic",
+   "phone": "+16133661644",
+   "phone_norm": "6133661644",
+   "name_norm": "restore health wellness clinic",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "AVANT Chiropractic",
+   "phone": "+16138012164",
+   "phone_norm": "6138012164",
+   "name_norm": "avant chiropractic",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dentistry on Britannia",
+   "phone": "+19058218632",
+   "phone_norm": "9058218632",
+   "name_norm": "dentistry on britannia",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Eglinton Oak Dental",
+   "phone": "+19056071112",
+   "phone_norm": "9056071112",
+   "name_norm": "eglinton oak dental",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Willow Dental Associates",
+   "phone": "+19052795050",
+   "phone_norm": "9052795050",
+   "name_norm": "willow dental associates",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sauga Smiles Dental",
+   "phone": "+19052771560",
+   "phone_norm": "9052771560",
+   "name_norm": "sauga smiles dental",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Next Step Physio & Rehab Clinic",
+   "phone": "+16478728105",
+   "phone_norm": "6478728105",
+   "name_norm": "next step physio rehab clinic",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Focus Physiotherapy - Brampton",
+   "phone": "+14169612001",
+   "phone_norm": "4169612001",
+   "name_norm": "focus physiotherapy brampton",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Action Physiotherapy",
+   "phone": "+19054577475",
+   "phone_norm": "9054577475",
+   "name_norm": "action physiotherapy",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Springdale Physio and Massage Therapy Centre",
+   "phone": "+19054639972",
+   "phone_norm": "9054639972",
+   "name_norm": "springdale physio massage therapy centre",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Apollo Animal Hospital",
+   "phone": "+16043724411",
+   "phone_norm": "6043724411",
+   "name_norm": "apollo animal hospital",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "City PetCare Hospital & Urgent Care",
+   "phone": "+16045010077",
+   "phone_norm": "6045010077",
+   "name_norm": "city petcare hospital urgent care",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ridgeview Animal Hospital",
+   "phone": "+16043596464",
+   "phone_norm": "6043596464",
+   "name_norm": "ridgeview animal hospital",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Snowden Animal Hospital",
+   "phone": "+16049693991",
+   "phone_norm": "6049693991",
+   "name_norm": "snowden animal hospital",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dentistry on the Commons",
+   "phone": "+19024923838",
+   "phone_norm": "9024923838",
+   "name_norm": "dentistry on commons",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Anchor Dental",
+   "phone": "+19024530060",
+   "phone_norm": "9024530060",
+   "name_norm": "anchor dental",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Clayton Park Plaza Dental",
+   "phone": "+19024438664",
+   "phone_norm": "9024438664",
+   "name_norm": "clayton park plaza dental",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Astro Medical",
+   "phone": "+12045606575",
+   "phone_norm": "2045606575",
+   "name_norm": "astro medical",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Millennium Healthcare",
+   "phone": "+12045052977",
+   "phone_norm": "2045052977",
+   "name_norm": "millennium healthcare",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Kenaston Medical Clinic",
+   "phone": "+12042720600",
+   "phone_norm": "2042720600",
+   "name_norm": "kenaston medical clinic",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "BonaVista Medical Clinic",
+   "phone": "+12045944944",
+   "phone_norm": "2045944944",
+   "name_norm": "bonavista medical clinic",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Kids Physio Victoria",
+   "phone": "+12505901033",
+   "phone_norm": "2505901033",
+   "name_norm": "kids physio victoria",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Broadmead Physiotherapy",
+   "phone": "+12508811199",
+   "phone_norm": "2508811199",
+   "name_norm": "broadmead physiotherapy",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Continuum Health Centre",
+   "phone": "+17782008060",
+   "phone_norm": "7782008060",
+   "name_norm": "continuum health centre",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Suzanne Chenier BScPT",
+   "phone": "+12503836767",
+   "phone_norm": "2503836767",
+   "name_norm": "suzanne chenier bscpt",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Glenmore Chiropractic",
+   "phone": "+12507633580",
+   "phone_norm": "2507633580",
+   "name_norm": "glenmore chiropractic",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Move RX: Performance & Wellness",
+   "phone": "+12507178445",
+   "phone_norm": "2507178445",
+   "name_norm": "move rx performance wellness",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Momentum Health",
+   "phone": "+17784846070",
+   "phone_norm": "7784846070",
+   "name_norm": "momentum health",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Active Care Health",
+   "phone": "+12508616151",
+   "phone_norm": "2508616151",
+   "name_norm": "active care health",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hamilton Region Emergency Veterinary Clinic",
+   "phone": "+19055291004",
+   "phone_norm": "9055291004",
+   "name_norm": "hamilton region emergency veterinary clinic",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Downtown Animal Hospital",
+   "phone": "+19055219404",
+   "phone_norm": "9055219404",
+   "name_norm": "downtown animal hospital",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Mohawk Animal Clinic",
+   "phone": "+19053892286",
+   "phone_norm": "9053892286",
+   "name_norm": "mohawk animal clinic",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Gagemount Animal Hospital",
+   "phone": "+19053897387",
+   "phone_norm": "9053897387",
+   "name_norm": "gagemount animal hospital",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Nova Dental Centre",
+   "phone": "+12267777900",
+   "phone_norm": "2267777900",
+   "name_norm": "nova dental centre",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Luka Dental Care",
+   "phone": "+15194724460",
+   "phone_norm": "5194724460",
+   "name_norm": "luka dental care",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Patel Dental Center",
+   "phone": "+15199144576",
+   "phone_norm": "5199144576",
+   "name_norm": "patel dental center",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Wonderland Family Dentistry",
+   "phone": "+15196573322",
+   "phone_norm": "5196573322",
+   "name_norm": "wonderland family dentistry",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "ABG Medical Centre",
+   "phone": "+15197411974",
+   "phone_norm": "5197411974",
+   "name_norm": "abg medical centre",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "St. George Medical Center - Kitchener",
+   "phone": "+15195931004",
+   "phone_norm": "5195931004",
+   "name_norm": "st george medical center kitchener",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Fairway Medical Clinic",
+   "phone": "+12263360767",
+   "phone_norm": "2263360767",
+   "name_norm": "fairway medical clinic",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Midtown Medical Center",
+   "phone": "+12266860119",
+   "phone_norm": "2266860119",
+   "name_norm": "midtown medical center",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Toronto Beauty Club",
+   "phone": "+14165261878",
+   "phone_norm": "4165261878",
+   "name_norm": "toronto beauty club",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Tony Shamas Hair Salon",
+   "phone": "+14169419915",
+   "phone_norm": "4169419915",
+   "name_norm": "tony shamas hair salon",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Studio CPB",
+   "phone": "+14164636085",
+   "phone_norm": "4164636085",
+   "name_norm": "studio cpb",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Vaffi Hair Salon & Aesthetics",
+   "phone": "+14164637921",
+   "phone_norm": "4164637921",
+   "name_norm": "vaffi hair salon aesthetics",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Spa Solea - Fairmont Hotel Vancouver",
+   "phone": "+16046470525",
+   "phone_norm": "6046470525",
+   "name_norm": "spa solea fairmont hotel vancouver",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Spa by JW Vancouver",
+   "phone": "+17783708700",
+   "phone_norm": "7783708700",
+   "name_norm": "spa by jw vancouver",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sense, A Rosewood Spa",
+   "phone": "+16046737045",
+   "phone_norm": "6046737045",
+   "name_norm": "sense a rosewood spa",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Damara Day Spa & Medical Aesthetics",
+   "phone": "+16046897700",
+   "phone_norm": "6046897700",
+   "name_norm": "damara day spa medical aesthetics",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "One For All Fitness",
+   "phone": "+14038883190",
+   "phone_norm": "4038883190",
+   "name_norm": "one for all fitness",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "All Time Fitness",
+   "phone": "+18254883488",
+   "phone_norm": "8254883488",
+   "name_norm": "all time fitness",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "GoodLife Fitness Calgary Westwinds",
+   "phone": "+14035900519",
+   "phone_norm": "4035900519",
+   "name_norm": "goodlife fitness calgary westwinds",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "YYC CrossFit",
+   "phone": "+14037019934",
+   "phone_norm": "4037019934",
+   "name_norm": "yyc crossfit",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Larre's Barbershop",
+   "phone": "+17804883761",
+   "phone_norm": "7804883761",
+   "name_norm": "larre s barbershop",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Johnnie Barber Shop and Spa",
+   "phone": "+15875232485",
+   "phone_norm": "5875232485",
+   "name_norm": "johnnie barber shop spa",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Natan Barber Shop",
+   "phone": "+17802444456",
+   "phone_norm": "7802444456",
+   "name_norm": "natan barber shop",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "ON Top Barbershop",
+   "phone": "+17808034005",
+   "phone_norm": "7808034005",
+   "name_norm": "on top barbershop",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "SoulSpeak Old Ottawa South",
+   "phone": "+16132161494",
+   "phone_norm": "6132161494",
+   "name_norm": "soulspeak old ottawa south",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Yogatown",
+   "phone": "+16132349642",
+   "phone_norm": "6132349642",
+   "name_norm": "yogatown",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Here and Now Studio",
+   "phone": "+16137919704",
+   "phone_norm": "6137919704",
+   "name_norm": "here now studio",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Elevate Yoga",
+   "phone": "+16132377447",
+   "phone_norm": "6132377447",
+   "name_norm": "elevate yoga",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ongles L'Espoir",
+   "phone": "+15144898998",
+   "phone_norm": "5144898998",
+   "name_norm": "ongles l espoir",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "L'azur Bar a Ongles",
+   "phone": "+14383838866",
+   "phone_norm": "4383838866",
+   "name_norm": "l azur bar a ongles",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ongles Kim",
+   "phone": "+15143786877",
+   "phone_norm": "5143786877",
+   "name_norm": "ongles kim",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Candy Nail Bar",
+   "phone": "+15142767835",
+   "phone_norm": "5142767835",
+   "name_norm": "candy nail bar",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "HM Hair Spa",
+   "phone": "+19055650250",
+   "phone_norm": "9055650250",
+   "name_norm": "hm hair spa",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "European Touch Spa",
+   "phone": "+19058903773",
+   "phone_norm": "9058903773",
+   "name_norm": "european touch spa",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Skin Desire Studio & Spa",
+   "phone": "+19055696006",
+   "phone_norm": "9055696006",
+   "name_norm": "skin desire studio spa",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Restore & Replenish Spa",
+   "phone": "+16472900462",
+   "phone_norm": "6472900462",
+   "name_norm": "restore replenish spa",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "24HR HD Fitness Club",
+   "phone": "+17785482105",
+   "phone_norm": "7785482105",
+   "name_norm": "24hr hd fitness club",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Level Up Fitness Club",
+   "phone": "+16045910186",
+   "phone_norm": "6045910186",
+   "name_norm": "level up fitness club",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sandcastle Fitness Club",
+   "phone": "+16045316255",
+   "phone_norm": "6045316255",
+   "name_norm": "sandcastle fitness club",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Back2Fitness",
+   "phone": "+16045858037",
+   "phone_norm": "6045858037",
+   "name_norm": "back2fitness",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Spirit Spa",
+   "phone": "+19024318100",
+   "phone_norm": "9024318100",
+   "name_norm": "spirit spa",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "DermaEnvy Skincare Halifax",
+   "phone": "+19024453304",
+   "phone_norm": "9024453304",
+   "name_norm": "dermaenvy skincare halifax",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "ANDO Salon Clayton Park",
+   "phone": "+19024572266",
+   "phone_norm": "9024572266",
+   "name_norm": "ando salon clayton park",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Highlander Spa & Social",
+   "phone": "+19024293022",
+   "phone_norm": "9024293022",
+   "name_norm": "highlander spa social",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Yoga Public",
+   "phone": "+12049008190",
+   "phone_norm": "2049008190",
+   "name_norm": "yoga public",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Studio 26 Yoga & Fitness",
+   "phone": "+12042751185",
+   "phone_norm": "2042751185",
+   "name_norm": "studio 26 yoga fitness",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Salt Studio Hot Yoga",
+   "phone": "+12044153445",
+   "phone_norm": "2044153445",
+   "name_norm": "salt studio hot yoga",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Inner Yoga Studio",
+   "phone": "+12044179642",
+   "phone_norm": "2044179642",
+   "name_norm": "inner yoga studio",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Noma Beauty Lounge",
+   "phone": "+12505981786",
+   "phone_norm": "2505981786",
+   "name_norm": "noma beauty lounge",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Salon Felice at Uptown",
+   "phone": "+12507270766",
+   "phone_norm": "2507270766",
+   "name_norm": "salon felice at uptown",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Nail Art 360 Salon & Spa",
+   "phone": "+12503886245",
+   "phone_norm": "2503886245",
+   "name_norm": "nail art 360 salon spa",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Emerald Day Spa",
+   "phone": "+12503832441",
+   "phone_norm": "2503832441",
+   "name_norm": "emerald day spa",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Kelowna Yoga Hub",
+   "phone": "+12508624906",
+   "phone_norm": "2508624906",
+   "name_norm": "kelowna yoga hub",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Pranify Yoga Kelowna",
+   "phone": "+17784780933",
+   "phone_norm": "7784780933",
+   "name_norm": "pranify yoga kelowna",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Our Yoga Space",
+   "phone": "+12508638737",
+   "phone_norm": "2508638737",
+   "name_norm": "our yoga space",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sweat Studios Kelowna",
+   "phone": "+17784840476",
+   "phone_norm": "7784840476",
+   "name_norm": "sweat studios kelowna",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ibra Barbershop",
+   "phone": "+12268983836",
+   "phone_norm": "2268983836",
+   "name_norm": "ibra barbershop",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Zeko's Barbershop",
+   "phone": "+19055157401",
+   "phone_norm": "9055157401",
+   "name_norm": "zeko s barbershop",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Salinas Hair Care & Wellness Studio",
+   "phone": "+19053182897",
+   "phone_norm": "9053182897",
+   "name_norm": "salinas hair care wellness studio",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Brothers Barber Shop - Barton St",
+   "phone": "+19055446457",
+   "phone_norm": "9055446457",
+   "name_norm": "brothers barber shop barton st",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Brickhouse Gym Inc.",
+   "phone": "+13069101421",
+   "phone_norm": "3069101421",
+   "name_norm": "brickhouse gym",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Base Studio",
+   "phone": "+13067752273",
+   "phone_norm": "3067752273",
+   "name_norm": "base studio",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Room Hair Design",
+   "phone": "+13067577025",
+   "phone_norm": "3067577025",
+   "name_norm": "room hair design",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "United Artists Salon & Spa",
+   "phone": "+13067898181",
+   "phone_norm": "3067898181",
+   "name_norm": "united artists salon spa",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Just For You Spa & Wellness Saskatoon",
+   "phone": "+13069557546",
+   "phone_norm": "3069557546",
+   "name_norm": "just for you spa wellness saskatoon",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Cloud 9 Spa & Esthetics",
+   "phone": "+13062606279",
+   "phone_norm": "3062606279",
+   "name_norm": "cloud 9 spa esthetics",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hairnation Salon & Spa",
+   "phone": "+13065361486",
+   "phone_norm": "3065361486",
+   "name_norm": "hairnation salon spa",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sugar Spa YXE",
+   "phone": "+13069552599",
+   "phone_norm": "3069552599",
+   "name_norm": "sugar spa yxe",
+   "area": "Saskatoon, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Old Spaghetti Factory",
+   "phone": "+14168649761",
+   "phone_norm": "4168649761",
+   "name_norm": "old spaghetti factory",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Butter Chicken Factory",
+   "phone": "+14169647583",
+   "phone_norm": "4169647583",
+   "name_norm": "butter chicken factory",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Pukka",
+   "phone": "+14163421906",
+   "phone_norm": "4163421906",
+   "name_norm": "pukka",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Rumeli Restaurant & Bar",
+   "phone": "+14167364224",
+   "phone_norm": "4167364224",
+   "name_norm": "rumeli restaurant bar",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Lulu Bar Toronto",
+   "phone": "+16472585201",
+   "phone_norm": "6472585201",
+   "name_norm": "lulu bar toronto",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Cowboys Grill",
+   "phone": "+16472416887",
+   "phone_norm": "6472416887",
+   "name_norm": "cowboys grill",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Black+Blue Toronto",
+   "phone": "+16473688283",
+   "phone_norm": "6473688283",
+   "name_norm": "black blue toronto",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Elle Cuisine",
+   "phone": "+16474303553",
+   "phone_norm": "6474303553",
+   "name_norm": "elle cuisine",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Encore Catering",
+   "phone": "+14166614460",
+   "phone_norm": "4166614460",
+   "name_norm": "encore catering",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Peake Catering",
+   "phone": "+16048728431",
+   "phone_norm": "6048728431",
+   "name_norm": "peake catering",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Savoury City Catering & Events",
+   "phone": "+16048758484",
+   "phone_norm": "6048758484",
+   "name_norm": "savoury city catering events",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Cocktails & Canapés",
+   "phone": "+16044248788",
+   "phone_norm": "6044248788",
+   "name_norm": "cocktails canap s",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Mira's Catering & Venue",
+   "phone": "+17789999214",
+   "phone_norm": "7789999214",
+   "name_norm": "mira s catering venue",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hawksworth Restaurant",
+   "phone": "+16046737000",
+   "phone_norm": "6046737000",
+   "name_norm": "hawksworth restaurant",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "KRSMA Indian Restaurant",
+   "phone": "+16043360833",
+   "phone_norm": "6043360833",
+   "name_norm": "krsma indian restaurant",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Red Eatering Restaurant & Catering",
+   "phone": "+15875776611",
+   "phone_norm": "5875776611",
+   "name_norm": "red eatering restaurant catering",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hotel Arts",
+   "phone": "+14032664611",
+   "phone_norm": "4032664611",
+   "name_norm": "hotel arts",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Green Bean Restaurant & Catering",
+   "phone": "+14032321122",
+   "phone_norm": "4032321122",
+   "name_norm": "green bean restaurant catering",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Baron Calgary",
+   "phone": "+14032300670",
+   "phone_norm": "4032300670",
+   "name_norm": "baron calgary",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sweet Rhapsody Bakery Cafe and Patisserie",
+   "phone": "+14032712239",
+   "phone_norm": "4032712239",
+   "name_norm": "sweet rhapsody bakery cafe patisserie",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Atithi Pure Veg Restaurant",
+   "phone": "+15873332292",
+   "phone_norm": "5873332292",
+   "name_norm": "atithi pure veg restaurant",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "All India Restaurant & Sweets",
+   "phone": "+17804637770",
+   "phone_norm": "7804637770",
+   "name_norm": "all india restaurant sweets",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Eagle's Nest Catering",
+   "phone": "+17804496646",
+   "phone_norm": "7804496646",
+   "name_norm": "eagle s nest catering",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "District Café & Bakery",
+   "phone": "+17807057788",
+   "phone_norm": "7807057788",
+   "name_norm": "district caf bakery",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Layla Banquet Hall",
+   "phone": "+13437006645",
+   "phone_norm": "3437006645",
+   "name_norm": "layla banquet hall",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Cartier Place Suite Hotel",
+   "phone": "+16132365000",
+   "phone_norm": "6132365000",
+   "name_norm": "cartier place suite hotel",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ramada Ottawa on the Rideau",
+   "phone": "+16132883500",
+   "phone_norm": "6132883500",
+   "name_norm": "ramada ottawa on rideau",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "St. Elias Centre",
+   "phone": "+16137374997",
+   "phone_norm": "6137374997",
+   "name_norm": "st elias centre",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Restaurant Candide",
+   "phone": "+15144472717",
+   "phone_norm": "5144472717",
+   "name_norm": "restaurant candide",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sofitel Montreal Golden Mile",
+   "phone": "+15142859000",
+   "phone_norm": "5142859000",
+   "name_norm": "sofitel montreal golden mile",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Fairmont The Queen Elizabeth",
+   "phone": "+15148613511",
+   "phone_norm": "5148613511",
+   "name_norm": "fairmont queen elizabeth",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hôtel Le Concorde Québec",
+   "phone": "+14186472222",
+   "phone_norm": "4186472222",
+   "name_norm": "h tel le concorde qu bec",
+   "area": "Quebec City, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Le Capitole Hôtel",
+   "phone": "+14186944040",
+   "phone_norm": "4186944040",
+   "name_norm": "le capitole h tel",
+   "area": "Quebec City, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Paillard",
+   "phone": "+14186921221",
+   "phone_norm": "4186921221",
+   "name_norm": "paillard",
+   "area": "Quebec City, QC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Autaq Banquet Hall",
+   "phone": "+19055681918",
+   "phone_norm": "9055681918",
+   "name_norm": "autaq banquet hall",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Renaissance by the Creek",
+   "phone": "+19052389666",
+   "phone_norm": "9052389666",
+   "name_norm": "renaissance by creek",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Maple Banquet Hall",
+   "phone": "+19052069333",
+   "phone_norm": "9052069333",
+   "name_norm": "maple banquet hall",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Swagat Banquet Hall",
+   "phone": "+19058219688",
+   "phone_norm": "9058219688",
+   "name_norm": "swagat banquet hall",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Candles Banquet Hall & Convention Centre",
+   "phone": "+19058483388",
+   "phone_norm": "9058483388",
+   "name_norm": "candles banquet hall convention centre",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Jane's Next Door",
+   "phone": "+19024315697",
+   "phone_norm": "9024315697",
+   "name_norm": "jane s next door",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Pane e Circo",
+   "phone": "+19024210756",
+   "phone_norm": "9024210756",
+   "name_norm": "pane e circo",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Casa di Stefano",
+   "phone": "+19028651111",
+   "phone_norm": "9028651111",
+   "name_norm": "casa di stefano",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Public – Café, Bakery & Bar",
+   "phone": "+17827010102",
+   "phone_norm": "7827010102",
+   "name_norm": "public caf bakery bar",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "New Flavours Catering",
+   "phone": "+12042983755",
+   "phone_norm": "2042983755",
+   "name_norm": "new flavours catering",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Good Buds Catering",
+   "phone": "+12042609566",
+   "phone_norm": "2042609566",
+   "name_norm": "good buds catering",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Bonne Cuisine by Michael",
+   "phone": "+12047935368",
+   "phone_norm": "2047935368",
+   "name_norm": "bonne cuisine by michael",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Alt Hotel Winnipeg",
+   "phone": "+14318004279",
+   "phone_norm": "4318004279",
+   "name_norm": "alt hotel winnipeg",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ambrosia Banquet & Events",
+   "phone": "+12504751948",
+   "phone_norm": "2504751948",
+   "name_norm": "ambrosia banquet events",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Coast Victoria Hotel & Marina by APA",
+   "phone": "+12503601211",
+   "phone_norm": "2503601211",
+   "name_norm": "coast victoria hotel marina by apa",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Pinhalla Pinball Arcade & Pizzeria",
+   "phone": "+12364287777",
+   "phone_norm": "2364287777",
+   "name_norm": "pinhalla pinball arcade pizzeria",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Kasbah Mediterranean",
+   "phone": "+19053571000",
+   "phone_norm": "9053571000",
+   "name_norm": "kasbah mediterranean",
+   "area": "Niagara Falls, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Brock Niagara Falls-Fallsview",
+   "phone": "+19053744447",
+   "phone_norm": "9053744447",
+   "name_norm": "brock niagara falls fallsview",
+   "area": "Niagara Falls, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Wild Orchid Bistro",
+   "phone": "+14036750755",
+   "phone_norm": "4036750755",
+   "name_norm": "wild orchid bistro",
+   "area": "Canmore, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Silvertip Resort",
+   "phone": "+14036781600",
+   "phone_norm": "4036781600",
+   "name_norm": "silvertip resort",
+   "area": "Canmore, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Fat Ox of Banff",
+   "phone": "+14037623848",
+   "phone_norm": "4037623848",
+   "name_norm": "fat ox of banff",
+   "area": "Banff, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Summerhill Pyramid Winery",
+   "phone": "+12507648000",
+   "phone_norm": "2507648000",
+   "name_norm": "summerhill pyramid winery",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "CedarCreek Estate Winery",
+   "phone": "+12507648866",
+   "phone_norm": "2507648866",
+   "name_norm": "cedarcreek estate winery",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sanctuary Gardens",
+   "phone": "+12508782116",
+   "phone_norm": "2508782116",
+   "name_norm": "sanctuary gardens",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Lindon House",
+   "phone": "+12503178296",
+   "phone_norm": "2503178296",
+   "name_norm": "lindon house",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Water's Edge Restaurant",
+   "phone": "+19028941208",
+   "phone_norm": "9028941208",
+   "name_norm": "water s edge restaurant",
+   "area": "Charlottetown, PE (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "ED Plumbing",
+   "phone": "+14372606342",
+   "phone_norm": "4372606342",
+   "name_norm": "ed plumbing",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Saving Plumbing",
+   "phone": "+14162716745",
+   "phone_norm": "4162716745",
+   "name_norm": "saving plumbing",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Plumbing Ambulance Inc",
+   "phone": "+16472854524",
+   "phone_norm": "6472854524",
+   "name_norm": "plumbing ambulance",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "TDR Electric",
+   "phone": "+16049874837",
+   "phone_norm": "6049874837",
+   "name_norm": "tdr electric",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Landmark Electrical",
+   "phone": "+16042433134",
+   "phone_norm": "6042433134",
+   "name_norm": "landmark electrical",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dynamic Mechanical HVAC & Electrical Ltd",
+   "phone": "+18254888320",
+   "phone_norm": "8254888320",
+   "name_norm": "dynamic mechanical hvac electrical",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Heating & Cooling Fundaments Ltd",
+   "phone": "+14036908639",
+   "phone_norm": "4036908639",
+   "name_norm": "heating cooling fundaments",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Climate Pro Heating and Cooling Inc",
+   "phone": "+15878920707",
+   "phone_norm": "5878920707",
+   "name_norm": "climate pro heating cooling",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Rockshield Roofing Inc",
+   "phone": "+15878369971",
+   "phone_norm": "5878369971",
+   "name_norm": "rockshield roofing",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Capital Homes",
+   "phone": "+16138679026",
+   "phone_norm": "6138679026",
+   "name_norm": "capital homes",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dream Touch Renovations",
+   "phone": "+16138624555",
+   "phone_norm": "6138624555",
+   "name_norm": "dream touch renovations",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "GCO Contracting",
+   "phone": "+16138627366",
+   "phone_norm": "6138627366",
+   "name_norm": "gco contracting",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Sarpanch Construction & Design",
+   "phone": "+14379998850",
+   "phone_norm": "4379998850",
+   "name_norm": "sarpanch construction design",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ontario Constructions",
+   "phone": "+14169952885",
+   "phone_norm": "4169952885",
+   "name_norm": "ontario constructions",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Star of Elegance Inc",
+   "phone": "+16476840048",
+   "phone_norm": "6476840048",
+   "name_norm": "star of elegance",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dinh Design Studio Inc",
+   "phone": "+14373836666",
+   "phone_norm": "4373836666",
+   "name_norm": "dinh design studio",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Naafy Contracting",
+   "phone": "+14374777695",
+   "phone_norm": "4374777695",
+   "name_norm": "naafy contracting",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Grace Renovation & Painting Inc",
+   "phone": "+14372197963",
+   "phone_norm": "4372197963",
+   "name_norm": "grace renovation painting",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "AM Renovator",
+   "phone": "+14374431719",
+   "phone_norm": "4374431719",
+   "name_norm": "am renovator",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Swift Renos",
+   "phone": "+16476757024",
+   "phone_norm": "6476757024",
+   "name_norm": "swift renos",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Men In Trucks Moving Inc",
+   "phone": "+19027000617",
+   "phone_norm": "9027000617",
+   "name_norm": "men in trucks moving",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Thind4u Movers",
+   "phone": "+17824093033",
+   "phone_norm": "7824093033",
+   "name_norm": "thind4u movers",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Total Yard Works",
+   "phone": "+12042918616",
+   "phone_norm": "2042918616",
+   "name_norm": "total yard works",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Lawn 'N' Order Custom Landscapes",
+   "phone": "+14318161387",
+   "phone_norm": "4318161387",
+   "name_norm": "lawn n order custom landscapes",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Viking Landscaping Inc",
+   "phone": "+12049905774",
+   "phone_norm": "2049905774",
+   "name_norm": "viking landscaping",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "CSN Advance",
+   "phone": "+12503884491",
+   "phone_norm": "2503884491",
+   "name_norm": "csn advance",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Pro Touch Auto Detailing",
+   "phone": "+19053819873",
+   "phone_norm": "9053819873",
+   "name_norm": "pro touch auto detailing",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "BS Detailers",
+   "phone": "+19053486172",
+   "phone_norm": "9053486172",
+   "name_norm": "bs detailers",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Luxury Shield",
+   "phone": "+14379853219",
+   "phone_norm": "4379853219",
+   "name_norm": "luxury shield",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Plumbing For Life",
+   "phone": "+15198600219",
+   "phone_norm": "5198600219",
+   "name_norm": "plumbing for life",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Donaldson Home Services",
+   "phone": "+15194394328",
+   "phone_norm": "5194394328",
+   "name_norm": "donaldson home services",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Power Inc",
+   "phone": "+15194896777",
+   "phone_norm": "5194896777",
+   "name_norm": "power",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Arrow Plumbing & Heating",
+   "phone": "+13065252324",
+   "phone_norm": "3065252324",
+   "name_norm": "arrow plumbing heating",
+   "area": "Regina, SK (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Rehobet Janitorial Services Ltd",
+   "phone": "+17787300467",
+   "phone_norm": "7787300467",
+   "name_norm": "rehobet janitorial services",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Focus Cleaning",
+   "phone": "+14162832561",
+   "phone_norm": "4162832561",
+   "name_norm": "focus cleaning",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Impact Commercial Cleaning Services",
+   "phone": "+16474926286",
+   "phone_norm": "6474926286",
+   "name_norm": "impact commercial cleaning services",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Canadian Cleaning Company",
+   "phone": "+14168336946",
+   "phone_norm": "4168336946",
+   "name_norm": "canadian cleaning",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Now It's Clean",
+   "phone": "+16475580707",
+   "phone_norm": "6475580707",
+   "name_norm": "now it s clean",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "NRGTEK Construction Corporation",
+   "phone": "+18669982788",
+   "phone_norm": "8669982788",
+   "name_norm": "nrgtek construction corporation",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "YVR Construction Group",
+   "phone": "+16049236121",
+   "phone_norm": "6049236121",
+   "name_norm": "yvr construction group",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "QUAY Construction",
+   "phone": "+17786979924",
+   "phone_norm": "7786979924",
+   "name_norm": "quay construction",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Xerox Builders Ltd",
+   "phone": "+16047867000",
+   "phone_norm": "6047867000",
+   "name_norm": "xerox builders",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Tactical Builders Group",
+   "phone": "+16043557775",
+   "phone_norm": "6043557775",
+   "name_norm": "tactical builders group",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Bader Building",
+   "phone": "+14036695976",
+   "phone_norm": "4036695976",
+   "name_norm": "bader building",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Markit Roofing Ltd",
+   "phone": "+14036336300",
+   "phone_norm": "4036336300",
+   "name_norm": "markit roofing",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Fortress Roofing & Exteriors",
+   "phone": "+14032647844",
+   "phone_norm": "4032647844",
+   "name_norm": "fortress roofing exteriors",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Solenne Homes",
+   "phone": "+17806674340",
+   "phone_norm": "7806674340",
+   "name_norm": "solenne homes",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Mode Built",
+   "phone": "+17802213433",
+   "phone_norm": "7802213433",
+   "name_norm": "mode built",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Tailored Interior Inc",
+   "phone": "+15873358313",
+   "phone_norm": "5873358313",
+   "name_norm": "tailored interior",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Stephenson House",
+   "phone": "+17803220223",
+   "phone_norm": "7803220223",
+   "name_norm": "stephenson house",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Aleks Auto Body Works",
+   "phone": "+16132338848",
+   "phone_norm": "6132338848",
+   "name_norm": "aleks auto body works",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "MaxPerformance Auto",
+   "phone": "+16132919656",
+   "phone_norm": "6132919656",
+   "name_norm": "maxperformance auto",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Flash Moving And Storage Inc",
+   "phone": "+16472597500",
+   "phone_norm": "6472597500",
+   "name_norm": "flash moving storage",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "MPR Movers",
+   "phone": "+19058268045",
+   "phone_norm": "9058268045",
+   "name_norm": "mpr movers",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "No Problem Movers",
+   "phone": "+19058960674",
+   "phone_norm": "9058960674",
+   "name_norm": "no problem movers",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "H&H Cleaning Service",
+   "phone": "+19027008107",
+   "phone_norm": "9027008107",
+   "name_norm": "h h cleaning service",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Hot Auto Spa & Tint",
+   "phone": "+14317202222",
+   "phone_norm": "4317202222",
+   "name_norm": "hot auto spa tint",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Auto Revival Customs",
+   "phone": "+14319969163",
+   "phone_norm": "4319969163",
+   "name_norm": "auto revival customs",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Boyd Autobody & Glass",
+   "phone": "+12046544455",
+   "phone_norm": "2046544455",
+   "name_norm": "boyd autobody glass",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Busy Boyz Roofing",
+   "phone": "+17807093240",
+   "phone_norm": "7807093240",
+   "name_norm": "busy boyz roofing",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Bellissimo Immigration Law Group PC",
+   "phone": "+14167876505",
+   "phone_norm": "4167876505",
+   "name_norm": "bellissimo immigration law group pc",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Grigoras Law",
+   "phone": "+18884074333",
+   "phone_norm": "8884074333",
+   "name_norm": "grigoras law",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Amandi Law",
+   "phone": "+16477417931",
+   "phone_norm": "6477417931",
+   "name_norm": "amandi law",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "HJ Wu & Company Inc. (CPA)",
+   "phone": "+16046361862",
+   "phone_norm": "6046361862",
+   "name_norm": "hj wu cpa",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Centurion Accounting",
+   "phone": "+16042307538",
+   "phone_norm": "6042307538",
+   "name_norm": "centurion accounting",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Anchor Up CPA Corp.",
+   "phone": "+17785588068",
+   "phone_norm": "7785588068",
+   "name_norm": "anchor up cpa",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ben Sweet & Associates, Real Broker",
+   "phone": "+14037747447",
+   "phone_norm": "4037747447",
+   "name_norm": "ben sweet associates real broker",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Dolce Real Estate Group",
+   "phone": "+14039995882",
+   "phone_norm": "4039995882",
+   "name_norm": "dolce real estate group",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Grand Realty & Management LTD",
+   "phone": "+14034603888",
+   "phone_norm": "4034603888",
+   "name_norm": "grand realty management",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "The Mortgage Force Team Edmonton",
+   "phone": "+17804669898",
+   "phone_norm": "7804669898",
+   "name_norm": "mortgage force team edmonton",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "MetroYEG Realty & Mortgage Team",
+   "phone": "+17804842246",
+   "phone_norm": "7804842246",
+   "name_norm": "metroyeg realty mortgage team",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Collin Bruce Mortgage Team",
+   "phone": "+17804362511",
+   "phone_norm": "7804362511",
+   "name_norm": "collin bruce mortgage team",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Mann International Mortgage Services Ltd.",
+   "phone": "+12049996222",
+   "phone_norm": "2049996222",
+   "name_norm": "mann international mortgage services",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Services Financiers Lemieux Financial Services Inc.",
+   "phone": "+16133706226",
+   "phone_norm": "6133706226",
+   "name_norm": "services financiers lemieux financial services",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Canopy Insurance Services",
+   "phone": "+16135218626",
+   "phone_norm": "6135218626",
+   "name_norm": "canopy insurance services",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
+  },
+  {
+   "name": "Kelvin Chong Life Insurance Brokers",
+   "phone": "+16133665222",
+   "phone_norm": "6133665222",
+   "name_norm": "kelvin chong life insurance brokers",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-28",
+   "source": "canada-email-refresh"
   }
  ]
 }
