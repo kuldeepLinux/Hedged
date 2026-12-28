@@ -2417,7 +2417,12 @@ setup();
     const add=(name,status,detail,fix,w,got)=>F.push({name,status,detail,fix:fix||"",w,got:status==="unknown"?0:got,cat:catOf(name)});
     let headOk=false;
     try{
-      const txt=await get("https://api.hackertarget.com/httpheaders/?q="+encodeURIComponent(u.hostname),20000);
+      let txt="";
+      const hosts=[u.hostname,u.hostname.startsWith("www.")?u.hostname.slice(4):"www."+u.hostname];
+      for(const h of hosts){
+        try{txt=await get("https://api.hackertarget.com/httpheaders/?q="+encodeURIComponent(h),20000);}catch(e){txt="";}
+        if(/^HTTP\//m.test(txt))break;
+      }
       if(/error|api count exceeded|quota/i.test(txt)&&!/^HTTP\//m.test(txt))throw new Error("quota");
       const blocks=txt.split(/\n\s*\n/).filter(b=>/^HTTP\//.test(b.trim()));
       if(!blocks.length)throw new Error("empty");
@@ -2426,43 +2431,45 @@ setup();
       lastB.split("\n").slice(1).forEach(l=>{const i=l.indexOf(":");if(i>0){const k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();if(k==="set-cookie")cookies.push(v);else H[k]=v;}});
       headOk=true;
       const httpsFinal=u.protocol==="https:"||/location:\s*https:/i.test(txt);
-      add("HTTPS",httpsFinal?"pass":"fail",httpsFinal?"Site HTTPS par hai / HTTPS par redirect hoti hai.":"Site HTTPS par nahi hai.","Server par SSL lagao aur HTTP ko HTTPS par redirect karo.",10,httpsFinal?10:0);
+      add("HTTPS",httpsFinal?"pass":"fail",httpsFinal?"Site is on HTTPS / redirects to HTTPS.":"Site is not on HTTPS.","Server par SSL lagao aur HTTP ko HTTPS par redirect karo.",10,httpsFinal?10:0);
       const hsts=H["strict-transport-security"];
-      add("HSTS",hsts?"pass":"fail",hsts?hsts:"Strict-Transport-Security header nahi hai.","Strict-Transport-Security: max-age=31536000; includeSubDomains",10,hsts?10:0);
+      const hstsAge=hsts?parseInt((hsts.match(/max-age=(\d+)/)||[])[1]||"0",10):0;
+      add("HSTS",!hsts?"fail":hstsAge>=31536000?"pass":"warn",hsts?hsts:"Strict-Transport-Security header is missing.","Strict-Transport-Security: max-age=31536000; includeSubDomains",10,!hsts?0:hstsAge>=31536000?10:5);
       const csp=H["content-security-policy"]||"";
-      const cspWeak=/unsafe-inline|unsafe-eval/.test(csp);
-      add("Content Security Policy (CSP)",!csp?"fail":cspWeak?"warn":"pass",!csp?"CSP header nahi hai — XSS ka risk zyada.":cspWeak?"CSP hai par unsafe-inline/unsafe-eval hai, protection kamzor.":"CSP sahi laga hai.","Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'",12,!csp?0:cspWeak?6:12);
+      const cspScript=(csp.match(/(?:script-src|default-src)[^;]*/i)||[""])[0];
+      const cspWeak=/unsafe-inline|unsafe-eval/.test(cspScript);
+      add("Content Security Policy (CSP)",!csp?"fail":cspWeak?"warn":"pass",!csp?"CSP header is missing — higher XSS risk.":cspWeak?"CSP is present but allows unsafe-inline/unsafe-eval for scripts, so protection is weak.":"CSP is properly configured.","Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'",12,!csp?0:cspWeak?6:12);
       const frame=H["x-frame-options"]||(/frame-ancestors/.test(csp)?"CSP frame-ancestors":"");
-      add("Clickjacking protection (X-Frame)",frame?"pass":"fail",frame?frame:"X-Frame-Options / frame-ancestors nahi hai.","X-Frame-Options: DENY",8,frame?8:0);
+      add("Clickjacking protection (X-Frame)",frame?"pass":"fail",frame?frame:"X-Frame-Options / frame-ancestors is missing.","X-Frame-Options: DENY",8,frame?8:0);
       const nosniff=/nosniff/i.test(H["x-content-type-options"]||"");
-      add("X-Content-Type-Options",nosniff?"pass":"fail",nosniff?"nosniff laga hai.":"nosniff header nahi hai.","X-Content-Type-Options: nosniff",6,nosniff?6:0);
-      add("Referrer-Policy",H["referrer-policy"]?"pass":"fail",H["referrer-policy"]||"Referrer-Policy header nahi hai.","Referrer-Policy: strict-origin-when-cross-origin",6,H["referrer-policy"]?6:0);
-      add("Permissions-Policy",H["permissions-policy"]?"pass":"fail",H["permissions-policy"]||"Permissions-Policy header nahi hai.","Permissions-Policy: camera=(), microphone=(), geolocation=()",5,H["permissions-policy"]?5:0);
+      add("X-Content-Type-Options",nosniff?"pass":"fail",nosniff?"nosniff is set.":"nosniff header is missing.","X-Content-Type-Options: nosniff",6,nosniff?6:0);
+      add("Referrer-Policy",H["referrer-policy"]?"pass":"fail",H["referrer-policy"]||"Referrer-Policy header is missing.","Referrer-Policy: strict-origin-when-cross-origin",6,H["referrer-policy"]?6:0);
+      add("Permissions-Policy",H["permissions-policy"]?"pass":"fail",H["permissions-policy"]||"Permissions-Policy header is missing.","Permissions-Policy: camera=(), microphone=(), geolocation=()",5,H["permissions-policy"]?5:0);
       const coop=H["cross-origin-opener-policy"]||H["cross-origin-resource-policy"];
-      add("Cross-Origin isolation (COOP/CORP)",coop?"pass":"warn",coop||"COOP/CORP header nahi hai.","Cross-Origin-Opener-Policy: same-origin",4,coop?4:1);
+      add("Cross-Origin isolation (COOP/CORP)",coop?"pass":"warn",coop||"COOP/CORP header is missing.","Cross-Origin-Opener-Policy: same-origin",4,coop?4:1);
       const expose=[H["server"],H["x-powered-by"]].filter(Boolean).join(" · ");
       const exposeVer=/\d+\.\d+/.test(expose);
-      add("Server version chhupana",!expose?"pass":exposeVer?"fail":"warn",expose?"Server bata raha hai: "+expose:"Server/version header nahi dikha.","Server aur X-Powered-By header band karo (server config se).",5,!expose?5:exposeVer?0:2);
-      if(!cookies.length)add("Cookie security","unknown","Is page par koi cookie set nahi hui, isliye check nahi ho paya.","",8,0);
+      add("Server version exposure",!expose?"pass":exposeVer?"fail":"warn",expose?"Server reveals: "+expose:"No server/version header exposed.","Server aur X-Powered-By header band karo (server config se).",5,!expose?5:exposeVer?0:2);
+      if(!cookies.length)add("Cookie security","unknown","No cookie was set on this page, so this could not be checked.","",8,0);
       else{
         const bad=cookies.filter(c=>!/;\s*secure/i.test(c)||!/;\s*httponly/i.test(c)||!/;\s*samesite/i.test(c));
-        add("Cookie security",bad.length?"warn":"pass",cookies.length+" cookie mili, "+bad.length+" me Secure/HttpOnly/SameSite kam hai.","Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax",8,bad.length?3:8);
+        add("Cookie security",bad.length?"warn":"pass",cookies.length+" cookie(s) found, "+bad.length+" missing Secure/HttpOnly/SameSite.","Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax",8,bad.length?3:8);
       }
     }catch(e){
-      ["HTTPS","HSTS","Content Security Policy (CSP)","Clickjacking protection (X-Frame)","X-Content-Type-Options","Referrer-Policy","Permissions-Policy","Cross-Origin isolation (COOP/CORP)","Server version chhupana","Cookie security"]
-      .forEach((n,i)=>add(n,"unknown","Headers wali public API se jawab nahi aaya (roz ki limit ho sakti hai) — isliye ye check nahi ho paya, galat score nahi diya.","",[10,10,12,8,6,6,5,4,5,8][i],0));
+      ["HTTPS","HSTS","Content Security Policy (CSP)","Clickjacking protection (X-Frame)","X-Content-Type-Options","Referrer-Policy","Permissions-Policy","Cross-Origin isolation (COOP/CORP)","Server version exposure","Cookie security"]
+      .forEach((n,i)=>add(n,"unknown","Header check could not be completed (public API limit) — marked unknown, not counted in the score.","",[10,10,12,8,6,6,5,4,5,8][i],0));
     }
     try{
       const j=JSON.parse(await get("https://api.certspotter.com/v1/issuances?domain="+encodeURIComponent(domain)+"&include_subdomains=false",15000));
       const now=Date.now();
       const valid=(Array.isArray(j)?j:[]).filter(c=>!c.revoked&&new Date(c.not_before)<=now&&new Date(c.not_after)>now)
         .sort((a,b)=>new Date(b.not_after)-new Date(a.not_after))[0];
-      if(!valid)add("SSL certificate expiry","warn","CT log me chalu certificate nahi mila — khud check karo.","",10,3);
+      if(!valid)add("SSL certificate expiry","warn","No active certificate found in the CT log — please verify manually.","",10,3);
       else{
         const days=Math.floor((new Date(valid.not_after)-now)/864e5);
-        add("SSL certificate expiry",days>30?"pass":days>7?"warn":"fail","Certificate "+valid.not_after.slice(0,10)+" tak hai ("+days+" din bache).","Auto-renew ON rakho (Let's Encrypt / hosting panel).",10,days>30?10:days>7?5:0);
+        add("SSL certificate expiry",days>30?"pass":days>7?"warn":"fail","Certificate is valid until "+valid.not_after.slice(0,10)+" ("+days+" days left).","Auto-renew ON rakho (Let's Encrypt / hosting panel).",10,days>30?10:days>7?5:0);
       }
-    }catch(e){add("SSL certificate expiry","unknown","Certificate ki jaankari nahi mil payi.","",10,0);}
+    }catch(e){add("SSL certificate expiry","unknown","Certificate information could not be fetched.","",10,0);}
     async function txt(name){
       const j=JSON.parse(await get("https://dns.google/resolve?name="+encodeURIComponent(name)+"&type=TXT",12000));
       return ((j&&j.Answer)||[]).map(a=>String(a.data).replace(/"/g,""));
@@ -2470,25 +2477,26 @@ setup();
     try{
       const spf=(await txt(domain)).find(t=>/^v=spf1/i.test(t));
       const hard=spf&&/-all\s*$/.test(spf.trim());
-      add("SPF (email security)",!spf?"fail":hard?"pass":"warn",spf||"SPF record nahi hai — koi bhi tumhare naam se email bhej sakta hai.",domain+'  TXT  "v=spf1 include:_spf.google.com -all"',8,!spf?0:hard?8:5);
-    }catch(e){add("SPF (email security)","unknown","DNS se jawab nahi aaya.","",8,0);}
+      const spfPlus=spf&&/\+all\b/.test(spf);
+      add("SPF (email security)",!spf||spfPlus?"fail":hard?"pass":"warn",spf||"No SPF record — anyone can spoof email from this domain.",domain+'  TXT  "v=spf1 include:_spf.google.com -all"',8,!spf||spfPlus?0:hard?8:5);
+    }catch(e){add("SPF (email security)","unknown","No response from DNS.","",8,0);}
     try{
       const dm=(await txt("_dmarc."+domain)).find(t=>/^v=DMARC1/i.test(t));
       const pol=dm&&(dm.match(/p=(\w+)/)||[])[1];
-      add("DMARC (email security)",!dm?"fail":pol==="none"?"warn":"pass",dm||"DMARC record nahi hai.",'_dmarc.'+domain+'  TXT  "v=DMARC1; p=quarantine; rua=mailto:you@'+domain+'"',8,!dm?0:pol==="none"?4:8);
-    }catch(e){add("DMARC (email security)","unknown","DNS se jawab nahi aaya.","",8,0);}
+      add("DMARC (email security)",!dm?"fail":pol==="none"?"warn":"pass",dm||"No DMARC record.",'_dmarc.'+domain+'  TXT  "v=DMARC1; p=quarantine; rua=mailto:you@'+domain+'"',8,!dm?0:pol==="none"?4:8);
+    }catch(e){add("DMARC (email security)","unknown","No response from DNS.","",8,0);}
     try{
       const html=await get("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://"+u.hostname+"/"),20000);
       if(!/<html|<!doctype/i.test(html))throw new Error("nohtml");
       const mixed=(html.match(/(?:src|href)\s*=\s*["']http:\/\//gi)||[]).length;
-      add("Mixed content",mixed?"warn":"pass",mixed?mixed+" jagah http:// resource hai HTTPS page par.":"Page par http:// resource nahi mila.","Saare src/href https:// karo.",5,mixed?1:5);
-    }catch(e){add("Mixed content","unknown","Page ka HTML nahi mil paya (site block kar sakti hai).","",5,0);}
+      add("Mixed content",mixed?"warn":"pass",mixed?mixed+" http:// resource(s) found on the HTTPS page.":"No http:// resources found on the page.","Saare src/href https:// karo.",5,mixed?1:5);
+    }catch(e){add("Mixed content","unknown","Page HTML could not be fetched (site may block it).","",5,0);}
     try{
       const st=await get("https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent("https://"+u.hostname+"/.well-known/security.txt"),15000);
-      if(/contact\s*:/i.test(st))add("security.txt","pass","security.txt mila, Contact ke saath.","",3,3);
-      else if(/error code/i.test(st))add("security.txt","unknown","security.txt check nahi ho paya (proxy jawab nahi de paya).","",3,0);
-      else add("security.txt","fail","/.well-known/security.txt nahi mila.","/.well-known/security.txt banao: Contact: mailto:you@"+domain,3,0);
-    }catch(e){add("security.txt","unknown","security.txt check nahi ho paya.","",3,0);}
+      if(/contact\s*:/i.test(st))add("security.txt","pass","security.txt found with a Contact.","",3,3);
+      else if(/error code/i.test(st))add("security.txt","unknown","security.txt could not be checked.","",3,0);
+      else add("security.txt","fail","/.well-known/security.txt not found.","/.well-known/security.txt banao: Contact: mailto:you@"+domain,3,0);
+    }catch(e){add("security.txt","unknown","security.txt could not be checked.","",3,0);}
     const known=F.filter(f=>f.status!=="unknown");
     const possible=known.reduce((a,f)=>a+f.w,0), earned=known.reduce((a,f)=>a+f.got,0);
     const score=possible?Math.round(earned/possible*100):0;
@@ -2512,12 +2520,13 @@ setup();
       return '<div class="sec-cat"><span>'+n+'</span><span class="sec-bar"><i style="width:'+(pct||0)+'%"></i></span><b>'+(pct===null?"—":pct+"%")+"</b></div>";
     }).join("")+"</div>";
   }
-  function verdict(r){return r.score>=85?"Bahut badhiya security":r.score>=70?"Achhi hai, kuch fix baki":r.score>=50?"Kamzor hai, fix zaroori":"Risk zyada hai, turant fix karo";}
+  function verdict(r){return r.score>=85?"Excellent security":r.score>=70?"Good, a few fixes pending":r.score>=50?"Weak, fixes needed":"High risk, fix urgently";}
   function pitchText(r){
-    const kami=r.findings.filter(f=>f.status==="fail"||f.status==="warn").map(f=>f.name);
-    return (leadCtx&&leadCtx.name?"Namaste "+leadCtx.name+" ji, humne aapki website ":"Namaste, humne aapki website ")+r.domain+" ki security check ki — score "+r.score+"/100 (Grade "+r.grade+") aaya."+
-      (kami.length?" Kuch kamiya mili: "+kami.slice(0,5).join(", ")+".":"")+
-      " Inka fix aur poori security testing hum HexBytes se kar sakte hain, taaki aapki site aur customer data safe rahe. Baat karein? — HexBytes (hexbytes.in)";
+    const issues=r.findings.filter(f=>f.status==="fail"||f.status==="warn").map(f=>f.name);
+    const partial=r.known<r.findings.length;
+    return "Hello"+(leadCtx&&leadCtx.name?" "+leadCtx.name+" team":"")+", this is HexBytes Technologies. We ran a security check on your website "+r.domain+" and it scored "+r.score+"/100 (Grade "+r.grade+")"+(partial?" based on "+r.known+" of "+r.findings.length+" checks":"")+"."+
+      (issues.length?" We found a few security gaps: "+issues.slice(0,5).join(", ")+".":"")+
+      " These gaps can put your website and customer data at risk. Our team can fix them and complete a full security test for you. Would you like us to share the detailed report and next steps? — HexBytes (hexbytes.in)";
   }
   function badgeSVG(r){
     const col=r.score>=75?"#2dd4bf":r.score>=55?"#f59e0b":"#ef4444";
@@ -2600,14 +2609,15 @@ setup();
     $("secResult").innerHTML=
       (isLead?'<div class="sec-lead-ctx">🛡️ '+esc(leadCtx.name)+' ki site scan hui — WhatsApp pitch seedha unke number par jayega.</div>':"")+
       '<div class="sec-score">'+dial(r)+'<div class="sec-verdict"><h3>'+esc(r.domain)+'</h3><span class="sec-grade">Grade '+r.grade+" · "+verdict(r)+'</span><p class="sec-note" style="margin-top:8px">'+r.known+"/"+r.findings.length+" checks real data se hue"+(r.headOk?"":" · headers API limit ki wajah se kuch checks bache")+".<br>"+esc(r.when)+"</p></div></div>"+
+      (r.known<r.findings.length?'<div class="sec-box"><h3>⚠ Partial scan</h3><p class="sec-note">'+r.known+"/"+r.findings.length+" checks real data se hue. Baaki unknown hain aur score me count nahi hue — galat score nahi diya. Thodi der baad dobara scan karo.</p></div>":"")+
       cats(r)+
       (fixFirst.length?'<div class="sec-box"><h3>🔧 Fix these first</h3><ol class="sec-fixfirst">'+fixFirst.map(f=>"<li>"+esc(f.name)+"</li>").join("")+"</ol></div>":"")+
-      '<div class="sec-box"><h3>💬 Client ko WhatsApp pitch — bina fix ke</h3>'+
+      '<div class="sec-box"><h3>💬 WhatsApp pitch for the client (English, without fixes)</h3>'+
       '<textarea class="sec-pitch" id="secPitch" aria-label="Client pitch">'+esc(pitch)+"</textarea>"+
       '<input class="sec-num" id="secWaNum" type="tel" inputmode="tel" value="'+(isLead?esc(leadCtx.phone):"")+'" placeholder="Client ka WhatsApp number (country code ke saath)" aria-label="Client WhatsApp number">'+
-      '<a class="sec-wa" id="secWa" href="#" target="_blank" rel="noopener">🟢 One-Tap WhatsApp par bhejo</a>'+
+      '<a class="sec-wa" id="secWa" href="#" target="_blank" rel="noopener">🟢 Send on WhatsApp (one tap)</a>'+
       '<div class="sec-actions"><button class="btn" id="secCopyPitch" type="button">Pitch Copy</button><button class="btn" id="secAgain" type="button">↻ Dobara Scan</button></div>'+
-      '<p class="sec-note">Pitch me sirf score aur kamiyon ke naam hain, fix/solution nahi — taaki client fix aur testing HexBytes se hi karwaye. Number khali rakho to WhatsApp share picker khulega.</p></div>'+
+      '<p class="sec-note">Pitch me sirf score aur kamiyon ke naam hain, fix nahi — client fix HexBytes se karwayega. India/Canada dono ke liye English pitch hai.</p></div>'+
       '<div class="sec-box"><h3>🏅 Score Badge — client ki site ke liye</h3><div class="sec-badge">'+badgeSVG(r)+"</div>"+
       '<div class="sec-actions"><button class="btn" id="secBadgePng" type="button">⬇ Badge PNG</button><button class="btn" id="secBadgeSvg" type="button">⬇ Badge SVG</button><button class="btn" id="secBadgeEmbed" type="button">Embed Code</button></div>'+
       '<textarea class="sec-embed" id="secEmbed" readonly aria-label="Badge embed code"></textarea></div>'+
