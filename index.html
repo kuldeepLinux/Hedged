@@ -499,7 +499,7 @@ body.sec-open .wrap{max-width:760px;padding:10px}
 .sec-actions{display:flex;flex-wrap:wrap;gap:8px}.sec-actions .btn{flex:1 1 40%}
 .sec-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#16a34a,#128c4a);color:#fff!important;border:0!important;font-weight:800;text-decoration:none;border-radius:12px;padding:15px;font-size:16px;min-height:52px;box-shadow:0 10px 26px rgba(22,163,74,.4);flex:1 1 100%}
 .sec-pitch{width:100%;box-sizing:border-box;min-height:96px;padding:11px;border:1px solid #1e3a4a;border-radius:11px;background:#0a1726;color:#e6f2f0;font:inherit;font-size:14px}
-.sec-badge{display:flex;justify-content:center;background:radial-gradient(300px 140px at 50% 0%,rgba(45,212,191,.22),transparent 65%),#04101d;border:1px solid #1e3a4a;border-radius:16px;padding:18px 10px}
+.sec-badge{display:flex;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.35);background:radial-gradient(300px 140px at 50% 0%,rgba(45,212,191,.22),transparent 65%),#04101d;border:1px solid #1e3a4a;border-radius:16px;padding:18px 10px}
 .sec-embed{display:none;width:100%;box-sizing:border-box;min-height:74px;padding:10px;border:1px solid #1e3a4a;border-radius:11px;background:#020617;color:#67e8f9;font:12px monospace}
 .sec-embed.show{display:block}
 .sec-filters{display:flex;gap:7px;flex-wrap:wrap}
@@ -915,6 +915,29 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
 .sec-checks-head{margin:4px 0 0;font-size:17px;color:#e6f2f0}
 .sec-lead-ctx{background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.45);color:#99f6e4;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.sec-panel *{transition:none!important;animation:none!important}}
+/* Security UI v3 advance premium (skills: frontend_design/ui_ux_pro_max/design_taste/charles/60fps) */
+.sec-panel{gap:14px;padding:18px;border-radius:26px;background:radial-gradient(600px 280px at 90% -80px,rgba(45,212,191,.22),transparent 60%),linear-gradient(180deg,#071524,#040b16);border:1px solid rgba(45,212,191,.25);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+#secBack{align-self:flex-start;padding:9px 16px;border-radius:99px;font-weight:800}
+.sec-head{padding:22px;border-radius:22px;background:linear-gradient(145deg,#03211e,#07304a 60%,#0b6b62);border:1px solid rgba(94,234,212,.35)}
+.sec-logo{max-width:190px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.sec-head h2{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:16px 0 6px}
+.sec-head p{font-size:14px;line-height:1.6;color:#c9f2ea;max-width:34ch}
+.sec-stats{grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}
+.sec-stats div{padding:13px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:left}
+.sec-stats b{font-size:16px}.sec-stats span{font-size:11.5px;color:#a7e8dc}
+.sec-seg{padding:5px;border-radius:16px;background:#081a2b}
+.sec-seg button{min-height:50px;font-size:15px;border-radius:12px;transition:transform .16s ease,background .16s ease}
+.sec-row{flex-direction:column;gap:10px}
+.sec-row input{min-height:56px;border-radius:15px;padding:15px 16px;background:#081a2b;border:1px solid #21485c}
+.sec-scan{min-height:56px;border-radius:15px;font-size:17px;font-weight:900;background:linear-gradient(135deg,#14b8a6,#0284c7);box-shadow:0 14px 30px rgba(20,184,166,.35);transition:transform .16s ease}
+.sec-note{font-size:12px;color:#7fa8a1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.sec-box{border-radius:20px;padding:18px;background:linear-gradient(180deg,#0a1d30,#071627)}
+.sec-lead-big{min-height:50px;font-size:15px;border-radius:13px;padding:11px 12px;white-space:nowrap;background:linear-gradient(135deg,#0d9488,#0369a1);box-shadow:0 10px 24px rgba(13,148,136,.35);transition:transform .16s ease}
+.sec-score,.sec-cats{border-radius:20px}
+.sec-item{border-radius:18px;padding:16px}
+.sec-wa{border-radius:15px;min-height:56px}
+@media(min-width:560px){.sec-stats{grid-template-columns:repeat(4,1fr)}.sec-row{flex-direction:row}.sec-scan{padding:0 26px}}
+
 </style>
 
 
@@ -1061,7 +1084,7 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
     <div class="sec-head">
       <span class="sec-logo"><img id="secLogoImg" alt="HexBytes"></span>
       <h2>🛡️ Security Score</h2>
-      <p>Website ka URL dalo — live checks, score/grade, har kami ka fix, badge aur report.</p>
+      <p>URL dalo, live score dekho, kami fix karo, client ko report bhejo.</p>
       <div class="sec-stats">
         <div><b>15</b><span>Live checks</span></div>
         <div><b>Score</b><span>Grade ke saath</span></div>
@@ -1080,7 +1103,7 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
     <div class="sec-row" id="secRow2" hidden>
       <input id="secUrl2" type="url" inputmode="url" placeholder="Doosri site — e.g. competitor.com" autocomplete="url" aria-label="Doosri website URL">
     </div>
-    <p class="sec-note">Real checks: security headers, HTTPS/SSL expiry, cookies, SPF/DMARC, mixed content, security.txt. Headers ek public API se aate hain — uski roz ki limit khatam ho to wo checks "pata nahi chala" dikhenge, fake score nahi banega.</p>
+    <p class="sec-note">15 real checks — headers, SSL, cookies, SPF/DMARC. Limit khatam ho to "pata nahi chala", fake score nahi.</p>
     <div id="secResult"></div>
     <div class="sec-box">
       <h3>🕘 History</h3>
@@ -1171,7 +1194,7 @@ function card(l,score){
       socialBtns(l)+
       (l.maps?'<a class="btn" href="'+esc(l.maps)+'" target="_blank" rel="noopener">Map</a>':'')+
       '<button class="btn dc-lead" type="button" data-key="'+encodeURIComponent(l.n+"|"+l.p)+'">💳 Card</button></div>'+
-    (l.web?'<button class="sec-lead-big sec-lead" type="button" data-web="'+esc(l.web)+'" data-name="'+esc(l.n)+'" data-phone="'+esc((l.cc||"91")+d)+'" aria-label="Security scan '+esc(l.n)+'">🛡️ Security Scan Karo — Score + WhatsApp Pitch</button>':'<button class="sec-lead-big" type="button" disabled title="Is lead ki website nahi hai">🛡️ Security — is lead ki website nahi hai</button>')+
+    (l.web?'<button class="sec-lead-big sec-lead" type="button" data-web="'+esc(l.web)+'" data-name="'+esc(l.n)+'" data-phone="'+esc((l.cc||"91")+d)+'" aria-label="Security scan '+esc(l.n)+'">🛡️ Security Scan + WhatsApp Pitch</button>':'<button class="sec-lead-big" type="button" disabled title="Is lead ki website nahi hai">🛡️ Security — is lead ki website nahi hai</button>')+
     ((l.addr||l.hrs)?'<div class="addr">'+esc(l.addr)+(l.hrs?' · '+esc(l.hrs):'')+'</div>':'')+
     '<select class="stsel" id="st-'+d+'" aria-label="Call status for '+esc(l.n)+'">'+opts+'</select>'+
     '<input class="noteinp" type="text" maxlength="300" placeholder="📝 Note likho (team ko dikhega)" value="'+esc(st.notes[d]||"")+'" aria-label="Note for '+esc(l.n)+'">'+
@@ -2498,15 +2521,18 @@ setup();
   }
   function badgeSVG(r){
     const col=r.score>=75?"#2dd4bf":r.score>=55?"#f59e0b":"#ef4444";
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="110" viewBox="0 0 340 110">'+
-      '<rect width="340" height="110" rx="16" fill="#04101d" stroke="#1e3a4a"/>'+
-      '<circle cx="55" cy="55" r="38" fill="none" stroke="#17303f" stroke-width="8"/>'+
-      '<circle cx="55" cy="55" r="38" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(2*Math.PI*38).toFixed(1)+'" stroke-dashoffset="'+(2*Math.PI*38*(1-r.score/100)).toFixed(1)+'" transform="rotate(-90 55 55)"/>'+
-      '<text x="55" y="62" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#ffffff">'+r.score+'</text>'+
-      '<image href="'+SEC_LOGO+'" x="232" y="7" width="102" height="28" preserveAspectRatio="xMidYMid meet"/>'+
-      '<text x="108" y="52" font-family="Arial" font-size="15" font-weight="bold" fill="#ffffff">Security Score '+r.score+'/100 · Grade '+r.grade+'</text>'+
-      '<text x="108" y="72" font-family="Arial" font-size="13" fill="#9fc4bd">'+esc(r.domain)+'</text>'+
-      '<text x="108" y="92" font-family="Arial" font-size="13" font-weight="bold" fill="#5eead4">✓ Verified by HexBytes</text></svg>';
+    const C=(2*Math.PI*36).toFixed(1),off=(2*Math.PI*36*(1-r.score/100)).toFixed(1);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a33"/><stop offset=".55" stop-color="#071627"/><stop offset="1" stop-color="#0b3b4a"/></linearGradient></defs>'+
+      '<rect width="360" height="120" rx="20" fill="url(#bg)" stroke="'+col+'" stroke-opacity=".55"/>'+
+      '<circle cx="58" cy="60" r="36" fill="rgba(255,255,255,.04)" stroke="#17303f" stroke-width="8"/>'+
+      '<circle cx="58" cy="60" r="36" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 58 60)"/>'+
+      '<text x="58" y="66" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#fff">'+r.score+'</text>'+
+      '<text x="58" y="82" text-anchor="middle" font-family="Arial" font-size="9" fill="#9fc4bd">/ 100</text>'+
+      '<image href="'+SEC_LOGO+'" x="238" y="10" width="108" height="30" preserveAspectRatio="xMidYMid meet"/>'+
+      '<text x="112" y="50" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">Security Score</text>'+
+      '<rect x="112" y="58" width="72" height="20" rx="10" fill="'+col+'" fill-opacity=".18" stroke="'+col+'"/><text x="148" y="72" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="'+col+'">Grade '+r.grade+'</text>'+
+      '<text x="112" y="96" font-family="Arial" font-size="12" fill="#9fc4bd">'+esc(r.domain)+'</text>'+
+      '<text x="238" y="96" font-family="Arial" font-size="11" font-weight="bold" fill="#5eead4">✓ Verified</text></svg>';
   }
   function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
   function badgePNG(r){
