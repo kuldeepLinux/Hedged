@@ -346,6 +346,7 @@ body.dc-scan .dc-stage,body.dc-scan .dc-webbox,body.dc-scan .dc-tplbar,body.dc-s
 .dc-row .ic svg,.dc-soc .ic svg,.dc-addr .ic svg,.dc-sec-ic svg{flex:none;display:block}
 .dc-scan-logo{background:rgba(255,255,255,.94)!important;border-radius:18px;padding:10px 16px;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 #fff}
 .dc-scan-logo img{filter:none}
+
 </style>
 <title>Outreach desk</title>
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
@@ -938,6 +939,29 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
 .sec-wa{border-radius:15px;min-height:56px}
 @media(min-width:560px){.sec-stats{grid-template-columns:repeat(4,1fr)}.sec-row{flex-direction:row}.sec-scan{padding:0 26px}}
 
+
+/* Security UI v4 compact premium — sab check karke fix */
+body.sec-open .wrap{padding:0;max-width:720px}
+.sec-panel{gap:12px;padding:14px 14px 28px;border-radius:0;border:0;min-height:100dvh;background:linear-gradient(180deg,#071524,#030914)}
+#secBack{padding:8px 14px;font-size:13px}
+.sec-head{padding:18px;border-radius:20px}
+.sec-logo{max-width:150px}
+.sec-head h2{font-size:28px;margin:12px 0 4px;white-space:nowrap}
+.sec-head p{font-size:13.5px;line-height:1.55;max-width:42ch}
+.sec-stats{grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+.sec-stats div{padding:9px 4px;border-radius:12px;text-align:center}
+.sec-stats b{font-size:14px}.sec-stats span{font-size:9.5px;line-height:1.3}
+.sec-seg{padding:4px;border-radius:14px}
+.sec-seg button{min-height:46px;font-size:14.5px}
+.sec-row{gap:9px}
+.sec-row input{min-height:54px;font-size:16px}
+.sec-scan{min-height:54px;font-size:16.5px}
+.sec-note{font-size:11.5px;padding:9px 11px}
+.sec-box{padding:15px;border-radius:18px}
+.sec-box h3{font-size:15px}
+.sec-num{min-height:46px}
+@media(max-width:380px){.sec-head h2{font-size:25px}.sec-stats span{font-size:8.5px}}
+
 </style>
 
 
@@ -1083,12 +1107,12 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
     <button class="btn" id="secBack" type="button">⬅ Back</button>
     <div class="sec-head">
       <span class="sec-logo"><img id="secLogoImg" alt="HexBytes"></span>
-      <h2>🛡️ Security Score</h2>
-      <p>URL dalo, live score dekho, kami fix karo, client ko report bhejo.</p>
+      <h2>Security Score</h2>
+      <p>Scan any website. See the score, the gaps, and send the client a ready report.</p>
       <div class="sec-stats">
         <div><b>15</b><span>Live checks</span></div>
-        <div><b>Score</b><span>Grade ke saath</span></div>
-        <div><b>Badge</b><span>Client site ke liye</span></div>
+        <div><b>A–F</b><span>Grade</span></div>
+        <div><b>Badge</b><span>For client site</span></div>
         <div><b>WhatsApp</b><span>One-tap pitch</span></div>
       </div>
     </div>
@@ -1097,17 +1121,17 @@ body.dc-scan .dc-row:active,body.dc-scan .dc-soc:active{transform:scale(.98)}
       <button type="button" id="secModeCompare" aria-pressed="false">Compare</button>
     </div>
     <div class="sec-row">
-      <input id="secUrl" type="url" inputmode="url" placeholder="Website — e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
-      <button class="sec-scan" id="secScan" type="button">Scan Karo</button>
+      <input id="secUrl" type="url" inputmode="url" placeholder="Enter website — e.g. hexbytes.in" autocomplete="url" aria-label="Website URL">
+      <button class="sec-scan" id="secScan" type="button">Scan Website</button>
     </div>
     <div class="sec-row" id="secRow2" hidden>
-      <input id="secUrl2" type="url" inputmode="url" placeholder="Doosri site — e.g. competitor.com" autocomplete="url" aria-label="Doosri website URL">
+      <input id="secUrl2" type="url" inputmode="url" placeholder="Second site — e.g. competitor.com" autocomplete="url" aria-label="Doosri website URL">
     </div>
-    <p class="sec-note">15 real checks — headers, SSL, cookies, SPF/DMARC. Limit khatam ho to "pata nahi chala", fake score nahi.</p>
+    <p class="sec-note">15 live checks: headers, SSL, cookies, SPF/DMARC. If a check cannot run, it is marked unknown — never a fake score.</p>
     <div id="secResult"></div>
     <div class="sec-box">
-      <h3>🕘 History</h3>
-      <input class="sec-num" id="secHistQ" type="search" placeholder="History me site dhundo" aria-label="History search">
+      <h3>Recent scans</h3>
+      <input class="sec-num" id="secHistQ" type="search" placeholder="Search scan history" aria-label="History search">
       <div class="sec-hist" id="secHist"></div>
     </div>
   </section>
@@ -2380,7 +2404,7 @@ setup();
   $("secToggle").addEventListener("click",open);
   $("secBack").addEventListener("click",close);
   if(location.hash==="#security")open();
-  function setMode(m){mode=m;$("secModeSingle").setAttribute("aria-pressed",m==="single");$("secModeCompare").setAttribute("aria-pressed",m==="compare");$("secRow2").hidden=m!=="compare";$("secScan").textContent=m==="compare"?"Scan & Compare":"Scan Karo";}
+  function setMode(m){mode=m;$("secModeSingle").setAttribute("aria-pressed",m==="single");$("secModeCompare").setAttribute("aria-pressed",m==="compare");$("secRow2").hidden=m!=="compare";$("secScan").textContent=m==="compare"?"Scan & Compare":"Scan Website";}
   $("secModeSingle").addEventListener("click",()=>setMode("single"));
   $("secModeCompare").addEventListener("click",()=>setMode("compare"));
   async function get(url,ms){
@@ -2392,7 +2416,7 @@ setup();
   function hist(){
     const q=($("secHistQ").value||"").toLowerCase();
     const h=histData().filter(x=>!q||x.d.toLowerCase().includes(q));
-    $("secHist").innerHTML=h.length?h.map(x=>'<span class="chip"><button type="button" data-d="'+esc(x.d)+'">'+esc(x.d)+" · "+x.s+'/100</button><button type="button" class="del" data-del="'+esc(x.d)+'" aria-label="History se hatao">✕</button></span>').join(""):'<p class="sec-note">Abhi koi scan history nahi hai.</p>';
+    $("secHist").innerHTML=h.length?h.map(x=>'<span class="chip"><button type="button" data-d="'+esc(x.d)+'">'+esc(x.d)+" · "+x.s+'/100</button><button type="button" class="del" data-del="'+esc(x.d)+'" aria-label="History se hatao">✕</button></span>').join(""):'<p class="sec-note">No scans yet. Your recent scans will appear here.</p>';
   }
   $("secHistQ").addEventListener("input",hist);
   $("secHist").addEventListener("click",e=>{
@@ -2702,7 +2726,7 @@ setup();
     }catch(e){
       $("secResult").innerHTML='<p class="sec-note">❌ Sahi URL dalo, jaise hexbytes.in</p>';
     }
-    btn.disabled=false;btn.textContent=mode==="compare"?"Scan & Compare":"Scan Karo";
+    btn.disabled=false;btn.textContent=mode==="compare"?"Scan & Compare":"Scan Website";
   }
   $("secScan").addEventListener("click",scan);
   document.addEventListener("click",e=>{
