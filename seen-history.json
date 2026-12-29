@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-28",
- "count": 415,
+ "updated": "2026-12-29",
+ "count": 435,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -3577,6 +3577,166 @@
    "area": "Ottawa, ON (Canada)",
    "date": "2026-12-28",
    "source": "canada-email-refresh"
+  },
+  {
+   "name": "Ekatvam Academy",
+   "phone": "+918530166222",
+   "phone_norm": "8530166222",
+   "name_norm": "ekatvam academy",
+   "area": "Pune (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Zubedia Fitness Centre",
+   "phone": "+919703898027",
+   "phone_norm": "9703898027",
+   "name_norm": "zubedia fitness",
+   "area": "Hyderabad (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Archana Beauty Parlour",
+   "phone": "+919287934718",
+   "phone_norm": "9287934718",
+   "name_norm": "archana beauty parlour",
+   "area": "Kochi (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Kamaa Cafe",
+   "phone": "+919855777080",
+   "phone_norm": "9855777080",
+   "name_norm": "kamaa cafe",
+   "area": "Chandigarh (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Feroze Estate Agency",
+   "phone": "+919845018800",
+   "phone_norm": "9845018800",
+   "name_norm": "feroze estate agency",
+   "area": "Bengaluru (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Taansi Auto Garage",
+   "phone": "+919884367658",
+   "phone_norm": "9884367658",
+   "name_norm": "taansi auto garage",
+   "area": "Chennai (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Dr. Sneha Dental and Aesthetic Center",
+   "phone": "+918591720068",
+   "phone_norm": "8591720068",
+   "name_norm": "dr sneha dental aesthetic",
+   "area": "Mumbai (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Accounting Farm",
+   "phone": "+919429068636",
+   "phone_norm": "9429068636",
+   "name_norm": "accounting farm",
+   "area": "Ahmedabad (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Haji Sharafat Husain Jewellers",
+   "phone": "+919452535006",
+   "phone_norm": "9452535006",
+   "name_norm": "haji sharafat husain jewellers",
+   "area": "Lucknow (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Web Nautical Pvt. Ltd.",
+   "phone": "+919530488844",
+   "phone_norm": "9530488844",
+   "name_norm": "web nautical",
+   "area": "Jaipur (India)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Simply Exam",
+   "phone": "+16478496989",
+   "phone_norm": "6478496989",
+   "name_norm": "simply exam",
+   "area": "Toronto, ON (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Vancouver City Centre Dental",
+   "phone": "+16046821601",
+   "phone_norm": "6046821601",
+   "name_norm": "vancouver city dental",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Ouifit Fitness Center",
+   "phone": "+14387386651",
+   "phone_norm": "4387386651",
+   "name_norm": "ouifit fitness",
+   "area": "Montreal, QC (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Art House",
+   "phone": "+16132309555",
+   "phone_norm": "6132309555",
+   "name_norm": "art house",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Kehler Healey Real Estate Co.",
+   "phone": "+14036301110",
+   "phone_norm": "4036301110",
+   "name_norm": "kehler healey real estate",
+   "area": "Calgary, AB (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Center Auto Repair",
+   "phone": "+17804259132",
+   "phone_norm": "7804259132",
+   "name_norm": "auto repair",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Legacy Mechanical Services",
+   "phone": "+12044529424",
+   "phone_norm": "2044529424",
+   "name_norm": "legacy mechanical services",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Parkhill Events",
+   "phone": "+19024250282",
+   "phone_norm": "9024250282",
+   "name_norm": "parkhill events",
+   "area": "Halifax, NS (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "OneFeather Mobile Technologies Ltd.",
+   "phone": "+12503848200",
+   "phone_norm": "2503848200",
+   "name_norm": "onefeather mobile technologies",
+   "area": "Victoria, BC (Canada)",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "AAA Best Rates Moving Ltd.",
+   "phone": "+12508613400",
+   "phone_norm": "2508613400",
+   "name_norm": "aaa best rates moving",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2026-12-29"
   }
  ]
 }
