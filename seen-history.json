@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-29",
- "count": 435,
+ "updated": "2026-12-30",
+ "count": 455,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -3737,6 +3737,166 @@
    "name_norm": "aaa best rates moving",
    "area": "Kelowna, BC (Canada)",
    "date": "2026-12-29"
+  },
+  {
+   "name": "Doon International School",
+   "phone": "+911352658491",
+   "phone_norm": "1352658491",
+   "name_norm": "doon international school",
+   "area": "Dehradun (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "The Health Clinic",
+   "phone": "+919437002720",
+   "phone_norm": "9437002720",
+   "name_norm": "health clinic",
+   "area": "Bhubaneswar (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Jarnail Manufacturing Company",
+   "phone": "+919872403246",
+   "phone_norm": "9872403246",
+   "name_norm": "jarnail manufacturing",
+   "area": "Ludhiana (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sri Lakshmi Road Transport Company",
+   "phone": "+919248193946",
+   "phone_norm": "9248193946",
+   "name_norm": "sri lakshmi road transport",
+   "area": "Visakhapatnam (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "The Wedding Station Remo",
+   "phone": "+919636406899",
+   "phone_norm": "9636406899",
+   "name_norm": "wedding station remo",
+   "area": "Udaipur (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Deccan Services",
+   "phone": "+919766242424",
+   "phone_norm": "9766242424",
+   "name_norm": "deccan services",
+   "area": "Nashik (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mr. Handyman",
+   "phone": "+919048888964",
+   "phone_norm": "9048888964",
+   "name_norm": "mr handyman",
+   "area": "Thiruvananthapuram (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Hotel Le Lotus Grand",
+   "phone": "+916307928323",
+   "phone_norm": "6307928323",
+   "name_norm": "hotel le lotus grand",
+   "area": "Varanasi (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Decor Interio",
+   "phone": "+919905089559",
+   "phone_norm": "9905089559",
+   "name_norm": "decor interio",
+   "area": "Ranchi (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Choudhary Law Firm",
+   "phone": "+918690152856",
+   "phone_norm": "8690152856",
+   "name_norm": "choudhary law firm",
+   "area": "Bhopal (India)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Queen Elizabeth Academy",
+   "phone": "+14318155420",
+   "phone_norm": "4318155420",
+   "name_norm": "queen elizabeth academy",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Aquafit Physiotherapy Clinic",
+   "phone": "+15194740240",
+   "phone_norm": "5194740240",
+   "name_norm": "aquafit physiotherapy clinic",
+   "area": "London, ON (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Adwell Industrial",
+   "phone": "+19059754744",
+   "phone_norm": "9059754744",
+   "name_norm": "adwell industrial",
+   "area": "Hamilton, ON (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Label Mariage",
+   "phone": "+15149134843",
+   "phone_norm": "5149134843",
+   "name_norm": "label mariage",
+   "area": "Quebec City, QC (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sunshine Quality Cleaning",
+   "phone": "+15199988681",
+   "phone_norm": "5199988681",
+   "name_norm": "sunshine quality cleaning",
+   "area": "Kitchener, ON (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Charltons Banff",
+   "phone": "+14037624485",
+   "phone_norm": "4037624485",
+   "name_norm": "charltons banff",
+   "area": "Banff, AB (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Unique Boutique",
+   "phone": "+15198841945",
+   "phone_norm": "5198841945",
+   "name_norm": "unique boutique",
+   "area": "Waterloo, ON (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Jet Lag Voyages",
+   "phone": "+17055039661",
+   "phone_norm": "7055039661",
+   "name_norm": "jet lag voyages",
+   "area": "Barrie, ON (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Haller Law",
+   "phone": "+15062041203",
+   "phone_norm": "5062041203",
+   "name_norm": "haller law",
+   "area": "Moncton, NB (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ags Construction Ltd",
+   "phone": "+16048251530",
+   "phone_norm": "6048251530",
+   "name_norm": "ags construction",
+   "area": "Abbotsford, BC (Canada)",
+   "date": "2026-12-30"
   }
  ]
 }
