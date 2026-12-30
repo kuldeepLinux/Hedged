@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
  "updated": "2026-12-30",
- "count": 455,
+ "count": 505,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -3896,6 +3896,406 @@
    "phone_norm": "6048251530",
    "name_norm": "ags construction",
    "area": "Abbotsford, BC (Canada)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "NBS Pharmacy",
+   "phone": "+918896594608",
+   "phone_norm": "8896594608",
+   "name_norm": "nbs pharmacy",
+   "area": "Indiranagar, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Lucknow Speciality Pharma",
+   "phone": "+919336559090",
+   "phone_norm": "9336559090",
+   "name_norm": "lucknow speciality pharma",
+   "area": "Sushant Golf City, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Anmol Pharma Medical and Surgical",
+   "phone": "+919120944225",
+   "phone_norm": "9120944225",
+   "name_norm": "anmol pharma medical surgical",
+   "area": "Jankipuram, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Anvi Medical Store",
+   "phone": "+917052864149",
+   "phone_norm": "7052864149",
+   "name_norm": "anvi medical store",
+   "area": "Faizullaganj, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Seema Medicals",
+   "phone": "+919451904136",
+   "phone_norm": "9451904136",
+   "name_norm": "seema medicals",
+   "area": "Chinhat, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sana Medical Store",
+   "phone": "+919838476265",
+   "phone_norm": "9838476265",
+   "name_norm": "sana medical store",
+   "area": "Kalyanpur, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Uma Pharma",
+   "phone": "+918303036759",
+   "phone_norm": "8303036759",
+   "name_norm": "uma pharma",
+   "area": "Gomti Nagar, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Singh Medical Store",
+   "phone": "+919450474073",
+   "phone_norm": "9450474073",
+   "name_norm": "singh medical store",
+   "area": "Gomti Nagar, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Health Shop Pharmacy",
+   "phone": "+919696841997",
+   "phone_norm": "9696841997",
+   "name_norm": "health shop pharmacy",
+   "area": "Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Wellness Chemist",
+   "phone": "+919956002005",
+   "phone_norm": "9956002005",
+   "name_norm": "wellness chemist",
+   "area": "Tiwariganj, Lucknow (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Awasthi Medical Store",
+   "phone": "+919565350703",
+   "phone_norm": "9565350703",
+   "name_norm": "awasthi medical store",
+   "area": "Satbari Road, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sharma Medical Store (Kanpur)",
+   "phone": "+919795939172",
+   "phone_norm": "9795939172",
+   "name_norm": "sharma medical store kanpur",
+   "area": "Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ravi Medical Store",
+   "phone": "+916394445425",
+   "phone_norm": "6394445425",
+   "name_norm": "ravi medical store",
+   "area": "Juhi Colony, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Hussain Medical Store",
+   "phone": "+918303953652",
+   "phone_norm": "8303953652",
+   "name_norm": "hussain medical store",
+   "area": "Chaman Ganj, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Anand Pharmacy",
+   "phone": "+919250213049",
+   "phone_norm": "9250213049",
+   "name_norm": "anand pharmacy",
+   "area": "Kalyanpur, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Shri Bankay Bihari Medical Store",
+   "phone": "+916395658003",
+   "phone_norm": "6395658003",
+   "name_norm": "shri bankay bihari medical store",
+   "area": "Nawabganj, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Rahul Chemist & Surgicals",
+   "phone": "+917310212212",
+   "phone_norm": "7310212212",
+   "name_norm": "rahul chemist surgicals",
+   "area": "Kidwai Nagar, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "S.R Medical Store",
+   "phone": "+919305593016",
+   "phone_norm": "9305593016",
+   "name_norm": "s r medical store",
+   "area": "Mishri Bazar, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Gupta Medical Store (Kanpur)",
+   "phone": "+919335082358",
+   "phone_norm": "9335082358",
+   "name_norm": "gupta medical store kanpur",
+   "area": "Baradevi, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Noore Medical Store",
+   "phone": "+916306548366",
+   "phone_norm": "6306548366",
+   "name_norm": "noore medical store",
+   "area": "Fahimabad, Kanpur (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Shiv Shankar Medical Store",
+   "phone": "+917303121274",
+   "phone_norm": "7303121274",
+   "name_norm": "shiv shankar medical store",
+   "area": "Sector 27, Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Neelkanth Chemist",
+   "phone": "+919654350635",
+   "phone_norm": "9654350635",
+   "name_norm": "neelkanth chemist",
+   "area": "Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Central Pharmacy",
+   "phone": "+917827634220",
+   "phone_norm": "7827634220",
+   "name_norm": "central pharmacy",
+   "area": "Sector 76, Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Aviva Pharmacy",
+   "phone": "+918826459774",
+   "phone_norm": "8826459774",
+   "name_norm": "aviva pharmacy",
+   "area": "Sector 122, Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Shreeji Medicos & Healthcare",
+   "phone": "+918264261941",
+   "phone_norm": "8264261941",
+   "name_norm": "shreeji medicos healthcare",
+   "area": "Greater Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangal Pharmacy",
+   "phone": "+919667636971",
+   "phone_norm": "9667636971",
+   "name_norm": "mangal pharmacy",
+   "area": "Greater Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Pradhan Pharmacy",
+   "phone": "+917838449191",
+   "phone_norm": "7838449191",
+   "name_norm": "pradhan pharmacy",
+   "area": "Omicron 1, Greater Noida (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sharma Medical Store (Ghaziabad)",
+   "phone": "+919654210085",
+   "phone_norm": "9654210085",
+   "name_norm": "sharma medical store ghaziabad",
+   "area": "Nandgram, Ghaziabad (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Nagaji Medical Store",
+   "phone": "+919999949943",
+   "phone_norm": "9999949943",
+   "name_norm": "nagaji medical store",
+   "area": "Vasundhara, Ghaziabad (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Pharmoqb",
+   "phone": "+919654558824",
+   "phone_norm": "9654558824",
+   "name_norm": "pharmoqb",
+   "area": "Sahibabad, Ghaziabad (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Krishna Pharmacy",
+   "phone": "+919997508877",
+   "phone_norm": "9997508877",
+   "name_norm": "krishna pharmacy",
+   "area": "Noori Gate, Agra (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ganesh Pharma",
+   "phone": "+919359505600",
+   "phone_norm": "9359505600",
+   "name_norm": "ganesh pharma",
+   "area": "Hospital Road, Agra (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Dilip Medical Store",
+   "phone": "+917055006464",
+   "phone_norm": "7055006464",
+   "name_norm": "dilip medical store",
+   "area": "Kamla Nagar, Agra (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Harish Medical Store",
+   "phone": "+919897455212",
+   "phone_norm": "9897455212",
+   "name_norm": "harish medical store",
+   "area": "Kamla Nagar, Agra (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "National Medical Store",
+   "phone": "+919927066711",
+   "phone_norm": "9927066711",
+   "name_norm": "national medical store",
+   "area": "Hospital Road, Agra (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kalra Medical Store",
+   "phone": "+919358469425",
+   "phone_norm": "9358469425",
+   "name_norm": "kalra medical store",
+   "area": "Boundary Road, Meerut (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Gupta Medicos",
+   "phone": "+919760615892",
+   "phone_norm": "9760615892",
+   "name_norm": "gupta medicos",
+   "area": "Meerut (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "AB Pharmacy",
+   "phone": "+919897023880",
+   "phone_norm": "9897023880",
+   "name_norm": "ab pharmacy",
+   "area": "Subhash Bazar, Meerut (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Aditi Medicos",
+   "phone": "+919319814176",
+   "phone_norm": "9319814176",
+   "name_norm": "aditi medicos",
+   "area": "Begambagh, Meerut (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Laxmi Pharma",
+   "phone": "+918954223911",
+   "phone_norm": "8954223911",
+   "name_norm": "laxmi pharma",
+   "area": "Subhash Bazar, Meerut (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Arun Medicals",
+   "phone": "+917607790469",
+   "phone_norm": "7607790469",
+   "name_norm": "arun medicals",
+   "area": "Sigra, Varanasi (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Arvind Medical Store",
+   "phone": "+918112555777",
+   "phone_norm": "8112555777",
+   "name_norm": "arvind medical store",
+   "area": "Sigra, Varanasi (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "MRS Medical",
+   "phone": "+919455140858",
+   "phone_norm": "9455140858",
+   "name_norm": "mrs medical",
+   "area": "Sigra, Varanasi (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Maurya Medical & Surgical Agency",
+   "phone": "+919450696951",
+   "phone_norm": "9450696951",
+   "name_norm": "maurya medical surgical agency",
+   "area": "Sigra, Varanasi (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "CareFirst Medical Services",
+   "phone": "+917388738850",
+   "phone_norm": "7388738850",
+   "name_norm": "carefirst medical services",
+   "area": "Meerapur Basahi, Varanasi (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Himani Medical Store",
+   "phone": "+919936531248",
+   "phone_norm": "9936531248",
+   "name_norm": "himani medical store",
+   "area": "Kalindipuram, Prayagraj (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Gupta Medical Store (Prayagraj)",
+   "phone": "+919565113986",
+   "phone_norm": "9565113986",
+   "name_norm": "gupta medical store prayagraj",
+   "area": "Mutthiganj, Prayagraj (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Keshri Chemist",
+   "phone": "+919695490718",
+   "phone_norm": "9695490718",
+   "name_norm": "keshri chemist",
+   "area": "Civil Lines, Prayagraj (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Uma Chemist",
+   "phone": "+919580483485",
+   "phone_norm": "9580483485",
+   "name_norm": "uma chemist",
+   "area": "Prayagraj (UP)",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kirti Chemist",
+   "phone": "+919198378124",
+   "phone_norm": "9198378124",
+   "name_norm": "kirti chemist",
+   "area": "Prayagraj (UP)",
    "date": "2026-12-30"
   }
  ]
