@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-30",
- "count": 505,
+ "updated": "2026-12-31",
+ "count": 525,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -4297,6 +4297,166 @@
    "name_norm": "kirti chemist",
    "area": "Prayagraj (UP)",
    "date": "2026-12-30"
+  },
+  {
+   "name": "Santosh Academia",
+   "phone": "+919355854960",
+   "phone_norm": "9355854960",
+   "name_norm": "santosh academia",
+   "area": "Agra (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Fitness Empire",
+   "phone": "+917839321108",
+   "phone_norm": "7839321108",
+   "name_norm": "fitness empire",
+   "area": "Kanpur (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Saheba Beauty salon",
+   "phone": "+919265815068",
+   "phone_norm": "9265815068",
+   "name_norm": "saheba beauty salon",
+   "area": "Rajkot (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Blue Forest Cafe",
+   "phone": "+919787700082",
+   "phone_norm": "9787700082",
+   "name_norm": "blue forest cafe",
+   "area": "Madurai (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Ramasethu",
+   "phone": "+918712232323",
+   "phone_norm": "8712232323",
+   "name_norm": "ramasethu",
+   "area": "Vijayawada (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "G1 Astra Electromotive",
+   "phone": "+916265065995",
+   "phone_norm": "6265065995",
+   "name_norm": "g1 astra electromotive",
+   "area": "Raipur (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Dental Hub",
+   "phone": "+919880815445",
+   "phone_norm": "9880815445",
+   "name_norm": "dental hub",
+   "area": "Jodhpur (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "CA Vishal Mahajan",
+   "phone": "+918360248521",
+   "phone_norm": "8360248521",
+   "name_norm": "ca vishal mahajan",
+   "area": "Amritsar (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Anshu Ornaments",
+   "phone": "+919415237421",
+   "phone_norm": "9415237421",
+   "name_norm": "anshu ornaments",
+   "area": "Prayagraj (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Global Software Solution Corporation",
+   "phone": "+919837309990",
+   "phone_norm": "9837309990",
+   "name_norm": "global software solution corporation",
+   "area": "Meerut (India)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Fluent Minds Educational Services",
+   "phone": "+19053206510",
+   "phone_norm": "9053206510",
+   "name_norm": "fluent minds educational services",
+   "area": "Brampton, ON (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Habitual Fitness & Lifestyle",
+   "phone": "+19052325222",
+   "phone_norm": "9052325222",
+   "name_norm": "habitual fitness lifestyle",
+   "area": "Mississauga, ON (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Central Hair Bar",
+   "phone": "+16045827999",
+   "phone_norm": "6045827999",
+   "name_norm": "central hair bar",
+   "area": "Surrey, BC (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "The Bite Food Truck",
+   "phone": "+16042986621",
+   "phone_norm": "6042986621",
+   "name_norm": "bite food truck",
+   "area": "Burnaby, BC (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Royal Canadian Realty",
+   "phone": "+19052010727",
+   "phone_norm": "9052010727",
+   "name_norm": "royal canadian realty",
+   "area": "Markham, ON (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Modern Automotive - Certified Mechanic",
+   "phone": "+19056606100",
+   "phone_norm": "9056606100",
+   "name_norm": "modern automotive certified mechanic",
+   "area": "Vaughan, ON (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Centre Dentaire Hanna",
+   "phone": "+14506875555",
+   "phone_norm": "4506875555",
+   "name_norm": "centre dentaire hanna",
+   "area": "Laval, QC (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Services Comptables Sévigny",
+   "phone": "+18197765256",
+   "phone_norm": "8197765256",
+   "name_norm": "services comptables sevigny",
+   "area": "Gatineau, QC (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "SylviaJade",
+   "phone": "+17788690756",
+   "phone_norm": "7788690756",
+   "name_norm": "sylviajade",
+   "area": "Richmond, BC (Canada)",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Agendrix",
+   "phone": "+18889829307",
+   "phone_norm": "8889829307",
+   "name_norm": "agendrix",
+   "area": "Sherbrooke, QC (Canada)",
+   "date": "2026-12-31"
   }
  ]
 }
