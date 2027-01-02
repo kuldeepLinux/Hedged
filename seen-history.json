@@ -1,7 +1,7 @@
 {
  "rule": "Daily lead add karne se pehle is file + permanent LEADS dono se phone_norm aur name_norm match check mandatory. Match wala lead kabhi dobara Daily me nahi aayega. Har naye Daily batch ke baad uske leads is file me append karo.",
- "updated": "2026-12-31",
- "count": 525,
+ "updated": "2027-01-02",
+ "count": 545,
  "seen": [
   {
    "name": "Alderney Dental Group",
@@ -4457,6 +4457,166 @@
    "name_norm": "agendrix",
    "area": "Sherbrooke, QC (Canada)",
    "date": "2026-12-31"
+  },
+  {
+   "name": "St. Michael's Academy",
+   "phone": "+913322124272",
+   "phone_norm": "3322124272",
+   "name_norm": "st michael s academy",
+   "area": "Kolkata (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Sukun Clinic",
+   "phone": "+918000068506",
+   "phone_norm": "8000068506",
+   "name_norm": "sukun clinic",
+   "area": "Surat (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Om Yoga Studio",
+   "phone": "+918618541109",
+   "phone_norm": "8618541109",
+   "name_norm": "om yoga studio",
+   "area": "Bengaluru (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "May Rose Cafe and Bakery",
+   "phone": "+919849359717",
+   "phone_norm": "9849359717",
+   "name_norm": "may rose cafe bakery",
+   "area": "Hyderabad (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Sivanandaraaj and Partners Legal Consultants",
+   "phone": "+914442162082",
+   "phone_norm": "4442162082",
+   "name_norm": "sivanandaraaj partners legal consultants",
+   "area": "Chennai (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Real Choice Boutique",
+   "phone": "+919314245023",
+   "phone_norm": "9314245023",
+   "name_norm": "real choice boutique",
+   "area": "Jaipur (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Sherlys Tours and Travels",
+   "phone": "+914843229151",
+   "phone_norm": "4843229151",
+   "name_norm": "sherlys tours travels",
+   "area": "Kochi (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "DSK Procon Private Limited",
+   "phone": "+918799345693",
+   "phone_norm": "8799345693",
+   "name_norm": "dsk procon",
+   "area": "Ahmedabad (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Jetclean Integrated Services",
+   "phone": "+918806633337",
+   "phone_norm": "8806633337",
+   "name_norm": "jetclean integrated services",
+   "area": "Pune (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Eco Tech Castings India Pvt Ltd",
+   "phone": "+919677833499",
+   "phone_norm": "9677833499",
+   "name_norm": "eco tech castings india",
+   "area": "Coimbatore (India)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "French Tutoring Centre",
+   "phone": "+14165169990",
+   "phone_norm": "4165169990",
+   "name_norm": "french tutoring centre",
+   "area": "Toronto, ON (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Treloar Physiotherapy Clinic",
+   "phone": "+16048756207",
+   "phone_norm": "6048756207",
+   "name_norm": "treloar physiotherapy clinic",
+   "area": "Vancouver, BC (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Yoga Santosha Kensington",
+   "phone": "+14032700219",
+   "phone_norm": "4032700219",
+   "name_norm": "yoga santosha kensington",
+   "area": "Calgary, AB (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Cookie Stéfanie",
+   "phone": "+14383801560",
+   "phone_norm": "4383801560",
+   "name_norm": "cookie st fanie",
+   "area": "Montreal, QC (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Soloway Wright LLP",
+   "phone": "+16132360111",
+   "phone_norm": "6132360111",
+   "name_norm": "soloway wright",
+   "area": "Ottawa, ON (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Red Ribbon Boutique",
+   "phone": "+17804544336",
+   "phone_norm": "7804544336",
+   "name_norm": "red ribbon boutique",
+   "area": "Edmonton, AB (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Impression Travel Inc",
+   "phone": "+12044216633",
+   "phone_norm": "2044216633",
+   "name_norm": "impression travel",
+   "area": "Winnipeg, MB (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "MODA Homes Limited",
+   "phone": "+19024834142",
+   "phone_norm": "9024834142",
+   "name_norm": "moda homes",
+   "area": "Halifax, NS (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Friendly Giant Window and Gutter Cleaning",
+   "phone": "+12508844596",
+   "phone_norm": "2508844596",
+   "name_norm": "friendly giant window gutter cleaning",
+   "area": "Victoria, BC (Canada)",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "The Royal Anne Hotel",
+   "phone": "+12507632277",
+   "phone_norm": "2507632277",
+   "name_norm": "royal anne hotel",
+   "area": "Kelowna, BC (Canada)",
+   "date": "2027-01-02"
   }
  ]
 }
